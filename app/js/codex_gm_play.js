@@ -146,10 +146,12 @@ window.EN = window.EN || {};
       } },
     { id: "gmx-sources", title: "By Source", tag: "WHO COMES, AND HOW", order: 40, when: hasHeat, build: function (ctx, K) {
       var So = H().sources, cols = So.columns || [];
+      // the threats a source sends link to their statblocks; "Echoes" and "a Shotcaller" need this call's terms
+      var thr = EN.gmStatblocks && EN.gmStatblocks.terms ? EN.gmStatblocks.terms() : null;
       return [
         K.proseBlock(So.intro),
         (So.rows || []).map(function (r) {
-          return K.ruleBlock(r.name, runIn(cols[1]) + ": " + r.how + "\n" + runIn(cols[2]) + ": " + stop(r.sends), null, { slug: r.key });
+          return K.ruleBlock(r.name, runIn(cols[1]) + ": " + r.how + "\n" + runIn(cols[2]) + ": " + stop(r.sends), null, { slug: r.key, terms: thr });
         })
       ];
     } },

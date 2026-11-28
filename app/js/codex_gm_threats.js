@@ -13,15 +13,17 @@
    Habits and the Movement panel mv-optfx link it), gmt-reading (Reading a
    Threat Stat Block, the Toolkit's sample and its reading), gmt-conventions, gmt-solos,
    gmt-rivals (Enemy Freelancers and Named Rivals; the Heat tab's Bounty text
-   points at it) and gmt-bestiary.
+   points at it), gmt-bestiary and gmt-statblocks (Bestiary Statblocks: every
+   Toolkit statblock, each anchored by the slug of its name, which the
+   threat's name links to across the Admin Codex).
 
    THE WORKING TABLES STAY WHERE THEY ARE. The builder, the resolver
    (EN.gmEngine) and the Table read the array, the Designation and Role numbers,
    the initiative maps and the Bestiary's entries from their data; the panels
-   below read the same objects and copy nothing. The Bestiary's catalogs (the
-   48 statblocks, the Species Templates' traits, the Hostile Vehicles'
-   profiles) stay on the Bestiary tab: this chapter carries the prose around
-   them.
+   below read the same objects and copy nothing. The statblocks print here
+   with the Bestiary tab's own card (EN.gmView.entryCard), so the two cannot
+   drift; the Species Templates' traits and the Hostile Vehicles' profiles
+   stay on the Bestiary tab.
 
    Nothing is written here that the data does not say. The only words of this
    file's own are headings, column names and the short pointers between panels.
@@ -274,10 +276,107 @@ window.EN = window.EN || {};
         out.push(K.ruleBlock(V.title || "Hostile Vehicles", (V.intro || []).join("\n\n") +
           ((V.rules || []).length ? "\n" + V.rules.map(function (r) { return "- " + r.name + ": " + r.text; }).join("\n") : "")));
       }
-      if (out.length) out.push(K.note("The statblocks, the templates' traits and the vehicle profiles are on the Threats tab's Bestiary page."));
+      if (out.length) out.push(K.note("The statblocks are in Bestiary Statblocks, below. The templates' traits and the vehicle profiles are on the Threats tab's Bestiary page."));
+      return out;
+    } },
+
+    /* ---- the Toolkit's statblocks ----------------------------------------------
+       Every Bestiary entry of the Toolkit's six categories, in the Bestiary tab's
+       order (category, then the entries before any run-in, then each subgroup),
+       each an entry anchored by the slug of its name (gmt-statblocks/street-ganger).
+       The card is the Bestiary tab's own (EN.gmView.entryCard), ADD buttons and
+       Species picker included; the index pass draws the bare block, so the search
+       reads the statblock and not the buttons. A Quick-Start entry merged into
+       EN.bestiary is left out: its chapter has its own panel, qs-threats. */
+    { id: "gmt-statblocks", title: "Bestiary Statblocks", order: 75,
+      tag: function () { return toolkitEntries().length + " STATBLOCKS"; },
+      when: function () { return toolkitEntries().length > 0; }, build: function (ctx, K) {
+      var b = B(), G = EN.gmView || {}, out = [];
+      function card(e) {
+        var c;
+        if (!ctx.indexing && G.entryCard) c = G.entryCard(e);
+        else if (G.entryBody) c = K.el("div.feature", null, G.entryBody(e));
+        else c = K.ruleBlock(e.name, e.identity || "");
+        return K.entry(null, e.name, [c]);
+      }
+      toolkitCategories().forEach(function (c) {
+        var ents = toolkitEntries().filter(function (e) { return e.category === c.key; });
+        if (!ents.length) return;
+        var groups = (b.subgroups || []).filter(function (g) { return g.category === c.key; });
+        var known = {};
+        groups.forEach(function (g) { known[g.key] = true; });
+        out.push(K.subTitle(c.name));
+        ents.filter(function (e) { return !e.subgroup || !own(known, e.subgroup); }).forEach(function (e) { out.push(card(e)); });
+        groups.forEach(function (g) {
+          var members = ents.filter(function (e) { return e.subgroup === g.key; });
+          if (!members.length) return;
+          out.push(K.subTitle(g.name));
+          members.forEach(function (e) { out.push(card(e)); });
+        });
+      });
       return out;
     } }
   ] });
+
+  /* ---- a Toolkit threat's name links to its statblock ---------------------------
+     Each name (and its plural) is a Codex term for gmt-statblocks/<slug>, so it
+     links wherever the Admin Codex prints it: the Heat sources, the encounter
+     example, the GM Flow panels. On the Freelancer desktop the anchor does not
+     exist and the name prints as plain text. Left out:
+       - a name that already means something else (an earlier alias wins:
+         "#GRID Guardian" is the #GRID rule of that name);
+       - the single words that are also rules in the Handbook's own chapters
+         (an Echo is a Flow Disturbance, a Gremlin and a Nixie are Synthetica):
+         gmx-sources links "Echoes" through EN.gmStatblocks.terms() instead.
+     The Corpsec Sergeant is the Corpsec Officer's printed variant, so it points
+     at the officer's block. */
+  var AMBIGUOUS = ["Echo", "Gremlin", "Nixie", "Afterimage", "Unmade"];
+  function toolkitCategories() {
+    var b = B();
+    return ((b && b.categories) || []).filter(function (c) { return c && c.key !== "quickstart"; });
+  }
+  function toolkitEntries() {
+    var b = B(), keys = {};
+    toolkitCategories().forEach(function (c) { keys[c.key] = true; });
+    return ((b && b.entries) || []).filter(function (e) { return e && own(keys, e.category); });
+  }
+  function cxSlug(s) {
+    if (EN.codexView.slug) return EN.codexView.slug(s);
+    return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function statblockAnchor(name) { return "gmt-statblocks/" + cxSlug(name); }
+  function plural(n) {
+    if (/\b(Crew|Chassis)$/.test(n)) return null;
+    if (/man$/.test(n)) return n.replace(/man$/, "men");
+    if (/[^aeiou]y$/.test(n)) return n.replace(/y$/, "ies");
+    return n + "s";
+  }
+  (function () {
+    var have = EN.codexView.terms(), map = {};
+    function haveTerm(k) { return Object.keys(have).some(function (h) { return h.toLowerCase() === k.toLowerCase(); }); }
+    toolkitEntries().forEach(function (e) {
+      if (AMBIGUOUS.indexOf(e.name) !== -1) return;
+      [e.name, plural(e.name)].forEach(function (k) {
+        if (k && !haveTerm(k)) map[k] = statblockAnchor(e.name);
+      });
+    });
+    if (toolkitEntries().some(function (e) { return e.name === "Corpsec Officer"; })) {
+      ["Corpsec Sergeant", "Corpsec Sergeants"].forEach(function (k) { if (!haveTerm(k)) map[k] = statblockAnchor("Corpsec Officer"); });
+    }
+    EN.codexView.terms(map);
+  })();
+  /* The words a passage uses for a Toolkit threat where its name alone would
+     mislead elsewhere, for one linkify call (opts.terms). gmx-sources passes it:
+     a shrine sends "Echoes", a gang "a Shotcaller". Only threats in the data. */
+  function statblockTerms() {
+    var names = {}, out = {};
+    toolkitEntries().forEach(function (e) { names[e.name] = true; });
+    [["Echoes", "Echo"], ["Shotcaller", "Ganger Shotcaller"],
+     ["Interdiction Units", "Homeward Interdiction Unit"], ["Ferrymen", "Ferryman"], ["Sump Rats", "Sump Rat Pump Crew"]
+    ].forEach(function (p) { if (own(names, p[1])) out[p[0]] = statblockAnchor(p[1]); });
+    return out;
+  }
+  EN.gmStatblocks = { anchor: statblockAnchor, terms: statblockTerms };
 
   /* The names the book and the GM data use for these panels. Each is a phrase,
      matched in any case. "Threat Conventions" and "The Standard Threat Array"
