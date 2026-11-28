@@ -65,13 +65,20 @@
    gang called The Night Shift) and the card is "Quick-Start GM's Card" (the
    Toolkit's own card is "The GM's Card").
 
+     qs-threats    Quick-Start Threats: the booklet's Threats page, one
+                   entry per statblock, by the slug of its Bestiary name
+                   (bystander, corpsec-officer-quill-doan-pryce,
+                   forklift-jerry, riot-trooper-quick-start,
+                   spotter-drone-quick-start, sump-rat-pump-crew,
+                   undertow-of-the-quiet-sump)
+
    THREATS. The booklet sends the fights to its Threats page; here a threat's
-   printed name links to its Bestiary entry, which data/quickstart_threats.js
-   adds under the names below (the author renamed two, "(Quick-Start)", so
-   they never shadow the Toolkit's). The link label stays the booklet's
-   wording. The anchor is threatAnchor(name): the Bestiary panel of
-   codex_gm_threats.js, gmt-bestiary, and the slug of the entry's name. Where
-   that does not resolve the kit prints the label as plain text.
+   printed name links to its statblock in qs-threats, read from
+   data/quickstart_threats.js under the names below (the author renamed two,
+   "(Quick-Start)", so they never shadow the Toolkit's). The link label stays
+   the booklet's wording. The anchor is threatAnchor(name): qs-threats and the
+   slug of the entry's name. The card is the Bestiary tab's own
+   (EN.gmView.entryCard), so it can go straight onto the Table or a plan.
 
    RULE LINKS go through the kit's linkify (chapter and panel titles, the
    other files' aliases, condition names) plus the terms below, for this
@@ -97,8 +104,12 @@ window.EN = window.EN || {};
   }
 
   /* ---- threats: the booklet's wording, the Bestiary entry it means ---------- */
-  var BESTIARY_PANEL = "gmt-bestiary";
-  function threatAnchor(name) { return BESTIARY_PANEL + "/" + slug(name); }
+  var THREATS_PANEL = "qs-threats";
+  function threatAnchor(name) { return THREATS_PANEL + "/" + slug(name); }
+  function threatEntries() {
+    var T = EN.quickstart && EN.quickstart.threats;
+    return (T && T.entries) || [];
+  }
   var THREATS = {
     "Sump Rat Pump Crew": "Sump Rat Pump Crew",
     "Undertow of the Quiet Sump": "Undertow of the Quiet Sump",
@@ -229,7 +240,7 @@ window.EN = window.EN || {};
       case "handout":
         return K.entry(b.slug || null, b.name, [K.subTitle(b.name), prose(K, b.lead, lo), handoutBox({ name: b.name, lines: b.lines })]);
       case "threats":
-        return K.seeAlso(b.lead || "Stat blocks in the Bestiary:", (b.names || []).map(function (n) { return [threatAnchor(n), threatLabel(n)]; }));
+        return K.seeAlso(b.lead || "Stat blocks:",(b.names || []).map(function (n) { return [threatAnchor(n), threatLabel(n)]; }));
     }
     return null;
   }
@@ -263,6 +274,29 @@ window.EN = window.EN || {};
     };
   }
 
+  /* The booklet's Threats page: each statblock as an entry anchored by the slug
+     of its Bestiary name (qs-threats/riot-trooper-quick-start), drawn by the
+     Bestiary tab's own card (EN.gmView.entryCard), ADD buttons and all, so it
+     reads the same as on the Threats tab. The index pass draws the bare block,
+     so the search reads the statblock and not the button labels. */
+  var threatsPanel = {
+    id: THREATS_PANEL, title: "Quick-Start Threats", order: (PANELS.length + 1) * 10,
+    tag: function () { return threatEntries().length + " STATBLOCKS"; },
+    when: function () { return !!(EN.launch && EN.launch.quickstart && EN.launch.quickstart()) && threatEntries().length > 0; },
+    build: function (ctx, K) {
+      var T = EN.quickstart.threats, G = EN.gmView || {}, out = [];
+      if (T.category && T.category.intro) out.push(K.proseBlock(T.category.intro, { conditions: true }));
+      threatEntries().forEach(function (e) {
+        var card;
+        if (!ctx.indexing && G.entryCard) card = G.entryCard(e);
+        else if (G.entryBody) card = el("div.feature", null, G.entryBody(e));
+        else card = K.ruleBlock(e.name, e.identity || "");
+        out.push(K.entry(slug(e.name), e.name, [card]));
+      });
+      return out;
+    }
+  };
+
   EN.codexView.register({ id: "gm-quickstart", title: "The Fifth Flavor", order: 280, audience: "gm",
-    panels: PANELS.map(function (p, i) { return panel(p[0], p[1], i); }) });
+    panels: PANELS.map(function (p, i) { return panel(p[0], p[1], i); }).concat([threatsPanel]) });
 })();

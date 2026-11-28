@@ -2534,6 +2534,9 @@ EN.gmView = (function () {
     // the crew Vigor clear that ending a fight on the Table runs, and its toast wording
     clearCrewVigor: clearCrewVigor, crewVigorNote: crewVigorNote,
     // a written readout's "dice Type" as dice and the type's icon (gm_hazards' Bite lines use it)
-    dmgDice: dmgDice
+    dmgDice: dmgDice,
+    // a Bestiary entry's card (with its ADD buttons) and its bare statblock, for a Codex
+    // panel that prints statblocks (codex_quickstart.js's Quick-Start Threats)
+    entryCard: bestiaryCard, entryBody: entryBody
   };
 })();
