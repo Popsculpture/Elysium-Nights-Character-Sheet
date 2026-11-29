@@ -69,12 +69,12 @@
                    entry per statblock, by the slug of its Bestiary name
                    (bystander, corpsec-officer-quill-doan-pryce,
                    forklift-jerry, riot-trooper-quick-start,
-                   spotter-drone-quick-start, sump-rat-pump-crew,
+                   spotter-drone-quick-start, sump-rat-pump-crew-quick-start,
                    undertow-of-the-quiet-sump)
 
    THREATS. The booklet sends the fights to its Threats page; here a threat's
    printed name links to its statblock in qs-threats, read from
-   data/quickstart_threats.js under the names below (the author renamed two,
+   data/quickstart_threats.js under the names below (the author renamed three,
    "(Quick-Start)", so they never shadow the Toolkit's). The link label stays
    the booklet's wording. The anchor is threatAnchor(name): qs-threats and the
    slug of the entry's name. The card is the Bestiary tab's own
@@ -111,7 +111,7 @@ window.EN = window.EN || {};
     return (T && T.entries) || [];
   }
   var THREATS = {
-    "Sump Rat Pump Crew": "Sump Rat Pump Crew",
+    "Sump Rat Pump Crew": "Sump Rat Pump Crew (Quick-Start)",
     "Undertow of the Quiet Sump": "Undertow of the Quiet Sump",
     "Corpsec Officers": "Corpsec Officer (Quill, Doan, Pryce)",
     "Corpsec Officer": "Corpsec Officer (Quill, Doan, Pryce)",

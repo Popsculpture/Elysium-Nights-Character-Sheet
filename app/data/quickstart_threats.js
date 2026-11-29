@@ -26,12 +26,13 @@ EN.quickstart = EN.quickstart || {};
      - Gear on the 6 people, `salvage` on the drone. No subgroups: the page
        prints no run-in subheads.
 
-   NAMES. Three blocks are the Toolkit's threats retuned for the job. The
+   NAMES. Four blocks are the Toolkit's threats retuned for the job. The
    officer keeps the page's full heading, "Corpsec Officer (Quill, Doan,
-   Pryce)". "Riot Trooper" and "Spotter Drone" are printed bare, the same
-   names as Toolkit entries; the app looks threats up by name (the first
-   match wins), so the author had them renamed "Riot Trooper (Quick-Start)"
-   and "Spotter Drone (Quick-Start)" (28 Nov 2026).
+   Pryce)". "Riot Trooper", "Spotter Drone" and "Sump Rat Pump Crew" are
+   printed bare, the same names as Toolkit entries; the app looks threats up
+   by name (the first match wins), so the author had them renamed "Riot
+   Trooper (Quick-Start)", "Spotter Drone (Quick-Start)" and "Sump Rat Pump
+   Crew (Quick-Start)" (28 Nov 2026).
 
    SOURCES. `page` is the PDF page in EN1003 (its printed folio is 45), for
    tracing only and never displayed. User-facing text carries no page numbers.
@@ -112,7 +113,7 @@ EN.quickstart.threats = {
       salvage: "Rotors, a camera, 𝒢40 in parts to the right kiosk."
     },
     {
-      name: "Sump Rat Pump Crew", category: "quickstart", subgroup: null, page: 49,
+      name: "Sump Rat Pump Crew (Quick-Start)", category: "quickstart", subgroup: null, page: 49,
       grade: 1, designation: "Minion", role: "Bruiser",
       identity: "Grade 1 Minion, Bruiser. Medium, any species, in waders.",
       stats: { "Defense": "11", "DR": "0", "Vitality": "7", "Speed": "6", "Initiative": "+1", "Saves": "+4 Body, +1 others", "Passive Perception": "10", "XP": "25", "Resolve": "3 (Pushover)" },

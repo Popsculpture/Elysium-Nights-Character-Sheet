@@ -242,7 +242,7 @@ EN.quickstart.job = {
         ], strong: [0] },
       { kind: "section", name: "If It Goes Sideways", text:
         "If the crew pulls weapons, half the room stands up: six Sump Rat Pump Crew (four, against a crew of two) on their own turf, where the water doesn't slow them. It's a Milk Run and a bad start. Undertow doesn't get up. Their block is in the Bestiary too (Undertow of the Quiet Sump), for a crew that goes for the valve housing anyway. The crew can still win it, but the tunnel stays shut, and they're going in through the staff door. Let them." },
-      { kind: "threats", names: ["Sump Rat Pump Crew", "Undertow of the Quiet Sump"] },
+      { kind: "threats", names: ["Sump Rat Pump Crew (Quick-Start)", "Undertow of the Quiet Sump"] },
       { kind: "section", name: "Silt, the Runner", text:
         "Human, Resolve 3 (Pushover). The youngest Sump Rat at the drum: quick, wiry, and very proud of knowing the tunnel in the dark. Silt walks the crew down only if Undertow breaks at Resolve 0. On anything else, they're on their own.\n" +
         "- **On the hatch:** \"Fullwell's lock is on top. Ours is underneath. Theirs is the one that's for show.\"\n" +
