@@ -197,7 +197,7 @@ EN.gmCampaign = (function () {
     var field = el("input.camp-input.camp-link", { type: "text", readonly: "readonly", value: url, "aria-label": "Invite link", "data-camp": "link",
       onclick: function (e) { e.target.select(); } });
     return EN.ui.panel("Invite link", null, [
-      el("p.help", { style: { margin: "0 0 8px" }, text: "Anyone with this link can ask to join. Reset it and the old one stops working." }),
+      el("p.help", { style: { margin: "0 0 8px" }, text: "Anyone with this link can join right away. Reset it and the old one stops working." }),
       el("div.camp-line", null, [
         field,
         el("button.btn.sm.primary", { type: "button", "data-camp": "copy", disabled: !url, onclick: function () { copyLink(url, field); } }, "COPY"),
