@@ -828,6 +828,8 @@ EN.w98 = (function () {
       { label: "&Help", icon: pix("help", 32), go: function () { launch(portal() === "admin" ? "gmcodex" : "codex"); } },
       { label: "&Run...", icon: pix("run", 32), go: runDialog },
       { sep: true },
+      // Home (js/home.js), which on this desktop is the welcome screen
+      EN.home && EN.app.goHome ? { label: "H&ome...", icon: pix("desk", 32), go: function () { closeMenus(); EN.app.goHome(); } } : null,
       { label: "&Log Off" + (handle ? " " + handle : "") + "...", icon: pix("key", 32), go: logOffDialog },
       { label: "Sh&ut Down...", icon: pix("power", 32), go: shutDownDialog }
     ];

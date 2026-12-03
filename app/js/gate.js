@@ -617,7 +617,8 @@ EN.gate = (function () {
       // ?dev's habits from the two-profile gate: the Freelancer side unless ?portal=admin, on Identity
       onUnlock(queryAdmin() ? "admin" : "freelancer");
       setTimeout(function () {
-        try { if (!queryAdmin() && EN.app && EN.app.gotoTab) EN.app.gotoTab("print"); } catch (e) {}
+        // ?home (js/home.js) asks for Home at boot, so it stays there
+        try { if (!queryAdmin() && !/[?&]home\b/.test(window.location.search) && EN.app && EN.app.gotoTab) EN.app.gotoTab("print"); } catch (e) {}
       }, 0);
       return;
     }

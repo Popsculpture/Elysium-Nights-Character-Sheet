@@ -3483,6 +3483,68 @@ html.gm-landing .gm-crew-pick{ display:none !important; }
 .land-jack{ max-width:320px; }
 .land-foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:22px; }
 
+/* ---- HOME (2 Dec 2026): the front page a new tab, a lost place or an empty roster opens on (js/home.js). The rail's tabs and
+   the status rail are put away while it is up, as on the Admin landing; the Settings gear stays. ---- */
+html.home-page #os-tabs .os-tabs-scroll{ visibility:hidden; }
+html.home-page #os-rail{ display:none !important; }
+html.home-page .gm-crew-pick{ display:none !important; }
+.os-logo-home{ cursor:pointer; }
+.os-logo-home:focus-visible{ outline:1px solid var(--accent); outline-offset:3px; }
+.home{ max-width:820px; margin:0 auto; padding:34px 0 20px; }
+.home-kick{ font-family:var(--mono); font-size:10px; letter-spacing:.24em; color:var(--text4); margin-bottom:6px; }
+.home-h{ font-family:var(--disp); font-size:30px; letter-spacing:.06em; color:var(--accent); margin:0 0 6px; }
+.home-sub{ margin:0 0 20px; }
+.home-cont{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer; font:inherit; color:var(--text2);
+  padding:16px 22px; margin-bottom:14px; border:1px solid var(--accent); border-radius:var(--r);
+  background:linear-gradient(90deg, rgba(0,229,255,.10), rgba(0,229,255,.02) 70%), var(--panel); box-shadow:var(--glow-cyan); }
+.home-cont:hover, .home-cont:focus-visible{ background:linear-gradient(90deg, rgba(0,229,255,.16), rgba(0,229,255,.04) 70%), var(--bg3); }
+.home-cont-txt{ display:flex; flex-direction:column; gap:3px; flex:1 1 auto; min-width:0; }
+.home-cont-txt small{ font-family:var(--disp); font-size:10.5px; letter-spacing:.2em; color:var(--accent); }
+.home-cont-txt b{ display:flex; align-items:center; gap:8px; font-family:var(--disp); font-size:24px; letter-spacing:.04em; color:var(--text);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.home-cont-txt > span{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--text3); }
+.home-cont-go{ font-size:18px; color:var(--accent); }
+.home-cards{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+.home-cards.two{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.home-card{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; cursor:pointer; font:inherit; color:var(--text2);
+  padding:16px 18px; min-height:118px; background:var(--panel); border:1px solid var(--border); border-radius:var(--r); }
+.home-card:hover, .home-card:focus-visible{ border-color:var(--accent-dim); background:var(--bg3); color:var(--text); }
+.home-card[aria-expanded="true"]{ border-color:var(--accent); }
+.home-card b{ font-family:var(--disp); font-size:14px; letter-spacing:.12em; color:var(--text); margin-top:auto; }
+.home-card small{ font-size:12px; color:var(--text3); }
+.home-ic{ display:block; width:38px; height:38px; color:var(--accent); margin-bottom:8px; }
+.home-ic svg{ width:100%; height:100%; display:block; }
+.home-camps{ margin-top:10px; }
+.home-camp{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:9px 0; border-top:1px solid var(--border); }
+.home-camp:first-of-type{ border-top:0; }
+.home-camp-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.home-tools{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 14px; margin:16px 0 4px; }
+.home-tools > div{ margin-top:0 !important; }
+.home-list{ display:flex; flex-direction:column; gap:6px; }
+.home-row{ display:grid; grid-template-columns:minmax(0, 1fr) auto auto; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer; font:inherit;
+  padding:12px 16px; color:var(--text2); background:var(--panel); border:1px solid var(--border); border-radius:var(--r); }
+.home-row:hover, .home-row:focus-visible{ border-color:var(--accent-dim); background:var(--bg3); }
+.home-row b{ display:flex; align-items:center; gap:8px; font-family:var(--disp); font-size:15px; letter-spacing:.04em; color:var(--text);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.home-row-meta{ font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--text3); white-space:nowrap; }
+.home-row-go{ font-family:var(--disp); font-size:11px; letter-spacing:.14em; color:var(--accent); }
+.home-row.cur{ border-left:3px solid var(--accent); }
+.home .cls-mark-pair img{ width:18px; height:18px; }
+.home-cont .cls-mark-pair img{ width:24px; height:24px; }
+.home .pm-wrap{ max-width:none; }
+@media (max-width:640px){
+  .home{ padding-top:18px; }
+  .home-h{ font-size:24px; }
+  .home-cards, .home-cards.two{ grid-template-columns:minmax(0, 1fr); }
+  .home-card{ min-height:0; flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:12px; }
+  .home-card .home-ic{ margin:0; width:30px; height:30px; }
+  .home-card b{ margin-top:0; }
+  .home-card small{ flex-basis:100%; }
+  .home-row{ grid-template-columns:minmax(0, 1fr) auto; }
+  .home-row-meta{ grid-column:1 / -1; grid-row:2; white-space:normal; }
+  .home-cont-txt b{ font-size:19px; }
+}
+
 /* #POST's Mail (18 Nov 2026): the letter on the right reads whole, as a page, not a bubble */
 .msgr.mail .mail-feed{ padding:16px 20px; }
 .msgr.mail .mail-l{ max-width:none; width:100%; align-self:stretch; }

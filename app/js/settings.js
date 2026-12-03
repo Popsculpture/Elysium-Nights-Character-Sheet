@@ -1142,6 +1142,9 @@ EN.settings = (function () {
       el("label.set-label", { text: "Current desktop: " + (admin ? "Admin" : "Freelancer") }),
       el("p.set-hint", { text: "Two desktops share one node. Freelancer is a player's own sheet; Admin is the table you run. Switching repaints the app and swaps the tab rail." })
     ];
+    // Home (js/home.js): the front page, from either desktop; the tray steps aside so it can be seen
+    if (EN.home && EN.app.goHome) kids.push(el("button.btn.sm.set-wide", { type: "button", dataset: { set: "home" }, style: { marginBottom: "8px" },
+      title: "The front page: continue, your Freelancers, a new #PRINT, Game Master and campaigns", onclick: function () { close(); EN.app.goHome(); } }, "⌂ HOME"));
     if (!EN.app.hasAdmin()) {
       kids.push(el("p.set-hint", { style: { color: "var(--text3)" }, text: "The GM toolkit is not installed on this device, so only the Freelancer desktop is available." }));
       return kids;

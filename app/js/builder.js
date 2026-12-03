@@ -4517,7 +4517,8 @@ EN.builder = (function () {
         // the pre-made's own class for its mark (the Handbook pre-mades are keyed by class; the Quick-Start ones are not)
         var ck = EN.classIdentity.has(x.key) ? x.key : (x.patch && x.patch["class"]) || x.key;
         return el("button.pm-card", { title: "Open " + x.name, onclick: function () {
-          if (store.setExample(x.key)) { _intake = false; _step = 0; EN.app.render(); }
+          // from Home (js/home.js) the pre-made opens on #PRINT, which leaves Home
+          if (store.setExample(x.key)) { _intake = false; _step = 0; if (EN.app.leaveHome) EN.app.leaveHome({ tab: "print" }); else EN.app.render(); }
         } }, [
           el("span.pm-class", EN.classIdentity.has(ck) ? { dataset: { cls: ck } } : null, [EN.classIdentity.mark(ck), document.createTextNode(String(x.label || "").toUpperCase())].filter(Boolean).concat(marks)),
           el("span.pm-name", { text: x.name }),
@@ -4528,6 +4529,8 @@ EN.builder = (function () {
   }
   function rosterGate() {
     var hasExisting = !!store.active();   // reached via "+ Register" while records already exist
+    // with nothing loaded this is Home (js/home.js, 2 Dec 2026): the same register, import, tour and pre-mades, and more
+    if (!hasExisting && EN.home && EN.home.page) return EN.home.page();
     return el("div", { style: { textAlign: "center", paddingTop: "60px" } }, [
       el("h1", { style: { fontSize: "26px", marginBottom: "8px" }, text: hasExisting ? "NEW #PRINT" : "NO #PRINT ON FILE" }),
       el("p.help", { style: { marginBottom: "20px" }, text: "Register a new Freelancer to issue a verified #PRINT identity, or import an exported record (.JSON)." }),
@@ -4739,7 +4742,9 @@ EN.builder = (function () {
           var list = Array.isArray(parsed) ? parsed : [parsed];
           if (!list.length) { toast("That file holds no records."); return; }
           list.forEach(function (o) { store.importCharacter(o); });
-          _intake = false; _step = 0; EN.app.render();
+          // from Home, the record just imported is where the player is going
+          _intake = false; _step = 0;
+          if (EN.app.onHome && EN.app.onHome()) EN.app.leaveHome({ portal: "freelancer" }); else EN.app.render();
           if (EN.w98 && EN.w98.moment) EN.w98.moment("file", { dir: "in" });
           toast(list.length === 1 ? "Imported." : "Imported " + list.length + " records.");
         } catch (err) { toast("Invalid file."); }
@@ -4759,6 +4764,8 @@ EN.builder = (function () {
            // the settings tray's CHARACTERS section (31 Oct 2026) and app.js's off-#PRINT manager mount
            openManager: openManager, managerOpen: managerOpen, managerPanel: managerPanel,
            newRecord: newRecord, importPrompt: importPrompt, exportChar: exportChar,
+           // Home (js/home.js) shows the same pre-made cards the gate always did
+           premadeGrid: premadeGrid,
            // A2/A3: the #GRID tab's catch-up prompt draws this same picker
            startingCipherPicker: startingCipherPicker, startingCiphers: startingCiphers, startingCiphersOwed: startingCiphersOwed, languagePicker: languagePicker,
            // A1, 29 October: the class rig and picks, one source for every surface that lists them

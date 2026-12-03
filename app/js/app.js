@@ -294,20 +294,64 @@ EN.app = (function () {
     if (list && list.some(function (x) { return x.key === s; })) SUB[k] = s;
   }
   // the key the view is drawn under: a sub-tab switch counts as a view change (scroll to the top)
-  function viewKey() { return (onLanding() ? "landing" : LAST[portal]) + "/" + subTab(LAST[portal]); }
+  function viewKey() { return (onHome() && !is98() ? "home" : onLanding() ? "landing" : LAST[portal]) + "/" + subTab(LAST[portal]); }
   /* THE ADMIN LANDING (18 Nov 2026, the author's call). Choosing the Admin desktop from Settings opens a page that picks or
      makes the campaign to run (js/gm_landing.js) before the desktop itself. Held here, in memory: a reload, ?portal=admin and
      a gotoTab land on the desktop as they always did, so a fight in progress is never put behind a page. */
   var _landing = false;
   function onLanding() { return _landing && portal === "admin" && !!EN.gmLanding; }
   var LANDING = { key: "landing", label: "Campaigns", view: function (m) { EN.gmLanding.render(m); } };
+  var HOME = { key: "home", label: "Home", view: function (m) { EN.home.draw(m); } };
   function enterAdmin() {
+    if (_home) homeOff();
     _landing = true;
     usePortal("admin");
     if (portal !== "admin") _landing = false;   // the fence said no (a player who runs nothing): Gizmo's page, not this one
     render();
   }
   function leaveLanding() { _landing = false; render(); }
+  /* HOME (2 Dec 2026, the author's call): js/home.js, the page the app opens on when it has nowhere better to be. Held
+     here in memory like the landing, and noted in this tab's sessionStorage once it is left, so a reload keeps its place
+     and a new tab or window opens on Home. It stands in for the tab on either desktop with the rail put away; on '98 it
+     is a welcome screen over the desktop instead. Any way to a tab (gotoTab, a desktop switch, the Admin landing) is a
+     way past it. An empty roster draws the same page on #PRINT (builder.js rosterGate), so a new player always meets it. */
+  var HOME_SEEN = "en_home_seen_tab_v1";
+  var _home = false;
+  function onHome() { return _home && !!EN.home; }
+  function homeOff() {
+    _home = false;
+    try { sessionStorage.setItem(HOME_SEEN, "1"); } catch (e) {}
+    if (EN.home && EN.home.resetCampaigns) EN.home.resetCampaigns();
+  }
+  function goHome() {
+    if (!EN.home) return;
+    _home = true; _landing = false;
+    if (EN.settings && EN.settings.close) { try { EN.settings.close(); } catch (e) {} }
+    if (EN.w98 && EN.w98.closeMenus) { try { EN.w98.closeMenus(); } catch (e) {} }
+    foldRail();
+    render();
+  }
+  // o.tab: open that tab (its own desktop); o.portal: that desktop, on the tab it was last on; neither: where this tab was
+  function leaveHome(o) {
+    o = o || {};
+    homeOff();
+    if (o.tab) { EN.app.gotoTab(o.tab); return; }
+    if (o.portal) usePortal(o.portal);
+    render();
+  }
+  /* At boot: a new tab or window opens on Home, and so does a tab that has lost its Freelancer. The test switches
+     (?dev, ?nogate, ?portal=) keep landing where they always did unless ?home asks for it. */
+  function homeAtBoot() {
+    var q = "";
+    try { q = window.location.search || ""; } catch (e) {}
+    if (/[?&]home\b/.test(q)) return true;
+    if (/[?&](dev|nogate|nohome|portal=)/.test(q)) return false;
+    var seen = null;
+    try { seen = sessionStorage.getItem(HOME_SEEN); } catch (e) {}
+    if (!seen) return true;
+    return portal === "freelancer" && !store.active();
+  }
+  function is98() { return document.documentElement.classList.contains("skin-98"); }
   Object.keys(ALIAS).forEach(function (k) {
     if (tabByKey(k)) { console.error("Tab alias \"" + k + "\" is also a tab key; the alias is dropped."); delete ALIAS[k]; }
   });
@@ -375,7 +419,7 @@ EN.app = (function () {
       C.refresh();
     } else if (want === "admin" && C && C.refreshSoon) C.refreshSoon();
   }
-  function setPortal(p) { usePortal(p); render(); }
+  function setPortal(p) { if (_home) homeOff(); usePortal(p); render(); }
 
   function renderTabs() {
     var nav = document.getElementById("os-tabs");
@@ -646,6 +690,10 @@ EN.app = (function () {
     var landing = onLanding();
     document.documentElement.classList.toggle("gm-landing", landing);
     if (landing) tab = LANDING;
+    // Home stands in for the tab the same way (js/home.js); on '98 the tab draws as usual and the welcome screen covers it
+    var home = onHome(), homePage = home && !is98();
+    document.documentElement.classList.toggle("home-page", homePage);
+    if (homePage) tab = HOME;
     // a GM data file picked on Sysop's DATA page is held only while that page is open
     if (tab.key !== "sysop" && EN.gmSysop && EN.gmSysop.reset) EN.gmSysop.reset();
     if (tab.view) {
@@ -664,9 +712,11 @@ EN.app = (function () {
     }
     /* Manage characters opens over whichever Freelancer tab is up (31 Oct 2026), from the settings
        tray or the roster select. #PRINT mounts it itself; every other tab gets it here. */
-    if (portal === "freelancer" && tab.key !== "print" && EN.builder && EN.builder.managerOpen && EN.builder.managerOpen())
+    if ((portal === "freelancer" || homePage) && tab.key !== "print" && EN.builder && EN.builder.managerOpen && EN.builder.managerOpen())
       view.appendChild(EN.builder.managerPanel());
-    lockedSheet(view, portal === "freelancer" ? tab.key : null);
+    lockedSheet(view, portal === "freelancer" && !homePage ? tab.key : null);
+    // '98's welcome screen, over the desktop while Home is up; gone the moment it is left
+    if (EN.home) { try { if (home && is98()) EN.home.xpShow(); else EN.home.xpHide(); } catch (e) { console.error("The welcome screen could not be drawn", e); } }
     /* '98's desktop (js/w98.js): the windows, the taskbar and the icons, or their removal on another skin. Its own try: a
        desktop that cannot be drawn costs the desktop, not the app. */
     if (EN.w98) { try { EN.w98.chrome(); } catch (e) { console.error("The '98 desktop could not be drawn", e); } }
@@ -857,7 +907,8 @@ EN.app = (function () {
          testing switch, names one). Set the portal FIRST, then reveal, so the render inside setPortal happens
          while #os is still display:none and any repaint is invisible. The
          settings tray's // WORKSPACE buttons are the way across. */
-      var land = function (p) { setPortal(p || portal); reveal(); recoveryNotice(); if (EN.campaigns && EN.campaigns.landed) EN.campaigns.landed(); };
+      // Home first, on a new tab or a lost place (homeAtBoot); decided after the desktop, since a lost place is a Freelancer one
+      var land = function (p) { usePortal(p || portal); if (homeAtBoot()) _home = true; render(); reveal(); recoveryNotice(); if (EN.campaigns && EN.campaigns.landed) EN.campaigns.landed(); };
       if (EN.gate && EN.gate.require) EN.gate.require(land); else land(portal);
     }
     step();
@@ -972,6 +1023,14 @@ EN.app = (function () {
     });
     renderTabs();
     render();
+    // the #GRIDOS logo opens Home (js/home.js), on every skin that shows it
+    var logo = document.querySelector(".os-logo");
+    if (logo && EN.home) {
+      logo.classList.add("os-logo-home");
+      logo.setAttribute("role", "button"); logo.setAttribute("tabindex", "0"); logo.setAttribute("title", "Home");
+      logo.addEventListener("click", goHome);
+      logo.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); } });
+    }
     // from here on a content pack that loads or leaves (js/packs.js) redraws the app
     if (EN.packs && EN.packs.ready) EN.packs.ready();
     // campaigns (js/campaigns.js) listen for who is jacked in, so they start first
@@ -1003,7 +1062,7 @@ EN.app = (function () {
         EN.app.gotoTab(k);
       },
       label: tabLabel,
-      enabled: function () { var c = document.documentElement.classList; return c.contains("skin-droid") && !c.contains("rail-open"); },
+      enabled: function () { var c = document.documentElement.classList; return c.contains("skin-droid") && !c.contains("rail-open") && !onHome(); },
       exclude: "input, textarea, select, [contenteditable], [data-no-swipe], .drag-handle, .pop-anchor"
     });
     boot();
@@ -1045,6 +1104,7 @@ EN.app = (function () {
       var t = TABS.filter(function (x) { return x.key === k; })[0];
       if (!t) return;
       _landing = false;   // a way to a tab is a way past the landing
+      if (_home) homeOff();   // and past Home
       usePortal(t.portal);
       // the fence said no: stay on this desktop rather than file an Admin tab under Freelancer
       if (portal === t.portal) { LAST[portal] = k; if (sub) setSub(k, sub); }
@@ -1054,6 +1114,9 @@ EN.app = (function () {
     setSub: setSub,
     portal: function () { return portal; },
     enterAdmin: enterAdmin, leaveLanding: leaveLanding, onLanding: onLanding,
+    // Home (js/home.js): open it, leave it, whether it is up, and the Freelancer tab CONTINUE goes back to
+    goHome: goHome, leaveHome: leaveHome, onHome: onHome, tabLabel: tabLabel,
+    homeReturnTab: function () { return registered() ? LAST.freelancer : "print"; },
     setPortal: setPortal,
     hasAdmin: hasAdmin,
     lockReason: lockReason
