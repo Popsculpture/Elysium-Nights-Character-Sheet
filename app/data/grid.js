@@ -36,7 +36,7 @@ EN.grid = {
     { tier: "Advanced",    t: 3, security: 16, saveBonus: 6, integrity: 30 },
     { tier: "Premium",     t: 4, security: 18, saveBonus: 7, integrity: 35 },
     { tier: "Elite",       t: 5, security: 20, saveBonus: 8, integrity: 40 },
-    { tier: "Apex",        t: 6, security: 21, saveBonus: 9, integrity: 50 }
+    { tier: "Apex",        t: 6, security: 22, saveBonus: 9, integrity: 50 }
   ],
   nodeAttributes: "When a device or vehicle connects to the #GRID, it projects a Node. Security Rating is the DC of your Cipher Attack or Quick Hack. Cipher Save Bonus is the Node's bonus to resist save-based ciphers. System Integrity is how much more damage the Node can take; at 0, the Node is Bricked.",
   hardenedNote: "A Hardened Node adds its Tier as a flat bonus to its Cipher Save Bonus (a Hardened Apex Node has +14 to saves). It applies only to Improved [1] Nodes and up; Tier runs Improved 1, Advanced 2, Premium 3, Elite 4, Apex 5. Reserve this trait for genuinely high-stakes targets: corporate vaults, military mainframes, Pre-Collapse black boxes.",
@@ -153,7 +153,7 @@ EN.grid = {
   /* FG-07. Two Handbook passages (Your Deck Is a Node, Mounted Firewalls), trimmed. The book's
      "Two rules keep gear from playing by infrastructure rules" bullets are the durabilityNote
      above, so deckNode stops before them and takes the passage's last sentence. */
-  deckNode: "Every powered device you carry projects a Node of its own. A device's Node takes its Security Rating and Cipher Save Bonus from the Node Attributes table at the device's own tier. A Standard Smartdeck projects a Tier 0 Node (Security Rating 12, Cipher Save Bonus +4); an Apex deck projects a Tier 5 Node (Security Rating 21, +9). B&E Buddies do the same at their tiers. This is the Security Rating the deck's own traits defend (Encrypted Comms), the Node an enemy Codebreaker has to breach to reach your hardware, and the signature IC logs when an Alert fires against you. Its System Integrity, though, is its own, listed on its equipment table. What an enemy who breaches your deck's Node can reach from there is the GM's call.",
+  deckNode: "Every powered device you carry projects a Node of its own. A device's Node takes its Security Rating and Cipher Save Bonus from the Node Attributes table at the device's own tier. A Standard Smartdeck projects a Tier 0 Node (Security Rating 12, Cipher Save Bonus +4); an Apex deck projects a Tier 5 Node (Security Rating 22, +9). B&E Buddies do the same at their tiers. This is the Security Rating the deck's own traits defend (Encrypted Comms), the Node an enemy Codebreaker has to breach to reach your hardware, and the signature IC logs when an Alert fires against you. Its System Integrity, though, is its own, listed on its equipment table. What an enemy who breaches your deck's Node can reach from there is the GM's call.",
   mountedFirewall: "A Smartdeck can mount one Firewall from the Firewall table. It costs no Mod Slot, just the Glimmer. Its Security Bonus adds to the Deck-Node's Security Rating. Its Damage Threshold subtracts from every incoming cipher damage roll, IC Counterattacks included, and is the number a Codebreaker subtracts when they intercept an IC Counterattack personally.\n\nA Firewall can't stop LinkDeath feedback: that surge comes up the Links you opened yourself, inside the wall.\n\nA B&E Buddy can't mount a Firewall. A Burner Relay's Node lives for the moment it fires and matters to nobody.",
 
   /* The two repair paths, one row each, so the Codex can address each by name (the Bricked
