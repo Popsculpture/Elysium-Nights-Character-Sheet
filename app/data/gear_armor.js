@@ -30,7 +30,7 @@ EN.gearCatalog.armor = {
     "Powered Exoframe": "An exoframe is powered armor you climb into. Exoframes use the Powered trait. Wearing one requires Heavy Armor proficiency. Operating one at full effect requires Powered Frames proficiency. This is the training referred to by the Powered trait and the frames' Powered Benefits. Without that training, the Powered trait imposes its usual drawbacks: reduced Speed and Snag on Agility checks.",
     /* The Handbook's Mystech Armor intro, trimmed (PHB:14212). It shows on both desktops. */
     "Mystech Armor": "Mystech armor fuses synthetic engineering with the Flow through conductive thread and tuned plate. It is rarer than anything in the standard catalog, almost always Contraband, and reads as Flow-touched to anyone watching for it. Mystech armor uses the Mystech trait. The suits themselves aren't in any catalog. Getting one starts with finding someone who has seen one.",
-    "Physical Shield": "A shield costs you a hand. While wielded, it adds a flat Defense bonus and a Block die that sharpens your Block. Uses the Block, Full Defense, Stacking, and Shield Durability rules.",
+    "Physical Shield": "A shield costs you a hand. While wielded, it adds a flat Defense bonus and a Block die that sharpens your Block. Uses the Block, Full Defense, and Shield Durability rules.",
     "Warding Focus": "A Warding Focus channels Flow into a shaped barrier, reinforcing the Ward defense instead of your armor, so it works without armor at all. Foci are Worn, carry the Focus and Mystech traits, and read as Flow-touched. You benefit from only one Warding Focus at a time, and foci don't use Shield Durability."
   },
 

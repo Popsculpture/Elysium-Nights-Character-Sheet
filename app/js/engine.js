@@ -45,14 +45,15 @@ EN.engine = (function () {
      combat.js and not here. That is also why a printed sheet correctly passes 0: a sheet is a
      snapshot of the character, and Drowsy's -2 belongs to the moment, not to the record.
 
-     Rule, PHB p. 58 Combat Sequence: "Roll d20 + Caliber + Agility Modifier or Wits Modifier.
-     Highest acts first." The player picks Agility or Wits; Caliber is always added.
+     Rule, PHB Combat Sequence (13 Dec 2026): "Roll d20 + Caliber + Agility Modifier or Wits
+     Modifier, whichever is higher. Highest acts first. Flat bonuses to Initiative don't stack. Use
+     the highest." So the engine takes the higher of the two modifiers (the old player pick is gone;
+     a stored ch.initAttr is ignored) and uses the single highest flat bonus (lineage or chrome).
 
      2026-10-28 creation playtest (A1): `total` now CARRIES Caliber, so the number on every
      surface is the whole bonus a d20 is added to (Kest, Level 1: 1 + the higher modifier).
      `bonus` is the old Caliber-less sum, kept for any reader that adds Caliber itself.
-     The modifier is the player's pick, stored on the character as `initAttr` ("AGI" or "WIT",
-     carried here as d.initChoice); with no pick it defaults to the higher (Agility on a tie).
+     The modifier is the higher of Agility and Wits (Agility on a tie); `chosen` is always false.
      `label` is the sheet's text, for example "+4 (Wits)". A tie between two combatants goes to
      the higher modifier USED, which is `mod`.
 
@@ -68,8 +69,8 @@ EN.engine = (function () {
     var wit = (attrs.WIT || {}).mod || 0;
     var pre = (attrs.PRE || {}).mod || 0;
     var best = wit > agi ? "WIT" : "AGI";
-    var choice = (d.initChoice === "AGI" || d.initChoice === "WIT") ? d.initChoice : null;
-    var attr = choice || best;
+    var choice = null;   // the pick is gone: the rule is "whichever is higher"
+    var attr = best;
     var useWit = attr === "WIT";
     var cal = typeof d.caliber === "number" ? d.caliber : 0;
     var lineage = (d.lineageInit && d.lineageInit.caliber) || 0;
@@ -80,7 +81,8 @@ EN.engine = (function () {
        the Edge comes from; the Edge itself never stacks. */
     var edgeSources = (d.initEdgeSources || []).slice();
     var m = useWit ? wit : agi;
-    var bonus = m + lineage + cyber + cond;
+    var flat = Math.max(lineage, cyber);   // flat Initiative bonuses don't stack: use the highest
+    var bonus = m + flat + cond;
     var total = cal + bonus;
     var overrides = [];
     if (d.initRiskAssessment) overrides.push({ source: "Risk Assessment", text: "Wits in place of Agility" });
@@ -91,7 +93,7 @@ EN.engine = (function () {
       // reads Presence, and with no pick the higher of the two again
       var sAttr = choice === "AGI" ? "AGI" : choice === "WIT" ? "PRE" : (pre > agi ? "PRE" : "AGI");
       var sMod = sAttr === "PRE" ? pre : agi;
-      var sTotal = cal + sMod + lineage + cyber + cond;
+      var sTotal = cal + sMod + flat + cond;
       social = { attr: sAttr, attrName: sAttr === "PRE" ? "Presence" : "Agility", mod: sMod, total: sTotal, edge: true,
                  source: "Cold Reader", label: fmtMod(sTotal) + " (" + (sAttr === "PRE" ? "Presence" : "Agility") + ")" };
     }
@@ -100,7 +102,7 @@ EN.engine = (function () {
       attrName: useWit ? "Wits" : "Agility",
       mod: m,
       best: best, chosen: !!choice, agi: agi, wit: wit,
-      caliber: cal, lineage: lineage, cyber: cyber, cond: cond,
+      caliber: cal, lineage: lineage, cyber: cyber, flat: flat, cond: cond,
       edge: !!(d.lineageInit && d.lineageInit.edge) || edgeSources.length > 0,
       edgeSources: edgeSources,
       bonus: bonus,
@@ -4966,9 +4968,7 @@ EN.engine = (function () {
       resistNotes: conditionalResistances(ch),
       lineageInit: { caliber: linMech.initCaliber ? cal : 0, edge: linMech.initEdge },
       cyberInit: (cyberFlat.init || 0),   // Reflex Booster "+2" / "+4" at Blackware
-      // the player's Initiative modifier pick ("AGI" or "WIT"; null = the higher), and the two
-      // features that speak to it; initiative() reads all three
-      initChoice: (ch.initAttr === "AGI" || ch.initAttr === "WIT") ? ch.initAttr : null,
+      // the two features that speak to Initiative; initiative() reads both
       initRiskAssessment: ch.subclass === "the_suit",
       initColdReader: talentHeld(ch, "cold-reader"),
       encumbrance: enc,

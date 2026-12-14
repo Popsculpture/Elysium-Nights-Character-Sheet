@@ -79,7 +79,7 @@ EN.recovery = {
     // Calculating Wounds (a one row Trait / Value table)
     max: { trait: "Maximum Wounds", value: "Equal to your **Body score** (not modifier)" },
     effects: [
-      "Taking **Wound damage** reduces both **current** and **maximum Vitality** by the same amount.",
+      "Taking **Wound damage** reduces both **current** and **maximum Vitality** by the same amount (maximum never below 1).",
       "Certain effects bypass Vitality entirely and inflict **direct Wound damage**.",
       "When taking Wound damage, make a **Body Save** (DC 10 or half the Wound damage taken, whichever is higher).",
       ["**Failure:** Gain 1 Fatigue and suffer a Critical Wound (roll on the Critical Wound Table)."],
@@ -241,8 +241,8 @@ EN.recovery = {
     treatFatigue: {
       use: "Used to accelerate recovery from exhaustion (requires 1 hour or more).",
       rows: [
-        { fatigue: "1-3 (Mild)",     snag: "2", equipment: "Basic Medkit", effect: "Reduce Fatigue by 1." },
-        { fatigue: "4-5 (Severe)",   snag: "4", equipment: "Advanced Medkit (+2, or +1 Edge Die) or Flow-assisted", effect: "Reduce Fatigue by 1. A negative Margin (Failure) prevents further treatment until a Long Rest." },
+        { fatigue: "1 to 3 (Mild)",     snag: "2", equipment: "Basic Medkit", effect: "Reduce Fatigue by 1." },
+        { fatigue: "4 to 5 (Severe)",   snag: "4", equipment: "Advanced Medkit (+2, or +1 Edge Die) or Flow-assisted", effect: "Reduce Fatigue by 1. A negative Margin (Failure) prevents further treatment until a Long Rest." },
         { fatigue: "6 (Helpless)",   snag: "5", equipment: "Specialized facility or Flow chamber", effect: "Reduce Fatigue by 1 and stabilize. Requires 8 hours." }
       ]
     }

@@ -86,7 +86,7 @@ EN.resolution = {
       { type: "Ranged Attack", formula: "d20 + Agility Modifier + Weapon Proficiency Bonus", target: "vs Defense" },
       { type: "Flow Attack", formula: "d20 + Flow Modifier + Caliber", target: "vs Defense" },
       { type: "Flow Save DC", formula: "8 + Flow Modifier + Caliber", target: "vs DC set by attacker or effect" },
-      { type: "Quick Hack", formula: "d20 + Tech Modifier + Systems Proficiency Bonus + Device Bonus", target: "vs system DC" },
+      { type: "Quick Hack", formula: "d20 + Tech Modifier + Systems Proficiency Bonus + Device Bonus", target: "vs Security Rating" },
       { type: "Contested Action", formula: "Both roll d20 + modifiers + the relevant Skill, Weapon, Systems, or Vehicle Proficiency Bonus", target: "Higher total wins" }
     ],
     crits: [
@@ -224,7 +224,7 @@ EN.resolution = {
   },
 
   autoResolve: [
-    { name: "Natural 20", text: "Always succeeds in stress checks using the d20 Method." },
+    { name: "Natural 20", text: "Always succeeds in stress checks using the d20 Method, at worst as a Costly Success." },
     { name: "Natural 1", text: "Always fails in stress checks using the d20 Method." },
     { name: "Margin Mastery", text: "If your Attribute Modifier + the relevant Skill, Weapon, Systems, or Vehicle Proficiency Bonus is 10 or more above the DC, you succeed automatically without rolling." },
     { name: "Margin Failure", text: "If the DC is 10 or more above your maximum possible total, the attempt automatically fails." },
@@ -287,7 +287,7 @@ EN.resolution = {
        which could disagree with the Group Outcome Table printed directly beneath it. */
     group: {
       intro: "Several characters roll together toward one objective. The table measures the whole effort, not the loudest roll.",
-      d20Process: "1. Each Freelancer rolls a d20 + relevant modifier against the DC.\n2. Record each Freelancer's Margin: positive for those who met or exceeded the DC, negative for those who fell short.\n3. Calculate the Average Margin: add every Margin together and divide by the number of Freelancers. Round down, toward the worse result: +2.6 counts as +2, and -0.4 counts as -1. The average, read on the Group Outcome Table, is the group's outcome.",
+      d20Process: "1. Each Freelancer rolls a d20 + relevant modifier against the DC.\n2. Record each Freelancer's Margin: zero or positive for those who met or exceeded the DC, negative for those who fell short.\n3. Calculate the Average Margin: add every Margin together and divide by the number of Freelancers. Round down, toward the worse result: +2.6 counts as +2, and -0.4 counts as -1. The average, read on the Group Outcome Table, is the group's outcome.",
       poolProcess: "1. Each Freelancer builds their own Dice Pool, including their specific Edge and Snag Dice, and rolls.\n2. Each Freelancer calculates their individual Margin.\n3. Add all individual Margins together to find the Group Net Margin, read on the Group Outcome Table.",
       outcomes: [
         { d20: "+6 or higher", pool: "+4 or more", result: "Flawless Success", desc: "The group performs in perfect rhythm. Gain an ongoing advantage, conserve time, or recover limited resources." },

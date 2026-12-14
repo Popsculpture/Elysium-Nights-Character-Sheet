@@ -800,7 +800,7 @@ EN.quickstart.job = {
         after: "Each d10: 1 to 5 nothing, 6 to 9 one, 10 two. Margin = successes - failures. +3 Flawless, +1 to +2 Costly, 0 Mixed (a cost that follows them), -1 to -2 Failure, -3 Critical Failure. Untrained: +2 Snag Dice." },
       { kind: "table", name: "The Round",
         lead:
-        "Initiative: d20 + Caliber + Agility or Wits. Turn: Action, Move (or a Swift, or a second Impulse), Free stuff. One Impulse per round off-turn. Complex uses Action and Move.\n" +
+        "Initiative: d20 + Caliber + Agility or Wits, whichever is higher. Turn: Action, Move (or a Swift, or a second Impulse), Free stuff. One Impulse per round off-turn. Complex uses Action and Move.\n" +
         "Attack: melee d20 + Body + Weapon Prof; ranged d20 + Agility + Weapon Prof; vs Defense. Ranged with an enemy adjacent: Snag. Natural 20: at least a Strong Hit.",
         columns: ["Margin", "Result"],
         rows: [

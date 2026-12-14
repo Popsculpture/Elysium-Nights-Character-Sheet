@@ -49,7 +49,7 @@ EN.movement = {
     { name: "Difficult Terrain", text: "Costs 2 Speed per space." },
     { name: "Through a Body", text: "An ally's space, or the space of an enemy at least one Size smaller than you, costs 2 Speed to cross. Anyone else is a wall. You can't end your movement there." },
     { name: "Jump / Leap",    text: "1 Speed per space crossed." },
-    { name: "Vault / Climb",  text: "2-3 Speed per space depending on difficulty." },
+    { name: "Vault / Climb",  text: "2 to 3 Speed per space depending on difficulty." },
     { name: "Dash",           text: "Spend your Action to gain a new movement pool equal to your Speed." }
   ],
 
@@ -94,7 +94,7 @@ EN.movement = {
       { mod: "+2",          long: 4, high: 2, standing: "2 long, 1 high" },
       { mod: "+3 or higher", long: 5, high: 2, standing: "2 long, 1 high" }
     ],
-    cost: "A jump costs **1 Speed per space crossed**. The run-up costs Speed too, because it is movement. Climbing and vaulting still cost 2-3 per space.",
+    cost: "A jump costs **1 Speed per space crossed**. The run-up costs Speed too, because it is movement. Climbing and vaulting still cost 2 to 3 per space.",
     // the next three are the book's bold run-in heads ("Going farther.", "Landing.", "Doubling.")
     farther: { name: "Going farther", text: "To beat your jump distance, make an **Athletics (Body)** check as part of the jump: **DC 15** buys 1 more space, **DC 20** buys 2. Nothing buys a third. On a failure you come down at the edge of your normal distance. If there is nothing under you, see **Falling & Forced Movement**." },
     landing: { name: "Landing", text: "Make an **Acrobatics (Agility)** check to land only when the place you are coming down is unsafe: a ledge the width of your boot, wet rebar, a moving train car, a space someone is already standing in. Failure puts you **Prone** where you land." },

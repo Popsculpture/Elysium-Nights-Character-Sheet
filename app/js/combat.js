@@ -1047,7 +1047,7 @@ EN.combatView = (function () {
     wounds = eng.clamp(wounds, 0, woundsMax);
     var woundsLost = woundsMax - wounds;
     // Wound damage reduces both current and maximum Vitality
-    var vitMax = Math.max(0, (d.vitalityMax || 0) - woundsLost);
+    var vitMax = Math.max(1, (d.vitalityMax || 0) - woundsLost);   // Wounds lower the maximum, never below 1
     var vit = (ch.vitality && ch.vitality.current != null) ? ch.vitality.current : vitMax;
     vit = eng.clamp(vit, 0, vitMax);
     var vigor = (ch.vitality && ch.vitality.temp) || 0;
@@ -1137,7 +1137,7 @@ EN.combatView = (function () {
       var nw = eng.clamp(s.wounds + amount, 0, s.woundsMax);
       c.wounds.current = nw;
       if (nw > 0 && s.wounds <= 0) { c.stable = false; c.deathSaves = { s: 0, f: 0 }; }  // restoring a Wound ends Dying/Stable
-      var vitMax = Math.max(0, (d.vitalityMax || 0) - (s.woundsMax - nw));
+      var vitMax = Math.max(1, (d.vitalityMax || 0) - (s.woundsMax - nw));
       if (nw < s.wounds) {
         woundsLost = s.wounds - nw;
         c.vitality.current = Math.max(0, Math.min(vitMax, s.vit - woundsLost));
@@ -1399,7 +1399,7 @@ EN.combatView = (function () {
       var nw = noWoundRecovery ? s.wounds : eng.clamp(s.wounds + Math.max(1, bodMod), 0, s.woundsMax);
       c.wounds.current = nw;
       if (nw > 0) { c.stable = false; c.deathSaves = { s: 0, f: 0 }; }
-      c.vitality.current = Math.max(0, (d.vitalityMax || 0) - (s.woundsMax - nw));  // full Vitality (wound-adjusted)
+      c.vitality.current = Math.max(1, (d.vitalityMax || 0) - (s.woundsMax - nw));  // full Vitality (wound-adjusted, never below 1)
       c.vitality.temp = 0;
       c.resilience.spent = 0; clearShortRest(c);                            // all Resilience Dice; the next Short Rest starts fresh
       c.featureUses = {};                                                   // all limited-use features refresh
@@ -4455,13 +4455,13 @@ EN.combatView = (function () {
         rules: [["bx-space", "Space, Speed & Area"], ["mv-move", "Movement & Terrain"]]
           .concat(spReduced || dg.speedPenalty ? [["mv-move/speed-reductions", "Speed reductions"]] : [])
           .concat(d.encumbrance && d.encumbrance.speedDelta ? [["sk-load", "Encumbrance & Load"]] : []) },
-      /* PHB p. 58: "Roll d20 + Caliber + Agility Modifier or Wits Modifier." The player picks the
-         modifier (ch.initAttr), defaulting to the higher; the picker sits in the panel. */
+      /* PHB Combat Sequence: "Roll d20 + Caliber + Agility Modifier or Wits Modifier, whichever is
+         higher ... Flat bonuses to Initiative don't stack. Use the highest." */
       INIT: { title: "Initiative", total: initVal, sign: true,
-        formula: "Caliber + Agility or Wits Modifier (your pick" + (init.chosen ? "" : ", the higher by default") + ")" + (d.lineageInit && d.lineageInit.caliber ? " + lineage" : "") + (d.cyberInit ? " + chrome" : "") + (fx.init ? " + conditions" : ""),
-        rows: [bdRow("Caliber", init.caliber), bdRow((initAttr === "WIT" ? "Wits" : "Agility") + " modifier" + (init.chosen ? " (your pick)" : " (the higher of Agility/Wits)"), initMod, chromeNote(initAttr))]
-          .concat(d.lineageInit && d.lineageInit.caliber ? [bdRow("Lineage · Static Premonition", d.lineageInit.caliber)] : [])
-          .concat(d.cyberInit ? [bdRow("Chrome · Reflex Booster", d.cyberInit)] : [])
+        formula: "Caliber + the higher of Agility or Wits Modifier" + (d.lineageInit && d.lineageInit.caliber || d.cyberInit ? " + the highest flat bonus" : "") + (fx.init ? " + conditions" : ""),
+        rows: [bdRow("Caliber", init.caliber), bdRow((initAttr === "WIT" ? "Wits" : "Agility") + " modifier (the higher of Agility/Wits)", initMod, chromeNote(initAttr))]
+          .concat(d.lineageInit && d.lineageInit.caliber ? [bdRow("Lineage · Static Premonition", d.lineageInit.caliber, d.cyberInit ? "flat bonuses don't stack, the highest counts" : null)] : [])
+          .concat(d.cyberInit ? [bdRow("Chrome · Reflex Booster", d.cyberInit, d.lineageInit && d.lineageInit.caliber ? "flat bonuses don't stack, the highest counts" : null)] : [])
           .concat(fx.init ? [bdRow("Conditions", fx.init)] : []),
         // the Edge names every source the engine found (Tuned Synapses, First Responder, Veteran Instincts); it never stacks
         foot: ("Initiative roll = d20 + this. A tie goes to the higher modifier used (" + init.attrName + " " + eng.fmtMod(initMod) + ")." + (init.edge
@@ -5191,23 +5191,6 @@ EN.combatView = (function () {
     var spDisplay = _SM.spDisplay;
     var defAttrName = _SM.defAttrName;
     var BD = _SM.BD;
-    /* The Initiative modifier picker: AGILITY, WITS, or HIGHER (no pick stored, so it follows the
-       scores). Stored on the character as initAttr; each button shows what that pick totals. */
-    function initPicker() {
-      var cal = init.caliber, rest = init.lineage + init.cyber + init.cond;
-      function opt(key, label, total) {
-        var on = key ? init.chosen && init.attr === key : !init.chosen;
-        return el("button.btn.sm" + (on ? ".primary" : ""), { dataset: { initPick: key || "auto" }, "aria-pressed": on ? "true" : "false",
-          onclick: function () { setInitAttr(key); } },
-          label + " " + eng.fmtMod(total));
-      }
-      return el("div.row.wrap", { dataset: { initPicker: "1" }, style: { gap: "6px", margin: "0 0 6px" } }, [
-        opt("AGI", "AGILITY", cal + init.agi + rest),
-        opt("WIT", "WITS", cal + init.wit + rest),
-        opt(null, "HIGHER", cal + Math.max(init.agi, init.wit) + rest)
-      ]);
-    }
-    BD.INIT.controls = initPicker();
     function fmtVal(r) { return r.raw ? String(r.val) : (r.val >= 0 ? "+" : "") + r.val; }
     function titleFor(bd) {
       var lines = [bd.title + " = " + (bd.sign ? eng.fmtMod(bd.total) : bd.total)];

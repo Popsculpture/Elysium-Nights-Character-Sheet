@@ -92,7 +92,7 @@ EN.grid = {
   cipherAttackFormula: "Cipher Attack: d20 + Tech Modifier + Systems Proficiency Bonus + Device Bonus vs. Node's Security Rating.",
   cipherSaveFormula: "Cipher Save DC: 8 + Tech Modifier + Systems Proficiency Bonus. Nodes resist save-based ciphers with d20 + Cipher Save Bonus.",
   cipherOutcomes: "Node fails its save: cipher takes full effect. Node succeeds: cipher is resisted, and IC automatically retaliates.",
-  cipherComplexityNote: "Complexity runs 0 to 5. Standard Users run Complexity 0; Complexity 1+ is Power User territory, and a Codebreaker's Smartdeck sets their ceiling. The one exception is a B&E Buddy's baked-in suite, which runs at the Buddy's own tier in anyone's hands. Casting cost (Codebreaker): Complexity 0 free; 1-3 cost 1 Bandwidth; 4-5 cost 2 Bandwidth; Signature ciphers a flat 1 Bandwidth. A deck with the Quantum Core trait runs Complexity 4 and 5 for 1 Bandwidth instead of 2.",
+  cipherComplexityNote: "Complexity runs 0 to 5. Standard Users run Complexity 0; Complexity 1+ is Power User territory, and a Codebreaker's Smartdeck sets their ceiling. The one exception is a B&E Buddy's baked-in suite, which runs at the Buddy's own tier in anyone's hands. Casting cost (Codebreaker): Complexity 0 free; 1 to 3 cost 1 Bandwidth; 4 to 5 cost 2 Bandwidth; Signature ciphers a flat 1 Bandwidth. A deck with the Quantum Core trait runs Complexity 4 and 5 for 1 Bandwidth instead of 2.",
   cipherDamage: [
     { complexity: "Standard", c: 0, roll: "1d6" },
     { complexity: "Improved", c: 1, roll: "2d6" },

@@ -452,10 +452,10 @@ EN.rules = {
   /* Derived formula helpers (documented for the UI) ----------------------- */
   formulas: {
     speed:    "6 + Agility Modifier (minimum 3)",
-    defense:  "10 + Agility Modifier + Cover + Active Defense Bonuses",
+    defense:  "10 + Agility Modifier + Shield + Cover + Active Defense Bonuses",
     wounds:   "Maximum Wounds = Body score; Critical Condition at 50% or less of maximum Wounds",
     passive:  "10 + Attribute Modifier + Skill Proficiency Bonus + Caliber inside a Skill Focus (+5 Edge / -5 Snag)",
-    save:     "d20 + Attribute Modifier + Caliber (if Saving Throw Focus, no proficiency required)",
+    save:     "d20 + Attribute Modifier, + Caliber if it matches one of your two Saving Throw Focuses (no proficiency required)",
     melee:    "d20 + Body Modifier + Weapon Proficiency Bonus",
     ranged:   "d20 + Agility Modifier + Weapon Proficiency Bonus",
     check:    "d20 + Attribute Modifier + Skill Proficiency Bonus + Situational (static modifiers cap at +15; Focus Caliber rides outside the cap)",

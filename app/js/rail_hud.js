@@ -147,7 +147,7 @@ EN.deck.hud = (function () {
     var wnd = act("Wound", "bad", "wound", function () { var c = C; core().healWounds(c.ch, c.d, -AMT.wd); }),
         whl = act("Heal", "ok", "wound-heal", function () { var c = C; core().healWounds(c.ch, c.d, AMT.wd); });
     root.appendChild(el("div.dk-row", null, [wnd, whl]));
-    root.appendChild(el("p.dk-note", null, ["A Wound taken lowers your current and maximum Vitality by the same amount, and calls for a Body Save. "]));
+    root.appendChild(el("p.dk-note", null, ["A Wound taken lowers your current and maximum Vitality by the same amount (maximum never below 1), and calls for a Body Save. "]));
     var ws = bookSave();
     wnd.title = "Take Wounds (also lowers current & max Vitality)" + (ws ? "\n" + ws : "");
     whl.title = "Heal Wounds (restores max Vitality)";
