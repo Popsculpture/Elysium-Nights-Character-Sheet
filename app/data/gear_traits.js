@@ -103,10 +103,11 @@ EN.gearCatalog.firingModes = ["Single Shot", "Semi-Automatic", "Burst Fire", "Fu
 /* PHB Gear Traits, Firing Modes: what a firing mode is, printed at the head of the Codex entry. */
 EN.gearCatalog.firingModesIntro = "Firing modes are traits that describe how a weapon spends ammo and delivers attacks. A weapon may list one or more modes in its Traits line. Unless a rule says otherwise, you choose one firing mode each time you attack with that weapon.";
 
-/* The book's Firing Modes entry ends with an optional rule that the Crew Served trait refers to
-   ("any Jam or Mishap"): PHB Gear Traits, Firing Modes, Optional (Weapon Jam), word for word. The
-   Codex prints it under the mode links. It is the GM's call, so nothing here is computed. */
-EN.gearCatalog.firingModesNote = "Optional (Weapon Jam): On a Natural 1 with a firearm, the GM may rule the weapon Jams. A Jammed weapon can't fire until cleared with a Swift Action. Reliable ignores this (a Natural 1 is a simple miss). Crew Served weapons are cleared automatically by the loader.";
+/* The book's Firing Modes entry ends with the Weapon Jam rule that the Crew Served trait refers to
+   ("any Jam or Mishap"): PHB Gear Traits, Firing Modes, Weapon Jam, word for word (a standard rule since
+   the 13 Dec 2026 books, optional before). The Codex prints it under the mode links; the roll tray
+   marks the weapon Jammed on a Natural 1 (js/combat.js, rollTrayCommit). */
+EN.gearCatalog.firingModesNote = "Weapon Jam: On a Natural 1 with a firearm, the weapon Jams. A Jammed weapon can't fire until cleared with a Swift Action. Reliable ignores this (a Natural 1 is a simple miss). Crew Served weapons are cleared automatically by the loader.";
 
 /* PRINTED TRAIT TO GLOSSARY KEY. A catalog prints a trait the way the book does ("Armor
    Piercing 2", "Area 3 cone", "Thrown (4/12)", "Wear 12"); the glossary keys it once

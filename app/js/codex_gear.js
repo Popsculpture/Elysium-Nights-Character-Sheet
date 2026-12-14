@@ -120,8 +120,8 @@ window.EN = window.EN || {};
           if (i) line.appendChild(document.createTextNode(" · "));
           line.appendChild(K.link("gr-traits/" + slug(m), m));
         });
-        /* the book's optional Weapon Jam rule closes the entry (PHB Gear Traits, Firing Modes) */
-        // an optional rule (Settings): off, Firing Modes ends at the mode list
+        /* the book's Weapon Jam rule closes the entry (PHB Gear Traits, Firing Modes) */
+        // a Settings switch stays for a table that drops it: off, Firing Modes ends at the mode list
         var jamNote = g.firingModesNote && (!EN.launch || !EN.launch.rule || EN.launch.rule("weaponJam")) ? g.firingModesNote : "";
         var jam = jamNote ? K.linkify(el("p"), jamNote, { conditions: true }) : null;
         var modesIntro = g.firingModesIntro ? K.linkify(el("p"), g.firingModesIntro, { conditions: true }) : null;

@@ -233,8 +233,8 @@ EN.threats = {
     ] }
   ],
 
-  /* Threat Conventions, GMH p56: the six rules that govern every threat in the
-     book. Carried as prose because they are prose: none of them is a number the
+  /* Threat Conventions, GMH p56: the rules that govern every threat in the
+     book (six, and since 13 Dec 2026 a seventh on crits and Margin). Carried as prose because they are prose: none of them is a number the
      app resolves. The qualifiers matter and are kept: Vitality only holds
      "unless an entry grants them", and the one Impulse may go to a listed
      defense OR an Opportunity Attack. */
@@ -244,6 +244,7 @@ EN.threats = {
     "One defensive Impulse. Minions get none. Standards and Elites get one Impulse Action per round, usable for the defensive options their entry lists or for an Opportunity Attack. Solos have their own economy: see Running Solos.",
     "Threats don't roll Death Saves. 0 Vitality resolves the question. The exception is anyone the crew is paid to bring in breathing, in which case the body is Dying and the clock from Vitality & Recovery is now the crew's problem.",
     "Threats use flat bonuses. No proficiency tiers, no Caliber. The stat block's number is the whole number.",
+    "Crits and Margin work normally. A threat's Margin earns Strong and Critical Hits, and its natural 20 moves the hit one tier up, the same as a Freelancer's. On a Critical Hit, add the maximum of each weapon damage die in its damage line. A Minion never lands a Critical Hit: anything that would be one is a Strong Hit (the number in parentheses plus 1d4). Crit effects trigger only on a natural 20. A Graze deals the bonus after the dice in its damage line (the +3 in 1d8+3), or nothing if there isn't one.",
     "A named weapon is the catalog weapon. The die and the traits belong to the gear, the flat bonus and the number of attacks belong to the threat. When the gear itself is better than the catalog, the Gear line says so."
   ],
   /* GMH p56, the run-in "Morale (optional rule)." The Codex card carries that run-in

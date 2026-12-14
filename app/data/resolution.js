@@ -90,8 +90,8 @@ EN.resolution = {
       { type: "Contested Action", formula: "Both roll d20 + modifiers + the relevant Skill, Weapon, Systems, or Vehicle Proficiency Bonus", target: "Higher total wins" }
     ],
     crits: [
-      { roll: "Natural 20", effect: "An attack is a critical hit: it counts as at least a Strong Hit and triggers any weapon or Invocation crit effect. Skill checks can only achieve critical success results if you have appropriate tools, gear, or situational advantages. Otherwise, treat the roll as a normal success." },
-      { roll: "Natural 1", effect: "Attacks automatically miss and may cause a mishap. Skill checks fail dramatically." }
+      { roll: "Natural 20", effect: "An attack always hits and moves one tier up the Attack Margin Table: anything below a Strong Hit becomes a Strong Hit, and a Strong Hit becomes a Critical Hit. A Critical Hit that rolled a natural 20 also lands a strong weapon effect (disarm, knockdown, rupture, etc.). A weapon or feature that crits on a 19 or 20 (or 18 to 20) treats those rolls as a natural 20. A Flow Attack's Critical Hit adds your Flow Modifier and the maximum value of one damage die instead of weapon dice (see Invocation Checks). Anything that triggers on a critical hit (a feature, mod, weapon trait, or shield) triggers only when the attack rolls a natural 20. A Critical Hit from Margin alone adds damage and nothing else. Skill checks can only achieve critical success results if you have appropriate tools, gear, or situational advantages. Otherwise, treat the roll as a normal success." },
+      { roll: "Natural 1", effect: "Attacks automatically miss, and a firearm Jams (see Weapon Jam). Any other mishap is the GM's call. Skill checks fail dramatically." }
     ]
   },
 

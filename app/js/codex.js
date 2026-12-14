@@ -1667,6 +1667,7 @@ EN.codexView = (function () {
       var C = EN.combat;
       return (C.attackResolution ? [K.ruleBlock("Resolution", C.attackResolution)] : [])
         .concat((C.attackMargins || []).map(function (m) { return K.ruleBlock(m.margin + " · " + (m.result || ""), m.outcome); }))
+        .concat(C.grazeNote ? [K.ruleBlock("Graze", C.grazeNote)] : [])
         // how far a melee attack reaches belongs beside the attack it limits
         .concat(C.reachCapText ? [K.ruleBlock("Reach Caps", C.reachCapText)] : []);
     } },

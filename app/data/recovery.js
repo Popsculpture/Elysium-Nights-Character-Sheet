@@ -80,7 +80,7 @@ EN.recovery = {
     max: { trait: "Maximum Wounds", value: "Equal to your **Body score** (not modifier)" },
     effects: [
       "Taking **Wound damage** reduces both **current** and **maximum Vitality** by the same amount.",
-      "Critical hits or certain effects may bypass Vitality entirely and inflict **direct Wound damage**.",
+      "Certain effects bypass Vitality entirely and inflict **direct Wound damage**.",
       "When taking Wound damage, make a **Body Save** (DC 10 or half the Wound damage taken, whichever is higher).",
       ["**Failure:** Gain 1 Fatigue and suffer a Critical Wound (roll on the Critical Wound Table)."],
       "At **50 percent or less of total Wounds**, gain **Critical Condition**."

@@ -195,6 +195,12 @@ EN.combatView = (function () {
       c.log = Array.isArray(c.log) ? c.log : [];
       c.log.unshift(entry);
       if (c.log.length > 30) c.log.length = 30;
+      /* WEAPON JAM is a standard rule (13 Dec 2026 books): a Natural 1 with a firearm Jams it, no GM call. Reliable
+         makes the 1 a simple miss, and a Crew Served weapon's loader clears it automatically. */
+      if (ctx.firearm && res.nat === 1 && jamOn(c) && !jamExempt(ctx.traits)) {
+        c.weaponJams = c.weaponJams || {};
+        c.weaponJams[jamKeyOf(ctx.weaponKey, ctx.weaponName)] = true;
+      }
     }, { silent: true });
     // a Wound damage Body Save rolled from its prompt settles that prompt (see settleWoundSave)
     if (ctx.woundSave) settleWoundSave(ctx.woundSave, res.total);
@@ -224,6 +230,8 @@ EN.combatView = (function () {
         c.resources.current[ctx.moxie.name] = Math.max(0, cur - 1);
       }
       if (Array.isArray(c.log) && c.log.length) { c.log[0].nat = 10; c.log[0].total = next.total; c.log[0].crit = next.crit; c.log[0].fumble = false; c.log[0].pure = true; }
+      // the 1 that jammed the weapon is not a 1 any more
+      if (roll.nat === 1 && ctx.firearm && c.weaponJams) delete c.weaponJams[jamKeyOf(ctx.weaponKey, ctx.weaponName)];
     }, { silent: true });
     if (ctx.woundSave) settleWoundSave(ctx.woundSave, next.total);   // the rescued total is the one that stands
     _rollTray.roll = next;
@@ -381,7 +389,7 @@ EN.combatView = (function () {
     // only carries the crit so the damage tray marks it and the log keeps it
     var dmgHandoff = (roll && !anim && ctx.dmg) ? el("div", { style: { padding: "12px 16px 0", textAlign: "center" } }, [
       el("button.btn.sm", {
-        title: crit ? "Roll this weapon's damage. A critical hit counts as at least a Strong Hit and triggers any weapon crit effect." : "Roll this weapon's damage",
+        title: crit ? "Roll this weapon's damage. A natural 20 moves the hit one tier up the Attack Margin Table." : "Roll this weapon's damage",
         style: { color: "var(--ember)", borderColor: "var(--ember)", padding: "6px 18px", fontSize: "12px", letterSpacing: ".06em" },
         onclick: function () { var dc = Object.assign({}, ctx.dmg, { crit: crit }); closeRollTray(); openDmgTray(dc); }
       }, (crit ? "◆ ROLL DAMAGE →" : "ROLL DAMAGE →")) ]) : null;
@@ -405,15 +413,13 @@ EN.combatView = (function () {
     }
     if (roll && !anim && ctx.firearm && roll.nat === 1 && jamOn()) {
       var jt = ctx.traits || [];
-      var reliable = jt.some(function (t) { return /^Reliable\b/.test(t); }), crew = jt.some(function (t) { return /^Crew Served\b/.test(t); });
-      jamOffer = el("div", { style: { padding: "10px 16px 0", textAlign: "center" } }, [
-        reliable ? null
-        : crew ? el("div.mono.tray-jam", { dataset: { jam: "crew" }, style: { fontSize: "10.5px", color: "var(--text3)" }, text: "Crew Served: if the GM rules a Jam, the loader clears it automatically." })
-        : jammedNow ? el("div.mono.tray-jam", { dataset: { jam: "jammed" }, style: { fontSize: "11px", color: "var(--warn)", letterSpacing: ".1em" }, text: "JAMMED · CLEAR IT WITH A SWIFT ACTION" })
-        : el("button.btn.sm.tray-jam", { dataset: { jam: "offer" }, title: "Optional (Weapon Jam): on a Natural 1 with a firearm, the GM may rule the weapon Jams. Mark it only on the GM's call.",
-            style: { color: "var(--warn)", borderColor: "var(--warn)", padding: "6px 16px", fontSize: "12px" },
-            onclick: function () { setJammed(jamKey, true); toast(ctx.weaponName + " Jammed: it can't fire until cleared with a Swift Action."); } }, "MARK JAMMED · GM'S CALL")]);
-      if (reliable) jamOffer = null;   // Reliable ignores the rule: a Natural 1 is a simple miss
+      var crew = jt.some(function (t) { return /^Crew Served\b/.test(t); });
+      // the roll itself marked the weapon Jammed (see rollTrayCommit); Reliable ignores the rule
+      jamOffer = jamExempt(jt) ? (crew ? el("div", { style: { padding: "10px 16px 0", textAlign: "center" } }, [
+          el("div.mono.tray-jam", { dataset: { jam: "crew" }, style: { fontSize: "10.5px", color: "var(--text3)" }, text: "Crew Served: the loader clears a Jam automatically." })]) : null)
+        : el("div", { style: { padding: "10px 16px 0", textAlign: "center" } }, [
+          el("div.mono.tray-jam", { dataset: { jam: "jammed" }, style: { fontSize: "11px", color: "var(--warn)", letterSpacing: ".1em" },
+            text: jammedNow ? "JAMMED · CLEAR IT WITH A SWIFT ACTION" : "JAMMED" })]);
     }
 
     // --- segmented Edge / None / Snag ---
@@ -537,29 +543,31 @@ EN.combatView = (function () {
   }
 
   /* ---------- Damage tray: the companion roller for weapon damage --------
-     A crit handed off from the attack tray rolls the same dice as any hit and is only
-     marked and logged as a crit; Cheap Shot and the versatile two-handed
+     The tray rolls the tier the hit landed on (13 Dec 2026 books): Standard, a Strong Hit
+     (+1d4), a Critical Hit (the maximum of each weapon die on top) or a Graze (the attack's
+     attribute modifier and nothing else). The sheet never sees the target's Defense, so the player
+     names the tier; a natural 20 handed off from the attack tray opens it on Strong, the least a
+     natural 20 can be. Cheap Shot and the versatile two-handed
      die are toggles. Opened off a weapon's DMG box, or handed off from the
      attack tray carrying the crit. Square dice, to read differently from the
      hexagonal d20. */
-  /* What a natural 20 does on an attack roll, in the PHB's own words (Attacks and Maneuvers).
-     A crit adds no damage dice, so this is the one place the tray tells the player what it does. */
-  var ATTACK_CRIT_NOTE = "A natural 20 is a critical hit, counting as at least a Strong Hit and triggering any weapon or Invocation crit effect.";
-  var _dmgTray = { open: false, ctx: null, crit: false, cheap: false, twoHand: false, roll: null, animating: false };
+  /* What a natural 20 does on an attack roll, in the PHB's own words (Critical Rolls). */
+  var ATTACK_CRIT_NOTE = "A natural 20 always hits and moves the hit one tier up the Attack Margin Table: a Standard Hit becomes a Strong Hit, and a Strong Hit becomes a Critical Hit. Crit effects trigger only on a natural 20.";
+  var _dmgTray = { open: false, ctx: null, tier: "standard", nat20: false, cheap: false, twoHand: false, roll: null, animating: false };
   var _dmgAnimId = 0;
   function openDmgTray(ctx) {
     _dmgAnimId++;
     // twoHand opens on the grip the row is already showing, rather than resetting to
     // one-handed every time: the grip is a stored fact about how you are holding the
     // weapon, not a per-roll question.
-    _dmgTray = { open: true, ctx: ctx, crit: !!ctx.crit, cheap: false,
+    _dmgTray = { open: true, ctx: ctx, tier: ctx.tier || (ctx.crit ? "strongHit" : "standard"), nat20: !!ctx.crit, cheap: false,
                  twoHand: !!(ctx.grip && ctx.grip.twoHanded), roll: null, animating: false };
     EN.app.render();
   }
   function closeDmgTray() { _dmgAnimId++; _dmgTray.open = false; _dmgTray.roll = null; _dmgTray.animating = false; EN.app.render(); }
   function dmgTrayReset() { _dmgTray.roll = null; EN.app.render(); }   // a toggle changed the dice
   /* The dice the tray rolls for the grip it is on (the stepped dice, when Oomph applies). A
-     crit rolls these same dice: the PHB gives a critical hit no extra damage dice. */
+     Critical Hit adds the maximum of these same dice (engine.rollDamage). */
   function dmgTrayDice(ctx, st) {
     var two = !!(st.twoHand && ctx.versatile);
     return { dice: two ? ctx.versatile : ctx.dice };
@@ -569,7 +577,7 @@ EN.combatView = (function () {
     var td = dmgTrayDice(ctx, _dmgTray);
     var bonus = [];
     if (_dmgTray.cheap && ctx.cheapEligible) bonus.push({ n: ctx.cheapDice, sides: 6, label: "Cheap Shot" });
-    return { dice: td.dice, flat: ctx.flat || 0, crit: _dmgTray.crit, bonus: bonus, types: ctx.types || [] };
+    return { dice: td.dice, flat: ctx.flat || 0, tier: _dmgTray.tier || "standard", bonus: bonus, types: ctx.types || [] };
   }
   function dmgTrayCommit() {
     var res = eng.rollDamage(dmgTraySpec());
@@ -577,7 +585,7 @@ EN.combatView = (function () {
     var myAnim = ++_dmgAnimId;
     store.update(function (c) {
       c.log = Array.isArray(c.log) ? c.log : [];
-      c.log.unshift({ w: _dmgTray.ctx.weaponName, dmg: true, total: res.total, crit: res.crit, t: Date.now() });
+      c.log.unshift({ w: _dmgTray.ctx.weaponName, dmg: true, total: res.total, crit: res.crit, tier: res.tier, t: Date.now() });
       if (c.log.length > 30) c.log.length = 30;
     }, { silent: true });
     EN.app.render();
@@ -608,7 +616,9 @@ EN.combatView = (function () {
     if (st.cheap && ctx.cheapEligible) parts.push(ctx.cheapDice + "d6");
     var s = parts.join(" + ") || "no dice";
     if (ctx.flat) s += " " + eng.fmtMod(ctx.flat);
-    if (st.crit) s += "  (crit)";
+    if (st.tier === "strongHit") s += "  + 1d4 (Strong Hit)";
+    else if (st.tier === "critical") s += "  + max dice (Critical Hit)";
+    else if (st.tier === "graze") s = "Graze: no dice" + (ctx.flat ? " " + eng.fmtMod(ctx.flat) : "");
     return s;
   }
   /* ---- Defensive Impulse tray -------------------------------------------
@@ -867,7 +877,9 @@ EN.combatView = (function () {
         : el("div", { style: { marginTop: "10px" } }, [
             el("div.mono", { style: { fontSize: "46px", fontWeight: 700, lineHeight: "1", color: roll.crit ? "var(--gold)" : "var(--ember)", textShadow: "0 0 20px currentColor" }, text: String(roll.total) }),
             trayDmg(el("div.mono.dmg-tray-result", { style: { fontSize: "9px", letterSpacing: ".18em", color: "var(--text3)", marginTop: "5px" } }), "DAMAGE" + (typeStr ? " · " + typeStr : "") + " · TAP TO ROLL AGAIN"),
-            roll.crit ? el("div.mono", { style: { fontWeight: 700, letterSpacing: ".14em", fontSize: "12px", color: "var(--gold)", marginTop: "7px" }, text: "◆ CRITICAL HIT" }) : null
+            roll.crit ? el("div.mono", { style: { fontWeight: 700, letterSpacing: ".14em", fontSize: "12px", color: "var(--gold)", marginTop: "7px" }, text: "◆ CRITICAL HIT" })
+              : roll.tier === "strongHit" ? el("div.mono", { style: { fontWeight: 700, letterSpacing: ".14em", fontSize: "12px", color: "var(--ember)", marginTop: "7px" }, text: "STRONG HIT" })
+              : roll.tier === "graze" ? el("div.mono", { style: { fontWeight: 700, letterSpacing: ".14em", fontSize: "12px", color: "var(--text3)", marginTop: "7px" }, text: "GRAZE" }) : null
           ]);
     } else {
       if (md) {
@@ -901,8 +913,24 @@ EN.combatView = (function () {
       return el("span", { onclick: fn, style: { display: "inline-flex", alignItems: "center", gap: "6px", padding: "7px 11px", cursor: "pointer", fontFamily: "var(--mono)", fontSize: "11.5px", borderRadius: "8px",
         border: "1px solid " + col, color: on ? "var(--bg1)" : col, background: on ? col : "transparent", fontWeight: on ? 700 : 400 } }, label);
     }
-    // no crit toggle: a crit rolls the same dice as any hit, so a switch for it would change
-    // nothing. A crit still reaches this tray from the attack roll (marked and logged).
+    // the hit's tier, read off the Attack Margin Table: +5 Strong, +10 Critical, -1 to -2 Graze
+    function tierBtn(key, label, title) {
+      var on = _dmgTray.tier === key;
+      return el("button", { dataset: { dmgTier: key }, title: title, onclick: function () { _dmgTray.tier = key; dmgTrayReset(); },
+        style: { flex: "1", padding: "8px 4px", border: "none", borderRight: "1px solid var(--border)", cursor: "pointer", fontFamily: "var(--mono)", fontSize: "10.5px",
+          background: on ? "var(--ember)" : "transparent", color: on ? "var(--bg1)" : "var(--text3)", fontWeight: on ? 700 : 400 } }, label);
+    }
+    var tierRow = el("div", { style: { padding: "12px 16px 0" } }, [
+      el("div.mono", { style: { fontSize: "9px", letterSpacing: ".18em", color: "var(--text4)", marginBottom: "6px" }, text: "HOW WELL IT HIT" }),
+      el("div", { dataset: { dmgTiers: "1" }, style: { display: "flex", border: "1px solid var(--border)", borderRadius: "8px", overflow: "hidden" } }, [
+        tierBtn("standard", "Standard", "0 to +4 over Defense: normal damage"),
+        tierBtn("strongHit", "Strong +1d4", "+5 to +9 over Defense: normal damage +1d4"),
+        tierBtn("critical", "Critical +max", "+10 or more over Defense: roll damage as normal, then add the maximum value of each weapon damage die"),
+        tierBtn("graze", "Graze", "Missed by 1 or 2 with a weapon: damage equal to the attribute modifier the attack used (minimum 0)")
+      ]),
+      _dmgTray.nat20 ? el("div.mono", { dataset: { dmgNat20: "1" }, style: { fontSize: "9.5px", color: "var(--gold)", marginTop: "6px", lineHeight: 1.5 },
+        text: "Natural 20: the hit moves one tier up. If it would have been a Standard Hit it is Strong; if it would have been Strong, pick Critical. A Critical Hit that rolled a 20 also lands a strong weapon effect." }) : null
+    ]);
     var togs = [];
     if (ctx.cheapEligible) togs.push(tog(_dmgTray.cheap, "Cheap Shot +" + ctx.cheapDice + "d6", "var(--ember)", function () { _dmgTray.cheap = !_dmgTray.cheap; dmgTrayReset(); }));
     // offered only when the grip is a real choice; a weapon forced two-handed shows
@@ -950,7 +978,7 @@ EN.combatView = (function () {
     }, [
       el("div", { style: { width: "min(430px, 96vw)", maxHeight: "94vh", overflowY: "auto", borderRadius: "12px",
         background: "linear-gradient(180deg, var(--bg2), var(--bg1))", border: "1px solid #3a2b22",
-        boxShadow: "0 20px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,107,53,.12)" } }, [header, hero, autoLine, breakdown, togRow, foot, recent])
+        boxShadow: "0 20px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,107,53,.12)" } }, [header, hero, autoLine, breakdown, tierRow, togRow, foot, recent])
     ]);
   }
 
@@ -2958,13 +2986,17 @@ EN.combatView = (function () {
     });
     return true;
   }
-  /* WEAPON JAM (the optional rule, Settings; ruled 29 Oct 2026). "On a Natural 1 with a firearm,
-     the GM may rule the weapon Jams. A Jammed weapon can't fire until cleared with a Swift Action.
+  /* WEAPON JAM (a standard rule since the 13 Dec 2026 books; it was optional before). "On a Natural 1
+     with a firearm, the weapon Jams. A Jammed weapon can't fire until cleared with a Swift Action.
      Reliable ignores this (a Natural 1 is a simple miss). Crew Served weapons are cleared
-     automatically by the loader." Never applied for you: a Natural 1 offers MARK JAMMED, the GM's
-     call. A Jammed weapon is ch.weaponJams[its piece key]; it can't fire until CLEAR. With the rule
-     off nothing is offered and a stored Jam blocks nothing. */
+     automatically by the loader." The roll tray marks the weapon Jammed when it settles on a 1.
+     A Jammed weapon is ch.weaponJams[its piece key]; it can't fire until CLEAR. The Settings switch
+     stays for a table that wants to drop it: with the rule off nothing Jams and a stored Jam blocks nothing. */
   function jamOn(ch) { return !(EN.launch && EN.launch.rule) || EN.launch.rule("weaponJam", ch); }
+  // Reliable ignores the rule (a Natural 1 is a simple miss); a Crew Served weapon's loader clears a Jam at once
+  function jamExempt(traits) {
+    return (traits || []).some(function (t) { return /^(Reliable|Crew Served)\b/.test(t); });
+  }
   function jamKeyOf(key, name) { return key || name; }
   function isJammed(ch, key) { return jamOn(ch) && !!(ch && ch.weaponJams && ch.weaponJams[key]); }
   function setJammed(key, on) {
@@ -4124,9 +4156,10 @@ EN.combatView = (function () {
       melee: h.melee, thrownItem: h.thrownItem, ranged: !h.melee && !h.thrownItem,
       usesAmmo: !h.melee && !h.thrownItem && it.ammo != null,   // a fired weapon spends a shot per roll
       attack: true,   // an attack roll: a Natural 20 can feed Maximum Overdrive
-      // a firearm, for the optional Weapon Jam: fired with ammunition, and not a bow
+      // a firearm, for Weapon Jam: fired with ammunition, and not a bow
       firearm: !h.melee && !h.thrownItem && it.ammo != null && !/Bowfire/i.test(h.cat || ""),
       traits: it.traits || [], baseMods: baseMods, critMin: cr.min,
+      critLabel: "◆ NATURAL 20 · ONE TIER UP",   // a weapon that crits on 19 or 20 treats those rolls as a natural 20
       critNote: cr.min < 20
         ? ATTACK_CRIT_NOTE + " Your critical threat range is " + cr.min + "-20 here (" + cr.sources.map(function (s) { return s.label; }).join(" and ") + ")."
         : ATTACK_CRIT_NOTE,
@@ -4145,7 +4178,7 @@ EN.combatView = (function () {
     return Object.assign({
       weaponName: name, subtype: subtype, attack: true,
       melee: false, thrownItem: false, ranged: false, usesAmmo: false,
-      traits: [], baseMods: mods, critMin: opts.critMin || 20, critNote: ATTACK_CRIT_NOTE,
+      traits: [], baseMods: mods, critMin: opts.critMin || 20, critNote: ATTACK_CRIT_NOTE, critLabel: "◆ NATURAL 20 · ONE TIER UP",
       autoSnag: autoSnag, autoEdge: [], baseSnag: autoSnag.length, baseEdge: 0,
       shaken: (ch.conditions || []).indexOf("Shaken") !== -1,
       dmg: opts.dmg || null

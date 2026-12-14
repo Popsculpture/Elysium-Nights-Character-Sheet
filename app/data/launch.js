@@ -106,8 +106,9 @@ EN.launch = (function () {
      and computes, not what a record holds, so turning it back on restores everything.
        encumbrance: Load, Loadout, the Load Budget, Packed It and the Encumbered state from
          carried gear. Off, none of it is shown or applied; a Haul (a body, a crate) still is.
-       weaponJam: the book's optional Weapon Jam rule (PHB Gear Traits, Firing Modes). Off, the
-         Codex leaves it out of Firing Modes.
+       weaponJam: the Weapon Jam rule (PHB Gear Traits, Firing Modes), a standard rule since the
+         13 Dec 2026 books; the switch stays for a table that wants to drop it. Off, the Codex
+         leaves it out of Firing Modes and nothing Jams.
        morale: the optional Morale rule (GM Toolkit, Threat Conventions). Off, the GM Codex
          leaves it out, and Ending Fights and the encounter tools drop their links to it. */
   var RULES_KEY = "en_optional_rules_v1";
@@ -116,7 +117,7 @@ EN.launch = (function () {
       on: "On: Load, your declared Loadout and its Load Budget, Packed It, and the Encumbered state from carried gear are all tracked and applied.",
       off: "Off: gear has no Load, there is no Loadout or Load Budget, and carrying never makes you Encumbered. Hauling a body or a crate still slows you." },
     { key: "weaponJam", name: "Weapon Jam",
-      on: "On: the Codex prints the optional Weapon Jam rule under Firing Modes. On a Natural 1 with a firearm, the GM may rule the weapon Jams.",
+      on: "On: the Codex prints the Weapon Jam rule under Firing Modes. On a Natural 1 with a firearm, the weapon Jams until cleared with a Swift Action. A standard rule in the books; switch it off only if your table drops it.",
       off: "Off: firearms never Jam, and the Codex leaves the Weapon Jam rule out of Firing Modes." },
     { key: "morale", name: "Morale",
       on: "On: the GM Codex prints the optional Morale rule under Threat Conventions, and Ending Fights and the encounter tools link to it.",

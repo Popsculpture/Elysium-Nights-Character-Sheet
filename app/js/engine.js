@@ -5475,15 +5475,21 @@ EN.engine = (function () {
   }
 
   /* ---- damage roll --------------------------------------------------------
-     Rolls a weapon's damage. spec = { dice, flat, crit, bonus, types }.
+     Rolls a weapon's damage. spec = { dice, flat, tier, crit, bonus, types }.
      dice is the weapon damage string ("1d4", "2d6", "Unarmed + 1d4", "0", "").
-     flat is the on-hit attribute mod (melee/thrown; 0 for ranged). A crit
-     rolls exactly what a hit rolls: the PHB gives a critical hit no extra
-     damage dice, so `crit` only flags the result for the tray and the log.
-     A printed crit effect that adds a die rides in `bonus`, which Oomph
-     never steps. bonus is extra dice groups [{ n, sides, label }] (Cheap
-     Shot, ammo riders). Returns grouped rolls + total for a breakdown
-     display. */
+     flat is the attack's attribute mod, added to every weapon hit.
+     `tier` is where the hit landed on the Attack Margin Table (13 Dec 2026 books):
+       "standard" (the default)  weapon dice + flat
+       "strongHit"               Normal damage +1d4 (a group labelled Strong Hit)
+       "critical"                Roll damage as normal, then add the maximum value of each
+                                 weapon damage die (a fixed group labelled Critical Hit). Only the
+                                 weapon's own dice count: Cheap Shot and other bonus groups do not.
+       "graze"                   no dice: damage equal to the attribute mod the attack used (minimum 0)
+     `crit: true` is the older spelling of tier "critical" and still means it. Crit effects are
+     not damage: they trigger only on a natural 20, which the roll tray tells the player.
+     A printed effect that adds a die rides in `bonus`, which Oomph never steps. bonus is extra
+     dice groups [{ n, sides, label }] (Cheap Shot, ammo riders). Returns grouped rolls + total for
+     a breakdown display. */
   function parseDamageDice(s) {
     var m = String(s == null ? "" : s).match(/(\d+)\s*d\s*(\d+)/i);
     return m ? { n: parseInt(m[1], 10), sides: parseInt(m[2], 10) } : null;
@@ -5493,6 +5499,11 @@ EN.engine = (function () {
     function die(sides) { return 1 + Math.floor(Math.random() * sides); }
     function rollN(n, sides) { var r = []; for (var i = 0; i < n; i++) r.push(die(sides)); return r; }
     var groups = [];
+    var tier = spec.tier || (spec.crit ? "critical" : "standard");
+    if (tier === "graze") {
+      var gz = Math.max(0, Math.floor(spec.flat || 0));
+      return { groups: [], flat: gz, total: gz, crit: false, tier: "graze", types: spec.types || [] };
+    }
     var main = parseDamageDice(spec.dice);
     if (main && main.n > 0 && main.sides > 0) {
       var rolls = rollN(main.n, main.sides);
@@ -5506,9 +5517,17 @@ EN.engine = (function () {
       groups.push({ label: (b.label || (bn + "d" + bs)), n: bn, sides: bs,
         rolls: br, subtotal: br.reduce(function (a, c) { return a + c; }, 0) });
     });
+    // the tier's own dice, after the weapon's and any bonus groups
+    if (tier === "strongHit") {
+      var sr = rollN(1, 4);
+      groups.push({ label: "Strong Hit", n: 1, sides: 4, rolls: sr, subtotal: sr[0] });
+    } else if (tier === "critical" && main && main.n > 0 && main.sides > 0) {
+      var mr = []; for (var mi = 0; mi < main.n; mi++) mr.push(main.sides);
+      groups.push({ label: "Critical Hit (max)", n: main.n, sides: main.sides, rolls: mr, subtotal: main.n * main.sides, fixed: true });
+    }
     var flat = Math.floor(spec.flat || 0);
     var diceTotal = groups.reduce(function (s, g) { return s + g.subtotal; }, 0);
-    return { groups: groups, flat: flat, total: diceTotal + flat, crit: !!spec.crit, types: spec.types || [] };
+    return { groups: groups, flat: flat, total: diceTotal + flat, crit: tier === "critical", tier: tier, types: spec.types || [] };
   }
 
   /* ---- payout splitter ---------------------------------------------------
