@@ -201,7 +201,7 @@ EN.flow = {
            to land it (noRoll). A pattern saved with the old name is moved over in js/store.js, migrateRegrowth. */
         { name: "Regrowth", sustain: false, noRoll: true, text: "A willing target regains Vitality equal to 1d6 + your Flow Modifier + 1d6 per Caliber, and healing past their maximum becomes Vigor. It can restore Vitality lost to Sticky damage." }
       ] },
-    { key: "spatial", name: "Spatial", unlock: 1, focus: "Dimensions and Void", damage: "Force (Spatial)",
+    { key: "spatial", name: "Spatial", unlock: 1, focus: "Dimensions and Void", damage: "Force (Spatial Shearing)",
       plain: "Spatial is the manipulation of dimensions, geometry, and distance.",
       // the Damage Profile's closing clause (25 October 2026); armor DR never stops Force anyway
       resolution: "save", saveAttr: "Body", damageNote: "Deals Force (Spatial Shearing) damage, which ignores Resistance to Force.",

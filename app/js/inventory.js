@@ -1182,7 +1182,7 @@ EN.inventoryView = (function () {
       el("span.chip", { title: it.partType === "Mod" ? "Bench work: Downtime with a kit" : "Snap-on, no tools, no roll", style: { fontSize: "9px", color: it.partType === "Mod" ? "var(--ember)" : "var(--text2)", borderColor: it.partType === "Mod" ? "var(--ember)" : "var(--text2)" } }, it.partType),
       /* The frame gate, on the card you buy from. The Armor Mod line beside this one has
          drawn its "fits" chip all along; the Part line never did, because for melee the
-         gate was Any Melee or Blades and effectively always passed. Long-Shafted made it
+         gate was Any Melee or Blades and effectively always passed. The Reach frame made it
          bite: the market would happily sell you an Extended Shaft with nothing but a
          Longsword to your name, and only the bench would ever mention it. A broad
          category is left unchipped, the same way "Any" is on the armor line, so this
@@ -2372,10 +2372,10 @@ EN.inventoryView = (function () {
       case "Any Firearm": return isFirearmGroup(g);
       case "Any bow": return isBowGroup(g);
       case "Blades": return isMeleeGroup(g) && (/slashing|piercing/.test(dmg) || hasTrait("Blade"));
-      // "Fits: a HARD frame gate." Long-Shafted arrived as a frame on 2026-08-12 and gates
-      // exactly one Part, the Extended Shaft. Asked of the engine rather than answered here,
-      // because the reach talent asks the same question and two answers would drift.
-      case "Long-Shafted": return isMeleeGroup(g) && !!(EN.engine.isLongShafted && EN.engine.isLongShafted(it));
+      // "Fits: a HARD frame gate." Reach is the frame (it replaced Long-Shafted on 13 Dec 2026)
+      // and gates exactly one Part, the Extended Shaft. Asked of the engine rather than answered
+      // here, because the reach talent and the racks ask the same question and two answers would drift.
+      case "Reach": return isMeleeGroup(g) && !!(EN.engine.hasReachTag && EN.engine.hasReachTag(it));
       // Two-Handed Melee arrived as a frame on 2026-08-19 with three Parts. The book names
       // Greatsword, Halberd and Maul as examples, so this asks for the TRAIT they share
       // rather than those three names, and a future two-handed weapon fits without an edit.
@@ -2731,8 +2731,8 @@ EN.inventoryView = (function () {
     } else {
       kids.push(el("p.help", { style: { margin: "5px 0 0", fontSize: "10.5px", color: "var(--text4)" }, text: "No Parts fit this weapon's " + sd.name + " slot." }));
     }
-    /* Owned but does not fit THIS frame. Worth a line of its own since Long-Shafted
-       arrived: before it, "Fits" for melee was Any Melee or Blades, so owning a Handling
+    /* Owned but does not fit THIS frame. Worth a line of its own since Reach
+       arrived as a frame: before it, "Fits" for melee was Any Melee or Blades, so owning a Handling
        Part and standing at a Longsword meant it went on. Now a player can own two Extended
        Shafts, see "You own no Parts for this slot", and have no way to learn that the mod
        is shaft-only. The Garage says exactly this for a chassis mismatch; the same sentence
@@ -2831,7 +2831,7 @@ EN.inventoryView = (function () {
      Buyout when it is leased, per CRAFT().listPrice), both read out of
      EN.crafting.armorRepair so the numbers live in the rules data:
 
-       SHOP    10 percent per point, one Downtime period, no roll. Pays on the spot.
+       SHOP    10 percent per point, a day of Downtime, no roll. Pays on the spot.
        BENCH    5 percent per point in parts, opened as a Simple Project using
                 Engineering on the Fabrication bench, where it rolls, salvages and
                 completes like any other Project. A Portable Fabrication Rig prints
@@ -2886,7 +2886,7 @@ EN.inventoryView = (function () {
     else if (res && delta > 0 && res.breached) toast(st.name + " is breached at 0 DR; rebuilding it is a full Project.");
     EN.app.render();
   }
-  // The shop lane: no roll, one Downtime period, Glimmer off the top. Restoring is
+  // The shop lane: no roll, a day of Downtime, Glimmer off the top. Restoring is
   // always toward the base and never past it, because the points paid for are
   // clamped to what the piece has actually lost.
   //

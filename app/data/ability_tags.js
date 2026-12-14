@@ -148,7 +148,7 @@ EN.abilityTags = {
   "Hotwire": { tag: "Control" },
   "Hustler Subclass": { tag: "Utility" },
   "IC Inversion": { tag: "Control" },
-  "ICE-Breaker Algorithm": { tag: "Defense" },
+  "IC-Breaker Algorithm": { tag: "Defense" },
   "Identity Mirror": { tag: "Deception" },
   "Immovable": { tag: "Defense" },
   "Intercepting Guard": { tag: "Defense" },

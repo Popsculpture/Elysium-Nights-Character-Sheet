@@ -351,7 +351,7 @@ EN.gmBook.payroll = {
 
      HYPERCARE'S ARRIVAL ROLL is the only number in it, so it is typed beside the words: roll
      1d6 when the alert triggers; the team arrives in a useful time window on `successOn` or
-     higher; add `tierBonus` for the crew's Hypercare Tier (Tier 1 adds nothing); subtract
+     higher; add `tierBonus` for the crew's Hypercare tier (Patchline adds nothing); subtract
      penaltyLow to penaltyHigh for distance, active gunfire or area lockdown. The page leaves
      the subtraction to the GM ("1 to 3"), so no app code rolls it. The tiers themselves are
      the player rule, Hypercare, in Economy and Rewards. */
@@ -371,12 +371,12 @@ EN.gmBook.payroll = {
         "Identity theft lands hardest mid-campaign: somebody else is spending the Freelancer's money and signing contracts in their name, and they can't prove that person isn't them. Use it sparingly."
       ] },
       { key: "hypercare", name: "Hypercare Response", paragraphs: [
-        "If you want this to stay mostly narrative, treat the tier as permission: Tier 1 gets you help when it is easy, Tier 4 gets you help when it is ugly.",
-        "**If you want light structure:** When the alert triggers, roll 1d6. On 4+, the team arrives in a useful time window for the scene. Add +1 for Tier 2, +2 for Tier 3, +3 for Tier 4. Subtract 1 to 3 for distance, active gunfire, or area lockdown."
+        "If you want this to stay mostly narrative, treat the tier as permission: Patchline gets you help when it is easy, Corporate Platinum gets you help when it is ugly.",
+        "**If you want light structure:** When a covered Freelancer drops to 0 Wounds and the alert gets out, roll 1d6. On 4+, the #HURT team arrives in 1d4 rounds; on 3 or less, it reaches them after the scene ends. Add +1 for Rapid Extract, +2 for Blackglass Priority, +3 for Corporate Platinum. Subtract 1 to 3 for distance, active gunfire, or area lockdown."
       ],
       arrival: {
         die: 6, successOn: 4,
-        tierBonus: [ { tier: 1, bonus: 0 }, { tier: 2, bonus: 1 }, { tier: 3, bonus: 2 }, { tier: 4, bonus: 3 } ],
+        tierBonus: [ { tier: 1, name: "Patchline", bonus: 0 }, { tier: 2, name: "Rapid Extract", bonus: 1 }, { tier: 3, name: "Blackglass Priority", bonus: 2 }, { tier: 4, name: "Corporate Platinum", bonus: 3 } ],
         penaltyLow: 1, penaltyHigh: 3,
         penaltyFor: ["distance", "active gunfire", "area lockdown"]
       } }

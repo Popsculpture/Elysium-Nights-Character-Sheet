@@ -645,7 +645,7 @@ EN.combatView = (function () {
   function defTrayTypes() {
     var names = ((EN.combat && EN.combat.damageTypes) || []).map(function (t) { return t && t.name; }).filter(Boolean);
     var i = names.indexOf("Force");
-    if (i !== -1) names.splice(i + 1, 0, "Force (Spatial)");
+    if (i !== -1) names.splice(i + 1, 0, "Force (Spatial Shearing)");
     return names;
   }
   /* Step 3 in words, for the outcome line: what DR the type takes, what Resistance does,
@@ -1338,7 +1338,7 @@ EN.combatView = (function () {
         c.hazards.deprivation.sleep.saves = 0;
       }
     });
-    toast("Downtime rest (1 week): Vitality, all Wounds, Resilience Dice and abilities restored"
+    toast("A Quiet Week: Vitality, all Wounds, Resilience Dice and abilities restored"
       + (breakflowOn ? (strainKept ? ", Strain stays at Stage " + strainKept + " (still in Breakflow)" : "") : ", Strain removed")
       + (d.flow ? (breakflowOn ? ", FP unchanged (still in Breakflow)" : ", FP full") : "")
       + (hadVigor ? ", Vigor cleared" : "")
@@ -5130,8 +5130,8 @@ EN.combatView = (function () {
                    the heading's "?" opens the book's Downtime rest, "One uninterrupted week" its
                    Downtime Healing line, and the rule names link through the Codex's terms. */
                 el("div.row", { style: { gap: "6px", alignItems: "center" } }, [
-                  el("span.mono", { style: { fontSize: "10px", color: "var(--gold)", letterSpacing: ".1em" }, text: "DOWNTIME REST (1 WEEK)" }),
-                  EN.ui.ruleChip("rc-rests/downtime", { title: "Downtime (rest)" })
+                  el("span.mono", { style: { fontSize: "10px", color: "var(--gold)", letterSpacing: ".1em" }, text: "A QUIET WEEK" }),
+                  EN.ui.ruleChip("rc-rests/a-quiet-week", { title: "A Quiet Week (rest)" })
                 ]),
                 EN.ui.ruleText(el("p", { style: { margin: 0, fontSize: "12px", lineHeight: "1.5", color: "var(--text2)" } }),
                   "One uninterrupted week. Gives everything a Long Rest gives (Vitality, FP, Resilience Dice, abilities, the sleep clock) and more: restores all Wounds, removes all Strain, clears Fatigue and temporary conditions. In Breakflow, FP and Strain stay: Breakflow ends only through Breakflow Restoration, and Downtime clears all Strain (unless you're in Breakflow). Critical Wound, Cursed, Hardwired, Mutating, Bricked and Breakflow stay. Does not advance the calendar.",

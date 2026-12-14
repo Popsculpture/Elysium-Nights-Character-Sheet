@@ -252,7 +252,7 @@ EN.deck.hud = (function () {
       body.appendChild(el("div.dk-row", null, [1, 7, 30].map(function (n) { return act(n === 1 ? "1 day" : n + " days", "ghost", "down-" + n, function () { go(n); }); })));
       // RAIL PARITY: the DOWNTIME popover's note (the app keeps no Downtime activity log, so it is a note only)
       body.appendChild(el("p.dk-note.dk-dim.dt-lang", { text: "Learn a language: four weeks with someone who speaks it and is willing to teach. Record it under Languages on the #PRINT Advance step (+ LEARNED IN DOWNTIME)." }));
-      body.appendChild(el("h6", null, ["Downtime rest (1 week) ", ruleBtn("rc-rests/downtime", "Rule")]));
+      body.appendChild(el("h6", null, ["A Quiet Week ", ruleBtn("rc-rests/a-quiet-week", "Rule")]));
       body.appendChild(EN.ui.ruleText(el("p.dk-note"),
         "One uninterrupted week. Gives everything a Long Rest gives (Vitality, FP, Resilience Dice, abilities, the sleep clock) and more: restores all Wounds, removes all Strain, clears Fatigue and temporary conditions. In Breakflow, FP and Strain stay: Breakflow ends only through Breakflow Restoration, and Downtime clears all Strain (unless you're in Breakflow). Critical Wound, Cursed, Hardwired, Mutating, Bricked and Breakflow stay. Does not advance the calendar.",
         { terms: { "One uninterrupted week": "rc-other/downtime-healing" } }));

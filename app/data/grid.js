@@ -240,7 +240,7 @@ EN.grid = {
       text: "Military-grade detection libraries. Edge on all Scanning checks, and on Systems checks made to detect hidden, camouflaged, or hardened Nodes. Doesn't interact with the Modifier Stack Cap." },
     { key: "burnnotice",  name: "Burn Notice Module", price: 900,  slots: 1, type: "Trace Evasion", avail: "Rare", legal: "Contraband",
       text: "If the deck is Bricked by a LinkDeath failure (including Cascade), it wipes its memory and routes a false ping; the enemy Node rolls with Snag to trace your physical location." },
-    { key: "icebreaker",  name: "ICE-Breaker Algorithm", price: 1200, slots: 1, type: "Failure Mitigation", avail: "Rare", legal: "Contraband",
+    { key: "icebreaker",  name: "IC-Breaker Algorithm", price: 1200, slots: 1, type: "Failure Mitigation", avail: "Rare", legal: "Contraband",
       text: "On a critical failure (margin -5 or worse on d20, or -3 or worse on a Dice Pool) of a Systems check to breach a Node, spend 5 System Integrity from the Smartdeck to downgrade it to a standard Failure, preventing immediate lockout." },
     { key: "coprocessor", name: "Overclocked Coprocessor", price: 1500, slots: 1, type: "Action Economy", avail: "Rare", legal: "Contraband",
       text: "As an Impulse Action, spend 1 Bandwidth to accelerate one Cipher by one step (Action→Swift, Swift→Impulse). No per-encounter limit." },

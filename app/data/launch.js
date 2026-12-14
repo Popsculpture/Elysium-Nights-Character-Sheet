@@ -462,7 +462,7 @@ EN.launch = (function () {
                 // the six Burner Relay tiers (PHB Equipment, Burner Relays; sold since 29 Oct 2026)
                 "Standard Burner Relay", "Improved Burner Relay", "Advanced Burner Relay", "Premium Burner Relay",
                 "Elite Burner Relay", "Apex Burner Relay",
-                "Reinforced Heatsinks", "Sweep Suite Plug-In", "Burn Notice Module", "ICE-Breaker Algorithm",
+                "Reinforced Heatsinks", "Sweep Suite Plug-In", "Burn Notice Module", "IC-Breaker Algorithm",
                 "Overclocked Coprocessor", "Trigger Cache", "Redline Lattice", "Crown Spike Array", "Predator Stack"],
     // the cipher tiers: every acquirable cipher of these Complexities (EN.grid.ciphers, the
     // Cipher Library; the free Complexity 0 suite is not a catalog row)

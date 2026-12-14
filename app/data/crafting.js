@@ -23,8 +23,8 @@ EN.crafting = {
      for word (GMT Gear Catalog, Bench Work, Project Tiers). */
   tiers: [
     { key: "simple",    name: "Simple",    target: 3,   targetText: "3",          skillTier: "proficient", skillText: "Proficient",           time: "One Scene or a few hours",                    difficulty: "Routine DC or easy Dice Pool",                 examples: "Patch armor, routine repairs, a standard dose, basic disguise touch-ups" },
-    { key: "standard",  name: "Standard",  target: 5,   targetText: "5",          skillTier: "proficient", skillText: "Proficient",           time: "One Downtime period (half-day to a day)",     difficulty: "Moderate DC or standard Dice Pool",            examples: "New sidearm, upgraded plate, sensor add-on, tailored disguise, clean paperwork package" },
-    { key: "advanced",  name: "Advanced",  target: 7,   targetText: "7",          skillTier: "expertise",  skillText: "Expertise",            time: "Several Downtime periods or multiple days",   difficulty: "Hard DC or increased successes",               examples: "Custom weapon mod, combat drone tweaks, surgical-grade implant work, hardened software suite" },
+    { key: "standard",  name: "Standard",  target: 5,   targetText: "5",          skillTier: "proficient", skillText: "Proficient",           time: "A day of Downtime",                         difficulty: "Moderate DC or standard Dice Pool",            examples: "New sidearm, upgraded plate, sensor add-on, tailored disguise, clean paperwork package" },
+    { key: "advanced",  name: "Advanced",  target: 7,   targetText: "7",          skillTier: "expertise",  skillText: "Expertise",            time: "Several days of Downtime (two days or more)", difficulty: "Hard DC or increased successes",               examples: "Custom weapon mod, combat drone tweaks, surgical-grade implant work, hardened software suite" },
     { key: "prototype", name: "Prototype", target: 10,  targetText: "10+",        skillTier: "expertise",  skillText: "Expertise or Mastery", time: "Ongoing Project across sessions",             difficulty: "Very hard, high risk, complications likely",   examples: "New device pattern, experimental Mystech build, unstable or cutting-edge systems" },
     { key: "relic",     name: "Relic or Breakthrough", target: null, targetText: "GM Defined", skillTier: "mastery", skillText: "Mastery", time: "Long-term campaign Project", difficulty: "GM-defined requirements and difficulty", examples: "Setting-altering tech, legendary Flow artifact, major infrastructure work" }
   ],
@@ -207,7 +207,7 @@ EN.crafting = {
      lowers a suit's CURRENT DR and repair raises it back, never past the base.
      Two lanes, both priced per POINT of DR restored off the suit's listed price:
 
-       SHOP    10 percent per point. One Downtime period, no roll.
+       SHOP    10 percent per point. A day of Downtime, no roll.
        BENCH    5 percent per point in parts, and it resolves as a Simple Project
                 using Engineering like any other. A Portable Fabrication Rig prints
                 the plate, so with stock on hand the parts cost nothing; salvage cuts
@@ -231,7 +231,7 @@ EN.crafting = {
     benchTier: "simple",
     benchSkill: "Engineering",
     freeParts: "Portable Fabrication Rig",
-    shopTime: "1 Downtime period",
+    shopTime: "A day of Downtime",
     // Both lanes take the ITEM, never a bare number, so no call site can hand them
     // a leased suit's deposit by reaching for `it.price` (they all used to).
     shopCost:  function (it, points) { return Math.ceil(EN.crafting.listPrice(it) * this.shopRate  * Math.max(0, points || 0)); },
@@ -247,7 +247,7 @@ EN.crafting = {
     // the first two were typed inline on the Impact Table's Armor Integrity panel
     intro: "Damage lowers a suit's DR; repair during Downtime raises it back toward the printed value and never past it.",
     leasedText: "A leased suit is priced off what it is worth, its Buyout, not off the deposit.",
-    shopText: "Hand it to a shop. One Downtime period and 10 percent of the suit's listed price per point of DR restored. No roll and no risk.",
+    shopText: "Hand it to a shop. A shop takes a day of Downtime and 10 percent of the suit's listed price per point of DR restored. No roll and no risk.",
     benchText: "Do it yourself with Engineering Tools. A Simple Project using Engineering, parts at 5 percent of the listed price per point. A Portable Fabrication Rig with stock on hand makes the parts free, and salvage cuts material costs as usual.",
     breachedText: "A suit at 0 DR is past repair. Rebuilding it is a Standard Project at full parts cost.",
     qualityText: "Clean repair run: the next point of DR this suit would lose is absorbed for free."

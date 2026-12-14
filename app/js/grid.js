@@ -887,7 +887,7 @@ EN.gridView = (function () {
     { key: "local",  name: "Local access",       hint: "You are on-site, jacked into the hardware" }
   ];
   var DEEP_SNAGS = [
-    { key: "ice",    name: "ICE resistance",     hint: "Active countermeasures fighting back" },
+    { key: "ice",    name: "IC resistance",     hint: "Active countermeasures fighting back" },
     { key: "unst",   name: "Unstable access",    hint: "A flaky connection or borrowed uplink" },
     { key: "trace",  name: "Trace lock",         hint: "Something already has your scent" },
     { key: "degr",   name: "Degraded hardware",  hint: "Damaged deck, bad lines, salvage parts" }

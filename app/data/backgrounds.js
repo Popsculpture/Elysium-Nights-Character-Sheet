@@ -189,8 +189,8 @@ EN.backgrounds = [
       "Tools: Choose one (Medical Tools, Investigation Tools)",
       "Weapon/Vehicle: Choose one (Simple Weapons, Sidearms)"
     ],
-    feature: { name: "The Hippocratic Underground", text: "The street respects the people who stitch it back together. You are generally considered neutral territory by local gangs and syndicates. Unless you are actively causing harm, most criminals will let you pass unharmed, and you can easily access underground black-market clinics and Ripperdoc lounges to ask questions." },
-    contacts: "Choose two medical ties, such as a street clinic operator, a morgue tech, or a Ripperdoc.",
+    feature: { name: "The Hippocratic Underground", text: "The street respects the people who stitch it back together. You are generally considered neutral territory by local gangs and syndicates. Unless you are actively causing harm, most criminals will let you pass unharmed, and you can easily access underground black-market clinics and ripper lounges to ask questions." },
+    contacts: "Choose two medical ties, such as a street clinic operator, a morgue tech, or a ripper.",
     hooks: [
       "The clinic, crew, or ripper with your number, and the favor they'll demand."
     ],

@@ -1566,7 +1566,7 @@ EN.store = (function () {
        worked exactly once: on the second load the keys were entry ids, catalogItem(<id>)
        answered null, and the sweep skipped every loadout while reading as if it had passed.
 
-       Extended Shaft went from "Fits: Any Melee" to "Fits: Long-Shafted", which Part 3
+       Extended Shaft went from "Fits: Any Melee" to "Fits: Long-Shafted" (now "Fits: Reach"), which Part 3
        calls "a HARD frame gate", so an install saved under the old rule may sit on a weapon
        that cannot take it and still pay out +1 Reach and still force two hands.
 
@@ -1585,8 +1585,8 @@ EN.store = (function () {
       if (!wit) return;
       function illegal(k) {
         var p = partsByKey[k];
-        if (!p || p.fits !== "Long-Shafted") return false;
-        return !(EN.engine && EN.engine.isLongShafted && EN.engine.isLongShafted(wit));
+        if (!p || p.fits !== "Reach") return false;
+        return !(EN.engine && EN.engine.hasReachTag && EN.engine.hasReachTag(wit));
       }
       ["targeting", "output", "core", "handling"].forEach(function (sl) {
         if (typeof lo[sl] === "string" && illegal(lo[sl])) lo[sl] = null;

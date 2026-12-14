@@ -22,7 +22,10 @@ EN.gearCatalog.itemRenames = [
   { oldName: "Gridline Cable", name: "#GRIDline Cable" },
   { oldName: "Gridline Lumen Cable", name: "#GRIDline Lumen Cable" },
   // 29 Oct 2026 handoff (Worn items and new Carry Gear): the Sheath is now the Scabbard
-  { oldName: "Sheath", name: "Scabbard" }
+  { oldName: "Sheath", name: "Scabbard" },
+  // 13 Dec 2026 books: "ICE" is "IC" everywhere. The deck mod is a gray-market item that a save holds by
+  // name in ch.equipment (the installed loadout, ch.grid.deckMods, holds the key "icebreaker" and needs no row)
+  { oldName: "ICE-Breaker Algorithm", name: "IC-Breaker Algorithm" }
 ];
 
 EN.gearCatalog.melee = {
@@ -55,13 +58,13 @@ EN.gearCatalog.melee = {
     { name: "Knuckles", group: "Simple", price: 15, damage: "Augments unarmed strikes", range: "Melee",
       traits: ["Light", "Concealable", "Oomph +1 (Unarmed)", "Worn"], availability: "Common", legality: "Restricted",
       desc: "Composite or alloy bands that turn a punch into a hospital visit. Easy to hide. Harder to explain when a patrol officer flips your jacket open." },
-    // shafted: a long-shafted weapon, which is what Staff & Spear Master keys on.
-    // NOT the same question as "has Reach": a Whip reaches 2 and is not one.
+    // The Reach tag is what Staff & Spear Master, the Extended Shaft and the racks key on
+    // (EN.engine.hasReachTag), read off the traits and range line; no flag is kept here.
     // Two-Handed removed 2026-08-11 to match the manuscript. It contradicted Versatile:
     // a Two-Handed weapon is always in two hands, so the 1d6 one-handed die could never
     // be rolled and the Versatile trait bought nothing. Verified in both places the book
     // prints its traits, the melee table row and the Quarterstaff entry.
-    { name: "Quarterstaff", shafted: true, group: "Simple", load: 2, price: 60, damage: "1d6 Bludgeoning", range: "Melee (Reach 1)",
+    { name: "Quarterstaff", group: "Simple", load: 2, price: 60, damage: "1d6 Bludgeoning", range: "Melee (Reach 1)",
       traits: ["Reach 1", "Versatile (1d8)"], availability: "Common", legality: "Legal",
       desc: "A length of tough wood or composite pole, hip-high to head-high depending on the wielder. Street monks, crowd-control drills, and old-school brawlers all swear by it for reach and discipline." },
     { name: "Shock Gloves", group: "Simple", price: 100, damage: "Unarmed + 1d4 Electric", range: "Melee",
@@ -71,7 +74,7 @@ EN.gearCatalog.melee = {
     { name: "Snap-Blades", group: "Simple", price: 150, damage: "1d6 Slashing", range: "Melee",
       traits: ["Light", "Finesse", "Concealable", "Worn"], availability: "Uncommon", legality: "Restricted",
       desc: "Hidden blades that ride along the forearm until a flick of the wrist sends them out. Quiet to carry, and a bad answer to a casual search." },
-    { name: "Spear", shafted: true, group: "Simple", price: 40, damage: "1d6 Piercing", range: "Melee (Reach 1) or thrown 4 / 12",
+    { name: "Spear", group: "Simple", price: 40, damage: "1d6 Piercing", range: "Melee (Reach 1) or thrown 4 / 12",
       traits: ["Reach 1", "Thrown (4/12)", "Versatile (1d8)"], availability: "Common", legality: "Legal",
       desc: "A full-length shaft with a reinforced point. As old as war itself, still good at it, and still cheap enough that you can lose three in an alley and not feel it." },
     { name: "Shock Baton", group: "Simple", price: 120, damage: "1d6 Electric", range: "Melee",
@@ -85,7 +88,7 @@ EN.gearCatalog.melee = {
     { name: "Greatsword", group: "Martial", price: 180, damage: "2d6 Slashing", range: "Melee",
       traits: ["Heavy", "Two-Handed"], availability: "Uncommon", legality: "Licensed",
       desc: "A long two-handed blade meant for open spaces and decisive swings. People step back from it before the swing even starts." },
-    { name: "Halberd", shafted: true, group: "Martial", price: 120, damage: "1d10 Slashing", range: "Melee (Reach 1)",
+    { name: "Halberd", group: "Martial", price: 120, damage: "1d10 Slashing", range: "Melee (Reach 1)",
       traits: ["Heavy", "Reach 1", "Two-Handed"], availability: "Common", legality: "Licensed",
       desc: "A two-handed polearm with a chopping head, a spike, and a hook. Designed in another century for breaking armor. Redesigned in this one for breaking exosuits." },
     { name: "Katana", group: "Martial", price: 200, damage: "1d8 Slashing", range: "Melee",

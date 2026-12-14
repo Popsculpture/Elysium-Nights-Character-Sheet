@@ -191,8 +191,8 @@ EN.resolution = {
       costs: [{ cost: "Lose time", tag: "scene-bound" }, { cost: "make noise", tag: "scene-bound" }, { cost: "spend gear", tag: "scene-bound" }, { cost: "suffer 1 Fatigue from exertion", tag: "lasting" }, { cost: "lose position", tag: "scene-bound" }, { cost: "trigger a hazard", tag: "scene-bound" }] },
     { key: "social", scene: "Social / Negotiation", consequences: "Owe a favor, concede terms, reveal what gives you sway, gain scrutiny, earn a Profile, worsen faction posture",
       costs: [{ cost: "Owe a favor", tag: "lasting" }, { cost: "concede terms", tag: "scene-bound" }, { cost: "reveal what gives you sway", tag: "scene-bound" }, { cost: "gain scrutiny", tag: "scene-bound" }, { cost: "earn a Profile", tag: "lasting" }, { cost: "worsen faction posture", tag: "lasting" }] },
-    { key: "grid", scene: "Hacking / #GRID", consequences: "Gain Trace, alert ICE, lose access, burn a tool, expose your location, trigger a counter-intrusion",
-      costs: [{ cost: "Gain Trace", tag: "lasting" }, { cost: "alert ICE", tag: "scene-bound" }, { cost: "lose access", tag: "scene-bound" }, { cost: "burn a tool", tag: "scene-bound" }, { cost: "expose your location", tag: "scene-bound" }, { cost: "trigger a counter-intrusion", tag: "scene-bound" }] },
+    { key: "grid", scene: "Hacking / #GRID", consequences: "Gain Trace, alert IC, lose access, burn a tool, expose your location, trigger a counter-intrusion",
+      costs: [{ cost: "Gain Trace", tag: "lasting" }, { cost: "alert IC", tag: "scene-bound" }, { cost: "lose access", tag: "scene-bound" }, { cost: "burn a tool", tag: "scene-bound" }, { cost: "expose your location", tag: "scene-bound" }, { cost: "trigger a counter-intrusion", tag: "scene-bound" }] },
     { key: "flow", scene: "Flow / Resonance", consequences: "Gain 1 Strain, distort the environment, destabilize the effect, attract attention, reveal your resonance signature",
       costs: [{ cost: "Gain 1 Strain", tag: "lasting" }, { cost: "distort the environment", tag: "scene-bound" }, { cost: "destabilize the effect", tag: "scene-bound" }, { cost: "attract attention", tag: "scene-bound" }, { cost: "reveal your resonance signature", tag: "scene-bound" }] },
     { key: "crafting", scene: "Crafting / Technical", consequences: "Waste materials, reduce quality, increase time, require a replacement part, create instability",
@@ -241,7 +241,7 @@ EN.resolution = {
     sources: [
       { area: "Combat (d20 Method)", edge: "High ground, flanking, ally suppression, or enemy distraction", snag: "Restrained, Prone, Blinded, or under suppression" },
       { area: "Social (Dice Pool Method)", edge: "Sway, correct information, active support, or favorable standing", snag: "Hostile audience, no sway, bad timing, social stigma, or visible desperation" },
-      { area: "Hacking (method varies by pace)", edge: "Superior code, stolen credentials, hidden backdoors, or local access", snag: "ICE resistance, unstable access, trace lock, or degraded hardware" },
+      { area: "Hacking (method varies by pace)", edge: "Superior code, stolen credentials, hidden backdoors, or local access", snag: "IC resistance, unstable access, trace lock, or degraded hardware" },
       { area: "Flow (method varies by pace)", edge: "Harmonized environment, focused current, or resonance alignment", snag: "Chaotic zone, corrupted resonance, or unaligned channeling" }
     ],
     sourcesNote: "The triggers above work in either method, and so does anything else that grants Edge or Snag: Edge or Snag on a d20 roll, or +1 Edge Die or +1 Snag Die in a Dice Pool. A rule names dice only when it means something else, such as +2 Edge Dice.",

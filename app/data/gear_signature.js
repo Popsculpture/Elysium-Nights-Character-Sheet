@@ -22,13 +22,13 @@ EN.gearCatalog.signature = {
 
   items: [
     /* ---- Melee ---- */
-    // shafted: "a polearm haft that projects a blade", so Staff & Spear Master applies
+    // the Arc Glaive is a polearm haft that projects a blade and carries the Reach tag
     { name: "Afterbite Katana", signature: true, kind: "melee", group: "Martial", proficiency: "Martial Weapons",
       price: 900, damage: "1d8 Slashing", range: "Melee",
       traits: ["Finesse", "Quick Draw", "Versatile (1d10)", "Armor Piercing 1"], availability: "Rare", legality: "Restricted",
       desc: "A katana ground to a single molecule and then, because somebody wanted the wound to keep working after the cut, serrated behind the edge. The workbench says one blade can't hold both. The workbench hasn't met whoever made this one.",
       effect: "On Hit: On a critical hit, the Target gains 1 stack of Bleeding." },
-    { name: "Arc Glaive", shafted: true, signature: true, kind: "melee", group: "Martial", proficiency: "Martial Weapons",
+    { name: "Arc Glaive", signature: true, kind: "melee", group: "Martial", proficiency: "Martial Weapons",
       price: 800, damage: "1d10 Energy", range: "Melee (Reach 1)",
       traits: ["Reach 1", "Two-Handed", "Armor Piercing 1"], availability: "Rare", legality: "Contraband",
       desc: "A polearm haft that projects a blade of contained plasma where a cutting edge should be. It doesn't chip, dull, or care what you point it at. It cuts on the way out and on the way back, and it lights the corridor while it does." },

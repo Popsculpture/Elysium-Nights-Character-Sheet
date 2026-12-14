@@ -166,7 +166,15 @@ EN.gmStore = (function () {
     "Three attacks, +10 vs Defense, Reach 2, 4d10+6 Force (Spatial) (28). Ignores armor DR; space itself is doing the cutting."
   ];
   var REACH_NEW = Object.create(null);
-  REACH_OLD.forEach(function (t) { REACH_NEW[t] = t.replace(/Reach (\d)/, "Reach +$1"); });
+  /* 13 Dec 2026 books: "Force (Spatial)" became "Force (Spatial Shearing)" (the Unmade Limb). A saved copy of
+     the ability holds the old label, either as the original string or already rewritten to "Reach +2", so both
+     forms map straight to the current text. The label is part of the stored text, which is why it moves here. */
+  function spatialShearing(t) { return t.replace("Force (Spatial) (28)", "Force (Spatial Shearing) (28)"); }
+  REACH_OLD.forEach(function (t) {
+    var reach = t.replace(/Reach (\d)/, "Reach +$1"), now = spatialShearing(reach);
+    REACH_NEW[t] = now;
+    if (reach !== now) REACH_NEW[reach] = now;
+  });
   var reachFixed = 0;   // abilities rewritten since load() last reset it (load() persists when it is not 0)
   function reachNotation(block) {
     if (!isObj(block) || !Array.isArray(block.abilities)) return block;

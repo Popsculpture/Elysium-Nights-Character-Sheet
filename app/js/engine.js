@@ -1831,7 +1831,7 @@ EN.engine = (function () {
      cannot see, so the caller answers them:
        opts.noPoweredTech  Tech: "Deals 0 damage to a Target with no powered tech on or in them."
        opts.plainMachine   Resonant: "Deals 0 damage to plain machines, drones, and objects."
-     A type written "Force (Spatial)" or "Force (Spatial Shearing)" is Force that "ignores
+     A type written "Force (Spatial Shearing)" (or the older "Force (Spatial)") is Force that "ignores
      Resistance to Force" (the Spatial Damage Profile); opts.ignoreResist does the same for any type.
      `amount` is what is left after step 2 (the Active Defense).
      Returns { amount, type, physical, dr, drFrom, afterDR, level, resistIgnored, net, zeroBy }. */
@@ -2041,14 +2041,12 @@ EN.engine = (function () {
        part       Extended Shaft, +1, and only on the weapon it is fitted to.
                   ch.weaponParts is keyed by the equipment ENTRY since 2026-08-12, so
                   it applies to that one weapon and not to every copy of its name.
-                  The part itself only FITS a long-shafted weapon, so this and the
-                  talent below now gate on the same question.
-       talent     Staff & Spear Master's Level 6+ Upgrade, +1 to LONG-SHAFTED weapons.
-                  Not "weapons with Reach": the manuscript retargeted this on
-                  2026-08-11 and the talent now says "long-shafted weapons, such as a
-                  staff or spear" throughout. A Whip has Reach 2 and is not one; a
-                  shafted Longsword has Reach and is not one either. Read it off
-                  isLongShafted(), never off its Reach.
+                  The part itself only FITS a weapon with the Reach tag, so this and the
+                  talent below gate on the same question.
+       talent     Staff & Spear Master's Level 6+ Upgrade, +1 Reach on Reach weapons.
+                  Since the 13 Dec 2026 books there is no Long-Shafted category: every
+                  gate that used it keys off the Reach weapon tag, so a Whip passes it
+                  too. Read it off hasReachTag(), the one answer.
        lineage    Canopy Reach, +1 to every melee weapon, unconditional, and it is
                   the one grant that BREAKS THE CAP.
 
@@ -2082,22 +2080,17 @@ EN.engine = (function () {
     return keys.map(function (k) { return byKey[k]; }).filter(Boolean);
   }
   function isMeleeWeapon(item) { return !!item && /^Melee/i.test(String(item.range || "")); }
-  /* LONG-SHAFTED is one question with one answer, asked by two unrelated systems: the
-     Staff & Spear Master reach bonus below, and the mod bench's Fits gate on the
-     Extended Shaft. It lived as a bare `!!item.shafted` read in exactly one of them.
-
-     The catalog's own flag WINS whenever it states anything, true or false, because it
-     is the book's word about a weapon the book carries. The name list is the fallback
-     for an item that says nothing, and it is future-proofing rather than classification:
-     Brandon named five weapons the book does not carry yet so that an expansion cannot
-     land silently unshafted. Order matters: `typeof === "boolean"` and not a truthiness
-     test, or an explicit `shafted: false` would fall through to the names and be
-     overturned by the very list it is supposed to outrank. */
-  function isLongShafted(item) {
-    if (!item) return false;
-    if (typeof item.shafted === "boolean") return item.shafted;
-    var names = ((EN.combat || {}).longShaftedNames) || [];
-    return names.indexOf(String(item.name || "")) !== -1;
+  /* "Has the Reach tag" is one question with one answer, asked by several systems: the
+     Staff & Spear Master reach bonus below, the mod bench's Fits gate on the Extended
+     Shaft, and the Carry Gear racks (Back Scabbard and Scabbard). The books dropped the
+     Long-Shafted category on 13 Dec 2026 and keyed every one of those gates off the Reach
+     weapon tag instead: the Quarterstaff, Spear, Halberd and Whip all carry it. A melee
+     weapon has it when its traits list a Reach entry or its range line names a Reach. */
+  function hasReachTag(item) {
+    if (!isMeleeWeapon(item)) return false;
+    if ((item.traits || []).some(function (t) { return /^Reach\b/i.test(String(t)); })) return true;
+    var m = String(item.range || "").match(/Reach\s*(\d+)/i);
+    return !!(m && parseInt(m[1], 10) > 0);
   }
   /* `key` is the equipment ENTRY this weapon is, because a Part is fitted to one piece
      and not to a name. Passing no key is not an error and not a fallback to the name: it
@@ -2112,7 +2105,7 @@ EN.engine = (function () {
     out.cap = out.flexible ? caps.flexible : caps.rigid;
     var m = String(item.range || "").match(/Reach\s*(\d+)/i);
     out.base = m ? parseInt(m[1], 10) : 0;
-    out.shafted = isLongShafted(item);
+    out.reachTag = hasReachTag(item);
     var pts = out.base;
     // the part, which increases the weapon's own Reach
     weaponPartsOn(ch, key).forEach(function (p) {
@@ -2120,8 +2113,8 @@ EN.engine = (function () {
       pts += p.reachBonus;
       out.sources.push({ label: p.name, kind: "part", spaces: p.reachBonus });
     });
-    // the talent, on long-shafted weapons only, and never on Reach alone
-    if (out.shafted && talentUpgradeHeld(ch, "staff-spear-master")) {
+    // the talent, on weapons with the Reach tag
+    if (out.reachTag && talentUpgradeHeld(ch, "staff-spear-master")) {
       pts += 1;
       out.sources.push({ label: "Staff & Spear Master (Upgrade)", kind: "talent", spaces: 1 });
     }
@@ -3074,7 +3067,7 @@ EN.engine = (function () {
   function rackFits(gearIt, it) {
     if (!gearIt || !it || isCarryGear(it)) return false;      // no bags inside bags
     var melee = it.group === "Simple" || it.group === "Martial";
-    var twoish = (it.traits || []).indexOf("Two-Handed") !== -1 || isLongShafted(it);
+    var twoish = (it.traits || []).indexOf("Two-Handed") !== -1 || hasReachTag(it);
     if (gearIt.rackFits === "melee") return melee;
     if (gearIt.rackFits === "onehand") return melee && !twoish;                 // Scabbard
     if (gearIt.rackFits === "twohand") return melee && twoish;                  // Back Scabbard
@@ -5608,7 +5601,7 @@ EN.engine = (function () {
     // whether the player still has the choice. Every surface that prints weapon
     // damage asks it rather than printing both dice and hoping.
     weaponGrip: weaponGrip, weaponVersatileDie: weaponVersatileDie,
-    isLongShafted: isLongShafted,   // one answer for the reach talent AND the bench's Fits gate
+    hasReachTag: hasReachTag,   // one answer for the reach talent, the bench's Fits gate AND the Carry Gear racks
     unarmedBasePick: UNARMED_BASE_PICK,
     isUnarmedAugmentName: isUnarmedAugmentName,   // gear that augments a punch instead of being a weapon
     stepDie: stepDie,   // the picker walks the ladder too, so each option can show what it really deals

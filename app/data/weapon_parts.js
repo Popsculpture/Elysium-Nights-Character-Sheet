@@ -89,9 +89,11 @@ EN.weaponParts = {
     { key: "balanced-hilt", name: "Balanced Hilt", category: "melee", slot: "handling", partType: "Mod", fits: "Any Melee", price: 200, rarity: "Common", legality: "Licensed",
       grants: "Finesse", effect: "Apply the Finesse trait. When attacking with this weapon, you may use either Body or Agility for both the attack and damage rolls, choosing each time you attack." },
     // Renamed from "Extended Haft" and re-gated from "Any Melee" on 2026-08-12, to match
-    // the manuscript. `fits: "Long-Shafted"` is a HARD frame gate, so this no longer fits
-    // a Longsword or a Whip; see EN.weaponParts.renames for the save migration.
-    { key: "extended-shaft", name: "Extended Shaft", category: "melee", slot: "handling", partType: "Mod", fits: "Long-Shafted", price: 180, rarity: "Common", legality: "Licensed",
+    // the manuscript; see EN.weaponParts.renames for the save migration. Gated again on
+    // 13 Dec 2026 when the books dropped Long-Shafted: `fits: "Reach"` is a HARD frame gate
+    // on the Reach weapon tag, so it fits a Whip as well as a Quarterstaff, Spear or
+    // Halberd, and no longer fits a Longsword.
+    { key: "extended-shaft", name: "Extended Shaft", category: "melee", slot: "handling", partType: "Mod", fits: "Reach", price: 180, rarity: "Common", legality: "Licensed",
       // reachBonus is the mechanical half of `grants`, as a number the engine can add.
       // Nothing parses the prose: this is the only Weapon Part that moves a computed
       // value, and it says so in data rather than in a string somebody has to regex.

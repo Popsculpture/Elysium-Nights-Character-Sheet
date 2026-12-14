@@ -281,26 +281,11 @@ EN.combat = {
   ],
 
   shieldsAndCover: "Some shields create Cover on top of their Block bonus and static Defense bonus. A Riot Shield grants Half Cover while you are using Full Defense; a Ballistic Bulwark grants Three-Quarter Cover while you are using Full Defense. These use the same Cover rules as terrain. You do NOT track Structure and Integrity for shield cover; shield wear and tear is handled by Shield Durability.",
-  /* LONG-SHAFTED, which the manuscript made a formal frame category on 2026-08-12.
-     Part 3's Weapon Parts glossary: "Fits: a hard frame gate. Most Parts fit a broad
-     category, such as Any Melee ... Others require a specific frame: Longarm, Shotgun,
-     Sidearm, Shotgun, Semi-Auto Firearm, Bladed, Long-Shafted, Compound, Crossbow, or
-     Two-Handed Melee." It gates two things:
-     the Extended Shaft mod ("Fits: Long-Shafted (Quarterstaff, Spear, Halberd)") and
-     Staff & Spear Master, whose every clause reads "long-shafted weapon".
-
-     THE CATALOG'S OWN `shafted` FLAG IS THE AUTHORITY. This list is only consulted for an
-     item that states nothing either way, and it exists because Brandon named five weapons
-     on 2026-08-12 that the book does not carry yet: "add them to the list for future
-     potential expansion just in case they ever comes into play". A future catalog entry
-     for a Pike is long-shafted the day it lands, without anyone remembering the flag, and
-     an entry that explicitly says `shafted: false` still overrules this. */
-  longShaftedNames: [
-    // in the book today, and flagged in the catalog
-    "Quarterstaff", "Spear", "Halberd", "Arc Glaive",
-    // not in the book: reserved so an expansion cannot land silently unshafted
-    "Glaive", "Trident", "Harpoon", "Naginata", "Pike", "Polearm"
-  ],
+  /* REACH is the frame category the books use (13 Dec 2026). The old Long-Shafted category is gone: the
+     Extended Shaft mod, the Back Scabbard and Scabbard racks and Staff & Spear Master all key off the
+     Reach weapon tag now, which EN.engine.hasReachTag(item) answers from the weapon's own traits and
+     range. The Quarterstaff, Spear, Halberd and Whip carry it, so the Whip passes every one of those
+     gates, which is intended. */
   /* How far Reach can be pushed. A weapon's own Reach plus everything a character
      adds to it (Canopy Reach, Staff & Spear Master's Upgrade, an Extended Shaft) is
      capped by what the weapon physically is: a rigid shaft or blade only extends so

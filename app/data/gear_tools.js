@@ -308,12 +308,12 @@ EN.gearCatalog.tools = {
     /* The complete Carry Gear table, in book order (29 Oct 2026 handoff, Worn items and new Carry
        Gear). The Sheath became the Scabbard (EN.gearCatalog.itemRenames moves saves). The table
        prints no Availability for the five new rows, so they carry none. rackFits: "onehand" a
-       one-handed melee weapon (not Two-Handed or Long-Shafted), "twohand" a Two-Handed or
-       Long-Shafted melee weapon, "longarm" a Longarm, "sidearm" a Sidearm; absent, anything (a
+       one-handed melee weapon (not Two-Handed or Reach), "twohand" a Two-Handed or
+       Reach melee weapon, "longarm" a Longarm, "sidearm" a Sidearm; absent, anything (a
        Courier Satchel's plausibility is the GM's call, never a hard block). freeDraw: the racked
        weapon draws as part of the first attack each encounter (the Freelancer tab's chip). */
     { name: "Back Scabbard", bucket: "carry", group: "Carry Gear", price: 40, legality: "Legal", slot: "Carry", rack: 1, rackFits: "twohand", freeDraw: true,
-      effect: "Rack 1 Two-Handed or Long-Shafted melee weapon. Load reduced by 1 (minimum 0). Draw it as part of your first attack each encounter; Quick Draw doesn't stack." },
+      effect: "Rack 1 Two-Handed or Reach melee weapon. Load reduced by 1 (minimum 0). Draw it as part of your first attack each encounter; Quick Draw doesn't stack." },
     { name: "Backpack", bucket: "carry", group: "Carry Gear", price: 35, availability: "Common", legality: "Legal", slot: "Carry", rack: 3,
       effect: "Rack 3 items. Each item's Load is reduced by 1 (minimum 0).",
       desc: "The default answer to where the rest of it goes. More room than a belt, at the cost of digging for it under pressure." },
@@ -327,7 +327,7 @@ EN.gearCatalog.tools = {
       effect: "Rack 1 item. Its Load is reduced by 1 (minimum 0).",
       desc: "Reads as harmless. A courier's kit, a tourist's kit, whatever the block expects to see. Holds just enough to be worth wearing." },
     { name: "Scabbard", bucket: "carry", group: "Carry Gear", price: 35, availability: "Common", legality: "Legal", slot: "Carry", rack: 1, rackFits: "onehand", freeDraw: true,
-      effect: "Rack 1 one-handed melee weapon (not Two-Handed or Long-Shafted). Load reduced by 1 (minimum 0). Draw it as part of your first attack each encounter; Quick Draw doesn't stack.",
+      effect: "Rack 1 one-handed melee weapon (not Two-Handed or Reach). Load reduced by 1 (minimum 0). Draw it as part of your first attack each encounter; Quick Draw doesn't stack.",
       desc: "A dedicated rig for one blade, worn at the hip or the thigh. The melee counterpart to a Swift Draw Holster." },
     { name: "Swift Draw Holster", bucket: "carry", group: "Carry Gear", price: 35, availability: "Common", legality: "Legal", slot: "Carry", rack: 1, rackFits: "sidearm", freeDraw: true,
       effect: "Rack 1 sidearm. Load reduced by 1 (minimum 0). Draw it as part of your first attack each encounter; Quick Draw doesn't stack.",
@@ -710,7 +710,7 @@ EN.gearCatalog.tools = {
       desc: "Immune to passive corporate dragnets. This is serious gear and the corps know it." },
     { name: "Elite Smartdeck", bucket: "rigs", group: "Smartdecks", deckType: "smartdeck", deckTier: "Elite",
       price: 11000, availability: "Rare", legality: "Contraband",
-      desc: "Stability Check DCs against you drop by 2. ICE has to work harder to rattle this deck." },
+      desc: "Stability Check DCs against you drop by 2. IC has to work harder to rattle this deck." },
     { name: "Apex Smartdeck", bucket: "rigs", group: "Smartdecks", deckType: "smartdeck", deckTier: "Apex",
       price: 18000, availability: "Rare", legality: "Contraband",
       desc: "Once per scene, reroll a failed Cipher Attack." },

@@ -189,7 +189,7 @@ EN.recovery = {
       ],
       // the Flow chapter's Ritual Recovery panel states Resonant Saturation (EN.flow.ritualRecovery.note)
       inFlowChapter: [2] },
-    { key: "downtime", name: "Downtime", duration: "about 1 week of low activity or calm environment",
+    { key: "downtime", name: "A Quiet Week", duration: "one week of Downtime in a calm place",
       lines: [
         "Fully restore **Vitality** and **FP**.",
         "Restore **all Wounds**.",
