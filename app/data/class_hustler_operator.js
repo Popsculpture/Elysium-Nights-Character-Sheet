@@ -64,7 +64,7 @@ EN.classes.hustler = {
       },
       {
         name: "Read the Room",
-        text: "You always know who holds the most authority in the room, and who is currently suffering the most Fatigue (or has the lowest Vitality).\n\nOnce per encounter, you can spend that read on a single opening: **Edge** on your first social check against that authority figure, **Edge** on your first attack roll against the target with the most Fatigue or lowest Vitality, or the first Leverage ability you direct at them costs 0 Leverage."
+        text: "You always know who holds the most authority in the room, and who is currently suffering the most Fatigue (or has the lowest Vitality).\n\nOnce per encounter, you can spend that read on a single opening: **Edge** on your first social check against that authority figure, **Edge** on your first attack roll against the Target with the most Fatigue or lowest Vitality, or the first Leverage ability you direct at them costs 0 Leverage."
       },
       {
         name: "Hustler Subclass",
@@ -96,7 +96,7 @@ EN.classes.hustler = {
     "5": [
       {
         name: "Compound Interest",
-        text: "When you activate a Leverage ability that targets a single target, you may spend **1 additional Leverage** to extend that exact ability to a second valid target within range. If the original ability targeted an ally, the second target must also be an ally; if it targeted an enemy, the second target must also be an enemy. This feature only duplicates the specific Leverage ability you just activated. You can't use it to activate two different abilities simultaneously."
+        text: "When you activate a Leverage ability that targets a single Target, you may spend **1 additional Leverage** to extend that exact ability to a second valid Target within range. If the original ability targeted an ally, the second target must also be an ally; if it targeted an enemy, the second target must also be an enemy. This feature only duplicates the specific Leverage ability you just activated. You can't use it to activate two different abilities simultaneously."
       },
       {
         name: "Expanded Leverage",
@@ -190,18 +190,18 @@ EN.classes.hustler = {
           level: 1,
           name: "Social Chameleon",
           grants: { tools: ["Infiltration Tools", "Bureaucracy Tools"] },
-          text: "You gain Proficiency with Infiltration Tools and Bureaucracy Tools. If you spend one minute observing a target or listening to them speak, you can perfectly mimic their voice, cadence, and mannerisms. When using this mimicry, presenting fake credentials, or wearing a disguise, you gain Edge on in-combat Deception d20 checks to pass as someone else or bluff past security."
+          text: "You gain Proficiency with Infiltration Tools and Bureaucracy Tools. If you spend one minute observing a Target or listening to them speak, you can perfectly mimic their voice, cadence, and mannerisms. When using this mimicry, presenting fake credentials, or wearing a disguise, you gain Edge on in-combat Deception d20 checks to pass as someone else or bluff past security."
         },
         {
           level: 3,
           name: "A Sucker Born Every Minute",
           noTracker: true,
-          text: "With a few seconds of observation or conversation (a **Swift Action** in combat), designate one target you can see as your Mark. Out of combat, you can establish a new Mark only once per scene.\n\nWhile a target is your Mark, you gain Edge on in-combat Deception and Sleight d20 checks against them, and they suffer Snag on all attack rolls against you. Whenever you succeed on a Deception or Sleight check against your Mark, or they target you with an attack and miss, you regain 1 spent Leverage (once per round, never exceeding your maximum). You can only have one Mark at a time. The effect ends if the Mark dies, if you designate a new Mark, or at the end of the encounter or scene."
+          text: "With a few seconds of observation or conversation (a **Swift Action** in combat), designate one Target you can see as your Mark. Out of combat, you can establish a new Mark only once per scene.\n\nWhile a Target is your Mark, you gain Edge on in-combat Deception and Sleight d20 checks against them, and they suffer Snag on all attack rolls against you. Whenever you succeed on a Deception or Sleight check against your Mark, or they target you with an attack and miss, you regain 1 spent Leverage (once per round, never exceeding your maximum). You can only have one Mark at a time. The effect ends if the Mark dies, if you designate a new Mark, or at the end of the encounter or scene."
         },
         {
           level: 7,
           name: "Gaslight",
-          text: "As an **Action**, spend 2 Leverage to target one enemy within 12 spaces who can hear you. They must make a Presence Save (DC = 8 + your Presence Modifier + your Caliber). On a failure, they are disoriented for up to 1 minute: they perceive their allies as enemies and you and your allies as friendly, and on their turn they must use their Action to attack the nearest target they now perceive as a threat (their own team).\n\nIf no such target is in range, they are instead Confused for the duration. If their Confusion result would have them attack the nearest target, their paranoia paralyzes them instead: they take no actions and lose their turn.\n\nThe target may repeat the Presence Save at the end of each of its turns. If the target takes damage from you or your allies (whom they currently perceive as friendly), they may immediately make a Presence Save with Edge to end the effect."
+          text: "As an **Action**, spend 2 Leverage to target one enemy within 12 spaces who can hear you. They must make a Presence Save (DC = 8 + your Presence Modifier + your Caliber). On a failure, they are disoriented for up to 1 minute: they perceive their allies as enemies and you and your allies as friendly, and on their turn they must use their Action to attack the nearest Target they now perceive as a threat (their own team).\n\nIf no such target is in range, they are instead Confused for the duration. If their Confusion result would have them attack the nearest Target, their paranoia paralyzes them instead: they take no actions and lose their turn.\n\nThe target may repeat the Presence Save at the end of each of its turns. If the Target takes damage from you or your allies (whom they currently perceive as friendly), they may immediately make a Presence Save with Edge to end the effect."
         },
         {
           level: 10,
@@ -225,16 +225,16 @@ EN.classes.hustler = {
 // engine, the Class-tab picker, and the print sheet. The Discipline feature's prose (below) is
 // composed from this list, so the displayed text and the machine-readable data can never drift
 // apart. The Operator knows every Call; each costs 1 Discipline to make.
-var OPERATOR_TACTICAL_INTRO = "The chaos of a firefight is where you work: directing traffic, creating openings, keeping your crew alive. You have a pool of **Discipline** equal to your **Caliber + your Wits Modifier**. You regain all spent Discipline at the end of a Short or Long Rest. You know every Call below and unless otherwise noted, all Calls cost 1 Discipline to activate.\n\n**Suppression.** Several of your Calls leave a target *Suppressed*. A Suppressed target rolls with **Snag** on attack rolls and can't take **Impulse Actions** until the suppression ends. Hurting the enemy is the least of what this does. You strip away their ability to fight back cleanly, pin them in place, and hand your crew a target that can't punish them for moving in.";
+var OPERATOR_TACTICAL_INTRO = "The chaos of a firefight is where you work: directing traffic, creating openings, keeping your crew alive. You have a pool of **Discipline** equal to your **Caliber + your Wits Modifier**. You regain all spent Discipline at the end of a Short or Long Rest. You know every Call below and unless otherwise noted, all Calls cost 1 Discipline to activate.\n\n**Suppression.** Several of your Calls leave a Target *Suppressed*. A Suppressed Target rolls with **Snag** on attack rolls and can't take **Impulse Actions** until the suppression ends. Hurting the enemy is the least of what this does. You strip away their ability to fight back cleanly, pin them in place, and hand your crew a Target that can't punish them for moving in.";
 var OPERATOR_TACTICAL_MANEUVERS = [
-  { name: "Suppressing Fire", action: "Action", cost: 1, text: "Choose a point within your weapon's range, then an Area 3 around that point. Each Enemy in the area must succeed on an Agility Save (DC = 8 + your Wits Modifier + your Caliber) or become *Suppressed* until the start of your next turn. This Call deals no damage." },
-  { name: "Take the Angle", action: "Swift Action", cost: 1, text: "You move up to your Speed without provoking opportunity attacks. If you end this movement with Line of Sight to an Enemy you didn't have Line of Sight to at the start of your turn, your next weapon attack this turn ignores the Defense bonus of their Cover." },
-  { name: "Call the Angle", action: "Swift Action", cost: 1, text: "Designate an Enemy you can see. Until the start of your next turn, attacks against that Enemy made by you or your allies ignore the Defense bonus of Half and Three-Quarter Cover." },
-  { name: "Reposition", action: "Swift Action", cost: 1, text: "Target one Ally within 12 spaces who can hear you. That Ally may immediately move up to half their Speed as a Free Action without provoking opportunity attacks." },
-  { name: "Focus Fire", action: "Special", cost: 1, text: "When you hit an Enemy with a weapon attack, you may spend 1 Discipline to mark them. The next attack made against that Enemy by you or an Ally before the start of your next turn gains **Edge**." },
-  { name: "Pin Down", action: "Impulse Action", cost: 1, text: "Trigger: An Enemy you can see within your weapon's range uses its movement. Make a weapon attack against that Enemy. On a hit, deal normal damage and they are *Suppressed* until the start of your next turn. Alternatively, you may choose to deal no damage and instead reduce their Speed to 0 for the rest of their turn." },
-  { name: "Covering Fire", action: "Impulse Action", cost: 1, text: "Trigger: An Enemy you can see makes a weapon attack against an ally within 12 spaces, and you have Line of Sight to that Enemy. The attacker rolls that attack with **Snag** and is *Suppressed* until the start of your next turn." },
-  { name: "Fire on My Mark", action: "Impulse Action", cost: 1, text: "Trigger: You leave an Enemy Suppressed, or hit an Enemy with a weapon attack. One Ally within 12 spaces who can see or hear you may immediately use their Impulse Action to make a single weapon attack against that Enemy." }
+  { name: "Suppressing Fire", action: "Action", cost: 1, text: "Choose a point within your weapon's range, then an Area 3 around that point. Each enemy in the area must succeed on an Agility Save (DC = 8 + your Wits Modifier + your Caliber) or become *Suppressed* until the start of your next turn. This Call deals no damage." },
+  { name: "Take the Angle", action: "Swift Action", cost: 1, text: "You move up to your Speed without provoking opportunity attacks. If you end this movement with Line of Sight to an enemy you didn't have Line of Sight to at the start of your turn, your next weapon attack this turn ignores the Defense bonus of their Cover." },
+  { name: "Call the Angle", action: "Swift Action", cost: 1, text: "Designate an enemy you can see. Until the start of your next turn, attacks against that enemy made by you or your allies ignore the Defense bonus of Half and Three-Quarter Cover." },
+  { name: "Reposition", action: "Swift Action", cost: 1, text: "Target one ally within 12 spaces who can hear you. That ally may immediately move up to half their Speed as a Free Action without provoking opportunity attacks." },
+  { name: "Focus Fire", action: "Special", cost: 1, text: "When you hit an enemy with a weapon attack, you may spend 1 Discipline to mark them. The next attack made against that enemy by you or an ally before the start of your next turn gains **Edge**." },
+  { name: "Pin Down", action: "Impulse Action", cost: 1, text: "Trigger: An enemy you can see within your weapon's range uses its movement. Make a weapon attack against that enemy. On a hit, deal normal damage and they are *Suppressed* until the start of your next turn. Alternatively, you may choose to deal no damage and instead reduce their Speed to 0 for the rest of their turn." },
+  { name: "Covering Fire", action: "Impulse Action", cost: 1, text: "Trigger: An enemy you can see makes a weapon attack against an ally within 12 spaces, and you have Line of Sight to that enemy. The attacker rolls that attack with **Snag** and is *Suppressed* until the start of your next turn." },
+  { name: "Fire on My Mark", action: "Impulse Action", cost: 1, text: "Trigger: You leave an Enemy Suppressed, or hit an enemy with a weapon attack. One ally within 12 spaces who can see or hear you may immediately use their Impulse Action to make a single weapon attack against that enemy." }
 ];
 var OPERATOR_TACTICAL_TEXT = OPERATOR_TACTICAL_INTRO + "\n\n" + OPERATOR_TACTICAL_MANEUVERS.map(function (m) {
   return "**" + m.name + " (" + m.action + "):** " + m.text;
@@ -292,7 +292,7 @@ EN.classes.operator = {
       {
         name: "Overwatch",
         action: "Action",
-        text: "As an Action, you establish an Overwatch zone covering an Area 6 Cone or Area 12 Line. Until the start of your next turn, the first Enemy to move, attack, or shape an Invocation within that zone triggers your trap, provided you have Line of Sight to the target. You may immediately make a weapon attack against them as an Impulse Action. On a hit, their Speed is reduced to 0 for the remainder of their turn.\n\nYou must expose yourself to track the zone. You can't use this feature while benefiting from Total Cover, though Half or Three-Quarter Cover still applies."
+        text: "As an Action, you establish an Overwatch zone covering an Area 6 Cone or Area 12 Line. Until the start of your next turn, the first enemy to move, attack, or shape an Invocation within that zone triggers your trap, provided you have Line of Sight to the Target. You may immediately make a weapon attack against them as an Impulse Action. On a hit, their Speed is reduced to 0 for the remainder of their turn.\n\nYou must expose yourself to track the zone. You can't use this feature while benefiting from Total Cover, though Half or Three-Quarter Cover still applies."
       },
       {
         name: "Universal Upgrade",
@@ -392,7 +392,7 @@ EN.classes.operator = {
         {
           level: 10,
           name: "Room Sweeper",
-          text: "Once per Long Rest, as a **Swift Action**, lock in your targets for 1 minute. While active:\n\n• You ignore all enemy Cover bonuses when attacking with your equipped weapon.\n• Your weapon and shield attacks score a Critical Hit on a natural roll of 18, 19, or 20.\n• Whenever you score a Critical Hit on an enemy, they are knocked Prone, setting them up for your Double Tap."
+          text: "Once per Long Rest, as a **Swift Action**, lock in your Targets for 1 minute. While active:\n\n• You ignore all enemy Cover bonuses when attacking with your equipped weapon.\n• Your weapon and shield attacks score a Critical Hit on a natural roll of 18, 19, or 20.\n• Whenever you score a Critical Hit on an enemy, they are knocked Prone, setting them up for your Double Tap."
         }
       ]
     },
@@ -415,7 +415,7 @@ EN.classes.operator = {
         {
           level: 7,
           name: "Ricochet Trajectory",
-          text: "As an **Action**, spend 2 Discipline to bounce a shot off the environment and hit a target you can't see. Make a ranged attack roll against a target within 6 spaces of a solid surface you can see. On a hit, they take normal weapon damage plus an additional 2d6 Ballistic damage and are Staggered until the end of their next turn."
+          text: "As an **Action**, spend 2 Discipline to bounce a shot off the environment and hit a Target you can't see. Make a ranged attack roll against a Target within 6 spaces of a solid surface you can see. On a hit, they take normal weapon damage plus an additional 2d6 Ballistic damage and are Staggered until the end of their next turn."
         },
         {
           level: 10,
@@ -428,7 +428,7 @@ EN.classes.operator = {
   ],
   extra: {
     playbook: {
-      turnToTurn: "Act as a tactical anchor. Use Longarms or Heavy Weapons to hold cover and lay punishing fire. Use Discipline to pace engagements, grant Ally movement, or set up flanking.",
+      turnToTurn: "Act as a tactical anchor. Use Longarms or Heavy Weapons to hold cover and lay punishing fire. Use Discipline to pace engagements, grant ally movement, or set up flanking.",
       winningEncounters: "Dominate through discipline and zone control. Use ranged damage, explosives, and Overwatch to flush enemies and lock lanes, directing your squad as a single unit.",
       whatToAvoid: "Avoid tunnel vision or letting enemies close in. Your strength is amplifying the team from vantage points; isolation, poor communication, or hoarding Discipline kills you fast."
     },

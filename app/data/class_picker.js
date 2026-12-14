@@ -30,7 +30,7 @@ EN.classPicker = {
       blurb: "The disciplined core of a crew. They lock down sightlines, call the fight and break formations with trained precision. The Vanguard, The Deadeye."
     },
     scoundrel: {
-      blurb: "Opportunists who fight dirty and stay half a step ahead. When a target leaves an opening, a Scoundrel lands the cheap shot and is gone. The Smuggler, The Wildcard."
+      blurb: "Opportunists who fight dirty and stay half a step ahead. When a Target leaves an opening, a Scoundrel lands the cheap shot and is gone. The Smuggler, The Wildcard."
     },
     shaper: {
       blurb: "Conduits for the Flow. They tune their bodies to the current and weave it into Invocations that bend gravity, heat and space. The Harmonist (Mystique), The Sourcerer (Tech).",

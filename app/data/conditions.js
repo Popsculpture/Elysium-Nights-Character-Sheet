@@ -126,7 +126,7 @@ EN.conditions = [
        effect to compute. Its COND_META row in combat.js carries the duration. */
     name: "Glitched",
     summary: "Device offline for a moment; clears itself",
-    text: "A device knocked out for a moment.\n\n- It can't operate or accept commands; interaction checks automatically fail.\n- Ends on its own at the end of the affected target's next turn, with no repair or roll."
+    text: "A device knocked out for a moment.\n\n- It can't operate or accept commands; interaction checks automatically fail.\n- Ends on its own at the end of the affected Target's next turn, with no repair or roll."
   },
   {
     name: "Grappled",
@@ -136,7 +136,7 @@ EN.conditions = [
   {
     name: "Hallucinating",
     summary: "False perceptions, wasted actions",
-    text: "Your senses are lying to you.\n\n- Sensory Distortion: Snag on Perception and Wits checks.\n- False Stimuli: the GM introduces false threats, hazards, or allies; you must treat them as real.\n- Breaking the Delusion: to ignore a hallucinated threat, walk into a perceived hazard, or attack a target your senses insist is an ally: Wits Save first (DC set by the source, or default DC 12). Failure: your Action is wasted.\n- Persistent: it doesn't end at the end of your turn. Ends when the drug wears off, the Invocation expires, or the program is shut down, or with successful Flow cleansing, medtech, or debug routines."
+    text: "Your senses are lying to you.\n\n- Sensory Distortion: Snag on Perception and Wits checks.\n- False Stimuli: the GM introduces false threats, hazards, or allies; you must treat them as real.\n- Breaking the Delusion: to ignore a hallucinated threat, walk into a perceived hazard, or attack a Target your senses insist is an ally: Wits Save first (DC set by the source, or default DC 12). Failure: your Action is wasted.\n- Persistent: it doesn't end at the end of your turn. Ends when the drug wears off, the Invocation expires, or the program is shut down, or with successful Flow cleansing, medtech, or debug routines."
   },
   {
     name: "Hardwired",
@@ -185,7 +185,7 @@ EN.conditions = [
   {
     name: "Panic",
     summary: "Instinct overrides reason",
-    text: "Instinct takes over.\n\n- Start of your turn: Presence Save DC 12. Failure: roll 1d6:\n  - 1 to 3 (Flight): use your Move and Action to get as far from the source as possible, seeking the nearest exit or Total Cover.\n  - 4 to 5 (Fight): use your Move and Action to close and make a melee attack against the nearest Enemy. If you can't reach one, use your Action to move closer.\n  - 6 (Freeze): Speed 0. Drop Prone; no Action this turn.\n- Ends: Presence Save DC 12 at the end of each of your turns, or effects that remove fear or calm the mind."
+    text: "Instinct takes over.\n\n- Start of your turn: Presence Save DC 12. Failure: roll 1d6:\n  - 1 to 3 (Flight): use your Move and Action to get as far from the source as possible, seeking the nearest exit or Total Cover.\n  - 4 to 5 (Fight): use your Move and Action to close and make a melee attack against the nearest enemy. If you can't reach one, use your Action to move closer.\n  - 6 (Freeze): Speed 0. Drop Prone; no Action this turn.\n- Ends: Presence Save DC 12 at the end of each of your turns, or effects that remove fear or calm the mind."
   },
   {
     name: "Paralyzed",
@@ -215,7 +215,7 @@ EN.conditions = [
   {
     name: "Shaken",
     summary: "Doubt clouds judgment",
-    text: "Doubt has hold of you.\n\n- Snag on attacks and Wits checks.\n- No Help Action; no Edge.\n- Ends: end-of-turn Presence Save DC 12; Ally encouragement may grant Edge on it or end it."
+    text: "Doubt has hold of you.\n\n- Snag on attacks and Wits checks.\n- No Help Action; no Edge.\n- Ends: end-of-turn Presence Save DC 12; ally encouragement may grant Edge on it or end it."
   },
   {
     name: "Signal Jammed",

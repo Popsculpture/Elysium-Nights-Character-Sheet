@@ -84,7 +84,7 @@ EN.gearCatalog.armor = {
       effect: "Grants 1 Damage Reduction (DR)." },
     { name: "Hypeplate", kind: "armor", group: "Light Armor", type: "Light Armor", price: 120,
       slot: ["Torso", "Legs"], dr: 1, traits: ["Streetwear"], availability: "Common", legality: "Legal",
-      desc: "A padded streetwear vest with visible impact plates and a logo loud enough to read as a fashion statement instead of armor. Sells the wearer as a hypebeast, not a target.",
+      desc: "A padded streetwear vest with visible impact plates and a logo loud enough to read as a fashion statement instead of armor. Sells the wearer as a hypebeast, not a Target.",
       effect: "Grants 1 Damage Reduction (DR)." },
     { name: "Courier Shell", kind: "armor", group: "Light Armor", type: "Light Armor (1 Mod Slot)", price: 170,
       slot: ["Torso", "Legs"], dr: 2, slots: 1, traits: ["Streetwear", "Modular"], availability: "Common", legality: "Legal",

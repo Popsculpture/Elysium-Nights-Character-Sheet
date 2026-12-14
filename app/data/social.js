@@ -64,7 +64,7 @@ EN.social = {
   coreConcepts: [
     { key: "socialPressure", term: "Social Pressure", text: "The tension created by negotiation, reputation, sway, obligation, exposure, and faction scrutiny." },
     { key: "approach", term: "Approach", text: "The method a Character uses to push: Persuasion, Intimidation, Performance, Deception, or Insight." },
-    { key: "resolve", term: "Resolve", text: "The target's social HP. Reduces through pressure. When it hits 0, they break." },
+    { key: "resolve", term: "Resolve", text: "The Target's social HP. Reduces through pressure. When it hits 0, they break." },
     { key: "profile", term: "Profile", text: "A short narrative label describing how a person, office, district, or faction currently sees you." },
     { key: "debt", term: "Debt", text: "A favor, payment, obligation, or future service owed by one side to another. See the Economy chapter." },
     { key: "factionStanding", term: "Faction Standing", text: "A faction's current posture toward the crew: Allied, Friendly, Neutral, Wary, Hostile." },
@@ -84,7 +84,7 @@ EN.social = {
   depthsLead: "This chapter handles social conflict at three depths.",
   depths: [
     { key: "friction", name: "Friction", text: "is always on: a roll, a margin, a consequence. Use it for every social scene that matters." },
-    { key: "sitDown", name: "The Sit-Down", text: "treats a big negotiation, interrogation, or trial like a combat encounter, with rounds, plays, vulnerabilities, and a target who can be worn down until they break." },
+    { key: "sitDown", name: "The Sit-Down", text: "treats a big negotiation, interrogation, or trial like a combat encounter, with rounds, plays, vulnerabilities, and a Target who can be worn down until they break." },
     { key: "credHeat", name: "Cred and Heat", text: "tracks the long arcs of reputation and hostile attention across a campaign." }
   ],
 
@@ -139,7 +139,7 @@ EN.social = {
   margins: {
     columns: ["Margin", "Result", "What Happens"],
     rows: [
-      { key: "flawless", margin: "Flawless Success", result: "Total Win", text: "You get what you want and gain ground. A positive Profile, improved Faction Standing, future Edge with this target, or a bonus favor." },
+      { key: "flawless", margin: "Flawless Success", result: "Total Win", text: "You get what you want and gain ground. A positive Profile, improved Faction Standing, future Edge with this Target, or a bonus favor." },
       { key: "costly", margin: "Costly Success", result: "Solid Win", text: "You get what you want at a minor cost. A Concession, added Scrutiny, partial visibility." },
       { key: "mixed", margin: "Mixed Result", result: "Yes, But", text: "You get what you want and pay a real social cost. Pick one from Social Fallout; the GM can veto one that doesn't fit." },
       { key: "failure", margin: "Failure", result: "No, And", text: "You miss. You lose position, alienate the room, or worsen terms." },
@@ -196,7 +196,7 @@ EN.social = {
 
   /* ---- Social Pressure States ----------------------------------------------------------------- */
   pressureStates: {
-    intro: "When the same target, office, or faction stays relevant across scenes, track **Social Pressure** in three states.",
+    intro: "When the same Target, office, or faction stays relevant across scenes, track **Social Pressure** in three states.",
     columns: ["State", "Meaning"],
     states: [
       { key: "open", name: "Open", text: "Conversation proceeds normally." },
@@ -217,7 +217,7 @@ EN.social = {
       { key: "scrutiny", name: "Scrutiny", text: "The scene attracts attention from observers, rivals, handlers, officials, or faction monitors." },
       { key: "profile", name: "Profile", text: "You gain a narrative label that affects future scenes." },
       { key: "factionShift", name: "Faction Shift", text: "A faction moves one step colder toward you." },
-      { key: "lostFace", name: "Lost Face", text: "The result stands, but your standing slips. Future checks with this target suffer Snag until repaired." },
+      { key: "lostFace", name: "Lost Face", text: "The result stands, but your standing slips. Future checks with this Target suffer Snag until repaired." },
       { key: "complicationClause", name: "Complication Clause", text: "The agreement carries a hidden obligation, audit trigger, exclusivity term, or future claim." },
       { key: "burnedBridge", name: "Burned Bridge", text: "You get what you need now, but the relationship is finished." },
       { key: "publicTrace", name: "Public Trace", text: "Word spreads. A rumor or official note now follows you." }
@@ -236,9 +236,9 @@ EN.social = {
     frame: [
       { key: "stakes", name: "Stakes", text: "what is being fought over, what each side stands to lose" },
       { key: "floor", name: "The Floor", text: "the room, the timing, the audience, the witnesses, the environmental pressures" },
-      { key: "opposition", name: "The Opposition", text: "the target or targets, what they want, what they fear" },
+      { key: "opposition", name: "The Opposition", text: "the Target or targets, what they want, what they fear" },
       { key: "rounds", name: "Rounds", text: "each Round, crew members declare Approaches, push, observe, support, or interfere" },
-      { key: "resolve", name: "Resolve", text: "the target's social HP" }
+      { key: "resolve", name: "Resolve", text: "the Target's social HP" }
     ],
 
     /* Setting Resolve. Apex prints "16+": `orMore`. */
@@ -258,25 +258,25 @@ EN.social = {
     /* Pressure. `pressure` is the number the Pressure Dealt cell leads with,
        `resolveGain` the Critical Failure's printed +1 Resolve. */
     pressure: {
-      intro: "Each successful Approach against the Opposition deals **Pressure** equal to the success tier. Pressure reduces Resolve. When Resolve hits 0, the target breaks.",
+      intro: "Each successful Approach against the Opposition deals **Pressure** equal to the success tier. Pressure reduces Resolve. When Resolve hits 0, the Target breaks.",
       columns: ["Result", "Pressure Dealt"],
       results: [
         { key: "flawless", result: "Flawless Success", margin: "+3 or more", pressure: 3, resolveGain: 0, text: "3" },
         { key: "costly", result: "Costly Success", margin: "+1 to +2", pressure: 2, resolveGain: 0, text: "2" },
-        { key: "mixed", result: "Mixed Result", margin: "0", pressure: 1, resolveGain: 0, text: "1, and the target picks one effect from the Social Fallout menu (see Social Pressure and Faction Standing) to apply to the Character" },
+        { key: "mixed", result: "Mixed Result", margin: "0", pressure: 1, resolveGain: 0, text: "1, and the Target picks one effect from the Social Fallout menu (see Social Pressure and Faction Standing) to apply to the Character" },
         { key: "failure", result: "Failure", margin: "-1 to -2", pressure: 0, resolveGain: 0, text: "0, and the Character may suffer Social Fallout" },
-        { key: "critical", result: "Critical Failure", margin: "-3 or worse", pressure: 0, resolveGain: 1, text: "0, the target gains 1 Resolve, and the Character suffers strong Social Fallout" }
+        { key: "critical", result: "Critical Failure", margin: "-3 or worse", pressure: 0, resolveGain: 1, text: "0, the Target gains 1 Resolve, and the Character suffers strong Social Fallout" }
       ]
     },
 
     vulnerabilities: {
       name: "Vulnerabilities and Resistances",
-      text: "Some targets are more vulnerable or resistant to particular Approaches. The GM may rule that a target's Resolve takes double Pressure from one Approach or no Pressure from another, based on who they are.",
+      text: "Some targets are more vulnerable or resistant to particular Approaches. The GM may rule that a Target's Resolve takes double Pressure from one Approach or no Pressure from another, based on who they are.",
       signal: "The GM should signal these vulnerabilities and resistances in play through fiction: body language, tells, the way they handle the first few exchanges. **Insight rolls are how Characters discover them.**"
     },
 
     breaks: [
-      "When Resolve hits 0, the target **breaks**. They concede the stakes of the scene. They give up what was being negotiated for. The scene ends, or shifts to a different question.",
+      "When Resolve hits 0, the Target **breaks**. They concede the stakes of the scene. They give up what was being negotiated for. The scene ends, or shifts to a different question.",
       "A broken target does not become loyal. Their later actions depend on the fiction."
     ],
 
@@ -286,8 +286,8 @@ EN.social = {
     plays: [
       { key: "press", name: "Press", text: "Make a social attack roll. Choose an Approach. Roll the Pool. Your result sets the Pressure (see Pressure). A Flawless Press also applies one condition, set by its approach: Intimidation leaves the Target Rattled, Persuasion leaves them Swayed toward the presser, and Deception or Performance leaves them Exposed." },
       { key: "support", name: "Support", text: "Spend the Round backing a teammate. Grant +1 Edge Die to one ally's next Press roll this scene. Multiple supporters stack, capped at the normal +3 Edge Die ceiling." },
-      { key: "read", name: "Read", text: "Make an Insight roll. On a Costly or Flawless Success, the GM reveals one of the target's vulnerabilities, resistances, or current emotional weight. On a Mixed Result, the GM reveals one detail of your choice (Profile, Debt, faction tie)." },
-      { key: "disrupt", name: "Disrupt", text: "Spend the Round acting on the environment to shift the math. Requires a relevant non-social Skill check. On a success, shave 1 off the target's next Posture (a Counter rolls with +1 Snag Die instead), or remove +1 Snag Die from one ally's next Press roll." },
+      { key: "read", name: "Read", text: "Make an Insight roll. On a Costly or Flawless Success, the GM reveals one of the Target's vulnerabilities, resistances, or current emotional weight. On a Mixed Result, the GM reveals one detail of your choice (Profile, Debt, faction tie)." },
+      { key: "disrupt", name: "Disrupt", text: "Spend the Round acting on the environment to shift the math. Requires a relevant non-social Skill check. On a success, shave 1 off the Target's next Posture (a Counter rolls with +1 Snag Die instead), or remove +1 Snag Die from one ally's next Press roll." },
       { key: "hold", name: "Hold", text: "A Character who has no business being in this room can Hold. They stay silent and avoid making the scene worse. Their presence still counts toward the Floor. A Character who Holds well grants +1 Edge Die to one ally's Press roll this Round." }
     ],
 
@@ -337,10 +337,10 @@ EN.social = {
       intro: "A Sit-Down can apply temporary conditions to the Opposition or to crew members. These last for the duration of the scene and end when it concludes.",
       columns: ["Condition", "Effect"],
       rows: [
-        { key: "rattled", name: "Rattled", text: "Each of the target's Postures takes 1 less off, and a Counter rolls with Snag.", less: 1 },
+        { key: "rattled", name: "Rattled", text: "Each of the Target's Postures takes 1 less off, and a Counter rolls with Snag.", less: 1 },
         { key: "cornered", name: "Cornered", text: "The target can't Counter or Stonewall for the rest of the scene." },
         { key: "swayed", name: "Swayed", text: "The target treats one specific Character as a trusted source for the next Round." },
-        { key: "exposed", name: "Exposed", text: "Sway has put the target on the defensive. The target loses 1 additional Resolve at the start of each subsequent Round until they use Compose." }
+        { key: "exposed", name: "Exposed", text: "Sway has put the Target on the defensive. The target loses 1 additional Resolve at the start of each subsequent Round until they use Compose." }
       ],
       crew: "A Character who suffers Social Fallout mid-Sit-Down may take a parallel condition: **Doubted**, **Caught**, or **Discredited**, depending on the fallout. These impose Snag on that Character's Press rolls for the rest of the scene.",
       crewNames: ["Doubted", "Caught", "Discredited"]
@@ -404,7 +404,7 @@ EN.social = {
     together: [
       "A Freelancer with high Cred and high Heat from the same source is a celebrity criminal. They can't move quietly, but they can move with weight. People know who they are, and that includes the people who want them dead.",
       "A Freelancer with high Cred in one scene and high Heat from another can use their reputation as a shield.",
-      "A Freelancer with low Cred everywhere and high Heat from somewhere is a target without allies."
+      "A Freelancer with low Cred everywhere and high Heat from somewhere is a Target without allies."
     ]
   },
 

@@ -221,7 +221,7 @@ EN.cyberware = {
       desc: "Retractable monoblade claws inside the back of the hand. Always with you, always silent, always lethal at arm's length. Can slot into a Cyberarm without adding SP, extending from a more concealed mechanism that takes no Stealth Snag even at Streetware.",
       effect: "Swift Action to extend/retract. While extended, unarmed strikes deal 1d6 Slashing damage and carry the Finesse and Armor Piercing 1 traits; silent on deployment and pass standard weapon scans.",
       street: "Audible clack on deploy (Snag on Stealth that turn); no Armor Piercing.",
-      black: "1d8 Slashing, Armor Piercing 2; on a crit the target's worn armor loses 1 DR until repaired.",
+      black: "1d8 Slashing, Armor Piercing 2; on a crit the Target's worn armor loses 1 DR until repaired.",
       tiers: [
         { tier: "Streetware", sp: 1, price: 1500,  legality: "Restricted" },
         { tier: "Brandware",  sp: 1, price: 5000,  legality: "Restricted" },
@@ -256,7 +256,7 @@ EN.cyberware = {
       desc: "A neural-to-weapon interface, usually paired with a Datajack. Your firearms aim with your eyes and fire with your thoughts. The gunslinger's signature chrome. Requires a neural port.",
       effect: "+1 to attack rolls with a connected smart-weapon, and ignore Snag from cover/prone/partial visibility on your first attack each round.",
       street: "No Enhancement; the firmware runs a few patches behind. Roll 1d6 the first time you connect to a new weapon: on a 1, the Smartlink can't interface with that weapon model and you can't use the bonus until you visit a clinic for a calibration patch.",
-      black: "+2 to attacks, Snag-ignoring on every attack, plus tag a target (Swift, 1/Encounter) for Edge on all attacks vs it until end of next turn.",
+      black: "+2 to attacks, Snag-ignoring on every attack, plus tag a Target (Swift, 1/Encounter) for Edge on all attacks vs it until end of next turn.",
       tiers: [
         { tier: "Streetware", sp: 1, price: 2200,  legality: "Licensed" },
         { tier: "Brandware",  sp: 1, price: 7500,  legality: "Licensed" },

@@ -640,7 +640,7 @@ EN.combatView = (function () {
      sheet cannot see whose turn it is or which Enemy is swinging. So it states both in the
      tray for every defense (DEF_LIMIT_NOTE) and leaves the count to the table, as it always
      has. */
-  var DEF_LIMIT_NOTE = "One Active Defense per round, or two if you traded your Move Action for a second Impulse. Never more than one against the same attacking Enemy's turn.";
+  var DEF_LIMIT_NOTE = "One Active Defense per round, or two if you traded your Move Action for a second Impulse. Never more than one against the same attacking enemy's turn.";
   /* `type` is the incoming damage type (25 October 2026, batches 79 and 80). Left blank, the tray
      stops at the Active Defense as it always has. Picked, it carries the hit on through step 3:
      armor DR only where the type takes it ("Armor DR stops only Standard Physical Damage; other

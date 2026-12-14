@@ -484,7 +484,7 @@ EN.threats.optionalDamageEffects = {
     { name: "Mutating", type: "Genesis", group: "exotic",
       text: "A successful Genesis attack with this Effect applies one stack of the **Mutating** condition. See the Conditions chapter for full effects." },
     { name: "Reversal", type: "Genesis", group: "exotic",
-      text: "When used on a willing Target, this Genesis attack restores Vitality equal to the damage rolled, with excess healing becoming Vigor until the next Long Rest. Pristine Strike and Mutating don't apply when Reversal is used." },
+      text: "When used on a willing target, this Genesis attack restores Vitality equal to the damage rolled, with excess healing becoming Vigor until the next Long Rest. Pristine Strike and Mutating don't apply when Reversal is used." },
     { name: "Mind Pierce", type: "Psychic", group: "exotic",
       text: "Bypasses physical Armor DR. Attacks with this Effect call for a Mystique Save instead of a standard attack roll, at GM discretion." },
     { name: "Sealed System Bypass", type: "Toxic", group: "exotic",

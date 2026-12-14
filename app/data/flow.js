@@ -32,7 +32,7 @@ EN.flow = {
   /* How to read the "Flow Save DC (Body)" notation the Resonance entries use. Part 2, Invocation
      Checks. Shown above the Resonances list in the Codex (js/codex_flow.js) and beside the Flow
      Save DC there. */
-  saveNotation: "The number a target rolls against when it saves. When an entry says a Target makes a Flow Save DC (Body), it makes a Body Save against your Flow Save DC. When it names two, the Target picks.",
+  saveNotation: "The number a Target rolls against when it saves. When an entry says a Target makes a Flow Save DC (Body), it makes a Body Save against your Flow Save DC. When it names two, the Target picks.",
 
   /* Handbook, Flow Connection and Unattuned Classes, and Flow Attribute Checks */
   unattunedRule: "Codebreakers, Furies, Hustlers, Operators, Scoundrels, and Stitchers are Unattuned: zero Flow Points (FP), no Flow Attribute, no Invocations, no cooperative channeling, no ability that spends FP, and no risk of Overdraw. Targeted by an Enemy Invocation, an Unattuned Character rolls the save that Invocation names. Mystique still governs their Awareness. Unattuned Freelancers and other beings without a Flow Attribute cannot attempt Flow Attribute Checks.",
@@ -44,7 +44,7 @@ EN.flow = {
   mirrorRule: "When an Invocation rolls no Flow Attack, anything that changes your Invocation roll changes the save instead, in reverse. Snag on your roll gives targets Edge on the save. Edge gives them Snag. A bonus to your roll adds to your Flow Save DC.",
   criticals: "A Flow Attack reads the Attack Margin Table like any attack. A save reads it in reverse: a Target that fails its save by 5 to 9 takes a Strong Hit (+1d4 damage), and one that fails by 10 or more, or rolls a natural 1, takes a Critical Hit. A Critical Hit adds your Flow Modifier once more, plus the maximum value of one of the Invocation's damage dice, to that Target's damage from that Invocation. Only the roll that lands the Invocation's damage can earn either. Re-saves against a sustained effect and anchoring checks never do.",
   shapingRules: "Every Invocation is three choices, made in the order below, and each one has a price in FP. Shaping takes your voice, a free hand, and an Action (Channel Flow), unless a feature says otherwise. Add up the costs: one Invocation can't cost more than your Caliber + Flow Modifier in FP, counting everything you pay to shape it, Strain surcharges included. Overdraw can pay that cost, but never past it.",
-  whenToRoll: "An Invocation takes one roll per target at most. Check these in order:\nNo roll: Willing targets and environmental objects are affected automatically.\nA save: If the effect names a save, that save is the only roll, even when damage rides along. Area damage (Focused or Wide Area delivery) and Spatial, Cognitive, and Synthetica Invocations take a save instead of a Flow Attack. Each target makes one save against your Flow Save DC: an Agility Save for area damage, unless the Resonance or the effect names another. A failure takes the damage and the effect. A success avoids the effect and takes no damage, or half the damage in an area.\nA Flow Attack: Anything else aimed at an unwilling target takes an Invocation Check (Flow Attack) against Defense. On a miss, the FP is spent and nothing happens. On a hit, the damage and the effect land.",
+  whenToRoll: "An Invocation takes one roll per Target at most. Check these in order:\nNo roll: Willing targets and environmental objects are affected automatically.\nA save: If the effect names a save, that save is the only roll, even when damage rides along. Area damage (Focused or Wide Area delivery) and Spatial, Cognitive, and Synthetica Invocations take a save instead of a Flow Attack. Each target makes one save against your Flow Save DC: an Agility Save for area damage, unless the Resonance or the effect names another. A failure takes the damage and the effect. A success avoids the effect and takes no damage, or half the damage in an area.\nA Flow Attack: Anything else aimed at an unwilling target takes an Invocation Check (Flow Attack) against Defense. On a miss, the FP is spent and nothing happens. On a hit, the damage and the effect land.",
   costRowsIntro: "First, select a Base Resonance from your known list (see Base Resonances, below). This determines the frequency of the effect and the type of damage dealt. Then pick one row below. It sets what the Invocation does and what it costs.",
   // Intent and Force: the six printed rows. intent + force are the engine's pair (engine.js flowInvocation).
   costRows: [
@@ -73,7 +73,7 @@ EN.flow = {
     { key: "sustain", name: "Sustain", fp: 1, lasts: "Up to 1 minute (10 rounds)", upkeep: "1 FP per extra minute, in or out of combat" }
   ],
   otherCostsTable: [
-    { key: "precision-shaping", name: "Precision Shaping", fp: 1, notes: "Spares a number of targets (characters or objects) in a Focused or Wide Area, up to your Flow Modifier; costs 2 at Stage 3 Strain or higher" },
+    { key: "precision-shaping", name: "Precision Shaping", fp: 1, notes: "Spares a number of Targets (characters or objects) in a Focused or Wide Area, up to your Flow Modifier; costs 2 at Stage 3 Strain or higher" },
     { key: "layering", name: "Layering (Level 5)", fp: 1, notes: "A second Resonance in one Invocation, as a Complex Action (see Layered Force)" },
     { key: "resonance-amplification", name: "Resonance Amplification (Level 3)", fp: 2, notes: "Plus a DC 15 Flow Attribute Check (see Resonance Amplification)" },
     { key: "wave", name: "Wave (Strain Stage 2 or higher)", fp: 1, notes: "On every Invocation" }
@@ -89,7 +89,7 @@ EN.flow = {
   delivery: [
     { key: "directed", band: "Directed", fp: 0, precision: false, scaling: "+1 FP per extra target",
       options: ["Touch", "Remote", "Imbue"],
-      desc: "Touch: A target you physically touch. +1 FP per extra target.\nRemote: A target you can clearly see within 12 spaces. +1 FP per extra target.\nImbue: An object or weapon; waits up to 1 minute. +1 FP per extra target.\nImbue: The effect stays dormant until the object makes contact with a target or the Shaper triggers it as a Free Action. When an Imbued weapon hits, the hit stands in for the Flow Attack; any save the effect names still applies. Triggered with no contact, it rolls normally. You can keep one dormant Imbue or Sigil at a time." },
+      desc: "Touch: A target you physically touch. +1 FP per extra target.\nRemote: A target you can clearly see within 12 spaces. +1 FP per extra target.\nImbue: An object or weapon; waits up to 1 minute. +1 FP per extra target.\nImbue: The effect stays dormant until the object makes contact with a Target or the Shaper triggers it as a Free Action. When an Imbued weapon hits, the hit stands in for the Flow Attack; any save the effect names still applies. Triggered with no contact, it rolls normally. You can keep one dormant Imbue or Sigil at a time." },
     { key: "focused", band: "Focused Area", fp: 1, precision: true, scaling: "+1 FP per space",
       options: ["Cube (2 spaces)", "Sigil"],
       desc: "Cube: Area 2 cube on a point you can see within 12 spaces. +1 FP per space.\nSigil: Area 2 cube on a mark within your reach; waits up to 1 minute. +1 FP per space.\nSigil: Brushes the resonance onto a floor, wall, or door. When a Character enters the space or interacts with the object, the Invocation fires, centered on the mark." },
@@ -109,7 +109,7 @@ EN.flow = {
      Flow tab's Sustain panel (js/flow.js); it moved here so the tab and the Codex's Sustained
      Effects panel read one copy. */
   sustainCapacity: "You may sustain one effect at a time, unless a feature raises it. Starting a new one while you're full ends one of your choice. If you are Incapacitated, knocked Unconscious, or enter Breakflow, all sustained effects end.",
-  shakingItOff: "A target under a sustained effect that allowed a save repeats that save at the start of each of its turns, or once a minute at upkeep outside combat. A success ends the effect on that target, and that Invocation can't affect it again. A held area tests only the targets inside it when it's shaped, though devices in it stay affected. Hazard zones, which say so in their entry, test anyone who enters or starts a turn inside instead.",
+  shakingItOff: "A target under a sustained effect that allowed a save repeats that save at the start of each of its turns, or once a minute at upkeep outside combat. A success ends the effect on that Target, and that Invocation can't affect it again. A held area tests only the Targets inside it when it's shaped, though devices in it stay affected. Hazard zones, which say so in their entry, test anyone who enters or starts a turn inside instead.",
   conditionDuration: "When an Invocation imposes a condition, its duration and re-save replace the condition's own ending save. The condition's other ways out still work: sensory restoration ends Blinded, and harming a Charmed target breaks it.",
   upkeepNote: "If the next minute's FP isn't spent, the effect ends.",
   /* Stability Factor: sustained resonance is fragile. Taking damage while sustaining
@@ -124,12 +124,12 @@ EN.flow = {
   },
   precisionShaping: {
     fp: 1, fpStrain3: 2,
-    desc: "An Area of Effect (AoE) hits everything inside it. To spare someone, a Shaper may use Precision Shaping to weave the current around specific targets. You must be able to see or clearly sense any target you wish to exclude at the moment of shaping. Allies left unexcluded resolve the Invocation as hostile targets, and objects in the area take its damage like anything else it touches."
+    desc: "An Area of Effect (AoE) hits everything inside it. To spare someone, a Shaper may use Precision Shaping to weave the current around specific targets. You must be able to see or clearly sense any Target you wish to exclude at the moment of shaping. Allies left unexcluded resolve the Invocation as hostile targets, and objects in the area take its damage like anything else it touches."
   },
   obstructionsRule: "Environmental barriers (walls, heavy plating, or resonance dampeners) may provide Cover or block the effect entirely at the GM's discretion.",
   /* Handbook, Resonant Patterns: the rule. The four premade patterns live in premadePatterns, on the Flow tab. */
   resonantPatterns: "A Resonant Pattern is an Invocation you've worked out in advance: a familiar configuration of Intent and Force, Delivery, and Duration, pre-calculated. Record and keep as many as you like. Patterns don't limit you: you can still Free-Shape a unique Invocation whenever none of them fits. Whenever your Caliber or Flow Modifier increases, update your Patterns.\nTo create one, run the Order of Shaping: Intent and Force, Delivery (with any permanent scaling or Precision Shaping), and Duration, pre-calculating Empowered Damage dice at your current Caliber. Sum the FP costs and note the Flow Attack or Save DC for quick reference.\nOn this sheet: the Flow tab recalculates each Pattern from your live Caliber and Flow Modifier.",
-  zonesRule: "An effect fills the area its Delivery covers; effects carry no size of their own. An effect that fills a space rather than landing on a target (Kinetic Barrier, Thermal Fog, Folded Terrain, Void Pocket) needs Focused or Wide Area delivery.",
+  zonesRule: "An effect fills the area its Delivery covers; effects carry no size of their own. An effect that fills a space rather than landing on a Target (Kinetic Barrier, Thermal Fog, Folded Terrain, Void Pocket) needs Focused or Wide Area delivery.",
   scalingNote: "Each space you buy grows one dimension of the area: its radius, length, or width.",
 
   /* ---- the seven Base Resonances ---------------------------------------- */
@@ -149,7 +149,7 @@ EN.flow = {
       ],
       empowered: [
         { name: "Kinetic Barrier", sustain: true, zone: true, text: "Solidify the air across the Invocation's area into a physical barrier. Nothing moves through its spaces, and it grants Half Cover to Targets behind it." },
-        { name: "Gravity Pin", sustain: true, save: "Body or Agility", text: "Force a target to make a Flow Save DC (Body or Agility). On a failure, they suffer the Restrained condition. A Restrained Character can use an Action on their turn to make an Athletics (Body) check against your Flow Save DC to break free." },
+        { name: "Gravity Pin", sustain: true, save: "Body or Agility", text: "Force a Target to make a Flow Save DC (Body or Agility). On a failure, they suffer the Restrained condition. A Restrained Character can use an Action on their turn to make an Athletics (Body) check against your Flow Save DC to break free." },
         { name: "Downforce", sustain: false, save: "Body", text: "Drive a Target into the ground. It makes a Flow Save DC (Body) or is knocked Prone." }
       ] },
     { key: "thermal", name: "Thermal", unlock: 1, focus: "Molecular Speed", damage: "Fire / Cold",
@@ -163,7 +163,7 @@ EN.flow = {
         { name: "Temper", text: "Set the ambient temperature of an area." }
       ],
       empowered: [
-        { name: "Structural Melt", sustain: true, text: "Soften physical cover or armor until it runs. For the duration, cover the target is using counts as one grade lower, and armor the target is wearing has its DR reduced by 1." },
+        { name: "Structural Melt", sustain: true, text: "Soften physical cover or armor until it runs. For the duration, cover the Target is using counts as one grade lower, and armor the Target is wearing has its DR reduced by 1." },
         { name: "Thermal Fog", sustain: true, zone: true, text: "Flood the Invocation's area with blinding steam or thick frost. It becomes Heavily Obscured, blocking line of sight." },
         { name: "Flashpoint", sustain: false, save: "Agility", text: "Superheat a Target's skin and gear. It makes a Flow Save DC (Agility) or starts Burning." }
       ] },
@@ -180,7 +180,7 @@ EN.flow = {
       empowered: [
         // every target saves, synthetic optics included; only unattended devices go dark with no roll (Handbook 2026-11-11A)
         { name: "Optic Scramble", sustain: true, save: "Body", text: "A blaze of light and current overloads everything watching. Unattended cameras and sensors go dark for the duration. Each Target, organic eyes and synthetic optics alike, must succeed on a Flow Save DC (Body) or suffer the Blinded condition." },
-        { name: "Overload", sustain: false, save: "Body", text: "Drive raw current through a target. They make a Flow Save DC (Body) or are Staggered until the end of their next turn. A target in metal armor or running cyberware rolls this save with Snag." },
+        { name: "Overload", sustain: false, save: "Body", text: "Drive raw current through a Target. They make a Flow Save DC (Body) or are Staggered until the end of their next turn. A target in metal armor or running cyberware rolls this save with Snag." },
         { name: "Magnetic Seize", sustain: true, save: "Body", text: "Each Target makes a Flow Save DC (Body) or has any metal weapon wrenched from their grip, and can't draw, aim, or fire a metal weapon while the effect lasts." }
       ] },
     // Toxic or Genesis since the Handbook of 2026-11-11A; Entropy is Temporal's alone now
@@ -188,7 +188,7 @@ EN.flow = {
       plain: "Visceral is the manipulation of biology, cellular rhythm, and living things.",
       resolution: "attack",
       targeting: "Visceral effects apply to living and Flow-touched targets. Against a Clanker the mechanics are identical.",
-      base: "Choose one: Patch (a willing target spends one Resilience Die and regains Vitality equal to the roll plus their Body Modifier; a target with no Resilience Dice left gains nothing); Purge (remove one mundane toxin, drug, or low-severity bio-effect from a willing target); Faltering Pulse (an unwilling target makes a Flow Save DC, Body, or takes -1d4 on their next physical check or attack).",
+      base: "Choose one: Patch (a willing target spends one Resilience Die and regains Vitality equal to the roll plus their Body Modifier; a Target with no Resilience Dice left gains nothing); Purge (remove one mundane toxin, drug, or low-severity bio-effect from a willing target); Faltering Pulse (an unwilling target makes a Flow Save DC, Body, or takes -1d4 on their next physical check or attack).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
         // the target's own Resilience Die, as one die spent on a Short Rest; it was a flat 1d4 before 2026-11-11A
@@ -197,7 +197,7 @@ EN.flow = {
         { name: "Faltering Pulse", save: "Body", text: "An unwilling target makes a Flow Save DC, Body, or takes -1d4 on their next physical check or attack." }
       ],
       empowered: [
-        { name: "Adrenal Overclock", sustain: true, text: "Grant a willing target Edge on physical checks and a +2 bonus to Speed until the end of their next turn. Held with Sustain, it lasts as long as you hold it, and when it ends the target gains 1 level of Fatigue." },
+        { name: "Adrenal Overclock", sustain: true, text: "Grant a willing target Edge on physical checks and a +2 bonus to Speed until the end of their next turn. Held with Sustain, it lasts as long as you hold it, and when it ends the Target gains 1 level of Fatigue." },
         { name: "Forceful Sedation", sustain: true, save: "Body", text: "A target makes a Flow Save DC (Body). On a failure, they fall Unconscious. The target wakes immediately if they take damage or are shaken awake by an adjacent ally using their Action. Held with Sustain, its re-save still rolls: the Unconscious it causes doesn't fail that save." },
         /* Regrowth took Cellular Crash's place (Handbook 2026-11-11A). It heals a willing target, so nothing is rolled
            to land it (noRoll). A pattern saved with the old name is moved over in js/store.js, migrateRegrowth. */
@@ -216,7 +216,7 @@ EN.flow = {
       empowered: [
         { name: "Spatial Displacement", sustain: false, text: "Instantly teleport a willing target, which can be you, up to 3 spaces to an unoccupied space you can see." },
         { name: "Folded Terrain", sustain: true, zone: true, text: "Warp the geometry of the Invocation's area. It becomes Difficult Terrain, costing 2 Speed for every 1 space moved." },
-        { name: "Void Pocket", sustain: true, save: "Body", zone: true, hazard: true, text: "Open a localized vacuum across the Invocation's area. It's a hazard zone: each target inside when it opens, or that enters it or starts its turn there, makes a Flow Save DC (Body). On a failure, it suffers the Deafened condition and gains the Suffocating condition until the start of its next turn or until it leaves. On a success, it's unaffected until then." }
+        { name: "Void Pocket", sustain: true, save: "Body", zone: true, hazard: true, text: "Open a localized vacuum across the Invocation's area. It's a hazard zone: each Target inside when it opens, or that enters it or starts its turn there, makes a Flow Save DC (Body). On a failure, it suffers the Deafened condition and gains the Suffocating condition until the start of its next turn or until it leaves. On a success, it's unaffected until then." }
       ] },
     { key: "cognitive", name: "Cognitive", unlock: 3, focus: "Synapses and Perception", damage: "Psychic",
       plain: "Cognitive is the manipulation of synapses, perception, and neurological patterns.",
@@ -280,10 +280,10 @@ EN.flow = {
     { resonance: "Thermal", effect: "Structural Melt", allowed: true, notes: "Cover grade and DR loss persist while held." },
     { resonance: "Thermal", effect: "Thermal Fog", allowed: true, notes: "Fills the Invocation's area; needs Focused or Wide Area delivery." },
     { resonance: "Thermal", effect: "Flashpoint", allowed: false, notes: "Resolves at once." },
-    { resonance: "Electromagnetic", effect: "Optic Scramble", allowed: true, notes: "Unattended devices in the area stay dark; every target repeats the save (Shaking It Off)." },
-    { resonance: "Electromagnetic", effect: "Overload", allowed: false, notes: "Staggered resolves at the end of the target's next turn." },
+    { resonance: "Electromagnetic", effect: "Optic Scramble", allowed: true, notes: "Unattended devices in the area stay dark; every Target repeats the save (Shaking It Off)." },
+    { resonance: "Electromagnetic", effect: "Overload", allowed: false, notes: "Staggered resolves at the end of the Target's next turn." },
     { resonance: "Electromagnetic", effect: "Magnetic Seize", allowed: true, notes: "Targets repeat the save at the start of each of their turns (Shaking It Off)." },
-    { resonance: "Visceral", effect: "Adrenal Overclock", allowed: true, notes: "When the held effect ends, the target gains 1 level of Fatigue." },
+    { resonance: "Visceral", effect: "Adrenal Overclock", allowed: true, notes: "When the held effect ends, the Target gains 1 level of Fatigue." },
     { resonance: "Visceral", effect: "Forceful Sedation", allowed: true, notes: "The re-save still rolls; the Unconscious it causes doesn't fail it." },
     { resonance: "Visceral", effect: "Regrowth", allowed: false, notes: "Instant healing." },
     { resonance: "Spatial", effect: "Spatial Displacement", allowed: false, notes: "Instant teleport." },
@@ -291,11 +291,11 @@ EN.flow = {
     { resonance: "Spatial", effect: "Void Pocket", allowed: true, notes: "Hazard zone: tests anyone inside when it opens, who enters, or starts a turn there." },
     { resonance: "Cognitive", effect: "Neural Override", allowed: false, notes: "One turn of forced action only." },
     { resonance: "Cognitive", effect: "Sensory Collapse", allowed: true, notes: "Target repeats the save at the start of each of its turns (Shaking It Off)." },
-    { resonance: "Cognitive", effect: "Blind Spot", allowed: true, notes: "Ends early if the target attacks or forces a save." },
+    { resonance: "Cognitive", effect: "Blind Spot", allowed: true, notes: "Ends early if the Target attacks or forces a save." },
     { resonance: "Synthetica", effect: "Nixie Synchronization", allowed: false, notes: "Short Attention Spans: no Sustain." },
     { resonance: "Synthetica", effect: "Gremlin Tantrum", allowed: false, notes: "Short Attention Spans: no Sustain." },
     { resonance: "Synthetica", effect: "Poltergeist", allowed: false, notes: "Short Attention Spans: no Sustain." },
-    { resonance: "Temporal", effect: "Chronal Acceleration", allowed: false, notes: "Resolves on the target's next turn." },
+    { resonance: "Temporal", effect: "Chronal Acceleration", allowed: false, notes: "Resolves on the Target's next turn." },
     { resonance: "Temporal", effect: "Stasis Field", allowed: false, notes: "Always Instant per Stability Factor." },
     { resonance: "Temporal", effect: "Foresight", allowed: false, notes: "Always Instant per Stability Factor." }
   ],
@@ -370,7 +370,7 @@ EN.flow = {
     ] },
     { key: "layered-force", name: "Layered Force", levelLabel: "Level 5", techniques: [
       { key: "layered-force", name: "Layered Force", cost: "+1 FP to layer",
-        text: "Layered Force braids two Resonances into a single Invocation.\nEmpowered Pair: On an Empowered Invocation, spend +1 FP to get both the Caliber dice and the Empowered Effect. It still takes one Action.\nLayering: Spend +1 FP to layer a secondary Resonance onto a primary in one Invocation. This is Channel Major Flow, a Complex Action. A Resonance can be layered onto itself.\nCosts: Each layer picks its own row from Intent and Force, and both rows come from the same family: Damage or Empowered Damage, Base Effect or Empowered Effect, Hybrid or Empowered Pair. Only one layer can take a row with Caliber dice (Empowered Damage or Empowered Pair). Delivery, Scaling, and Precision Shaping are paid once. The cap covers the whole Invocation.\nDamage: Each layer rolls its own 1d6 + Flow Modifier, and the Caliber dice are added once. The total counts as both damage types: Resistance applies only if the target resists both, Vulnerability applies if it's vulnerable to either, and armor doesn't reduce it if either layer bypasses armor. A critical adds your Flow Modifier and the maximum of one damage die once, not per layer.\nEffects: Two layers can't apply the same effect, and a condition both layers would impose applies once.\nThe Roll: The primary Resonance decides how the Invocation is rolled: its Flow Attack, or the save its rules call for. The secondary's Stability Factor doesn't change the roll, but its other limits stand: what it can target, whether it can be held, and what it ignores. A layer that can't affect a target does nothing to it. A target the primary can't affect isn't a valid target.\nHolding: You can sustain two effects at once. Each layer you hold pays its own upkeep and takes its own slot." }
+        text: "Layered Force braids two Resonances into a single Invocation.\nEmpowered Pair: On an Empowered Invocation, spend +1 FP to get both the Caliber dice and the Empowered Effect. It still takes one Action.\nLayering: Spend +1 FP to layer a secondary Resonance onto a primary in one Invocation. This is Channel Major Flow, a Complex Action. A Resonance can be layered onto itself.\nCosts: Each layer picks its own row from Intent and Force, and both rows come from the same family: Damage or Empowered Damage, Base Effect or Empowered Effect, Hybrid or Empowered Pair. Only one layer can take a row with Caliber dice (Empowered Damage or Empowered Pair). Delivery, Scaling, and Precision Shaping are paid once. The cap covers the whole Invocation.\nDamage: Each layer rolls its own 1d6 + Flow Modifier, and the Caliber dice are added once. The total counts as both damage types: Resistance applies only if the Target resists both, Vulnerability applies if it's vulnerable to either, and armor doesn't reduce it if either layer bypasses armor. A critical adds your Flow Modifier and the maximum of one damage die once, not per layer.\nEffects: Two layers can't apply the same effect, and a condition both layers would impose applies once.\nThe Roll: The primary Resonance decides how the Invocation is rolled: its Flow Attack, or the save its rules call for. The secondary's Stability Factor doesn't change the roll, but its other limits stand: what it can target, whether it can be held, and what it ignores. A layer that can't affect a Target does nothing to it. A target the primary can't affect isn't a valid Target.\nHolding: You can sustain two effects at once. Each layer you hold pays its own upkeep and takes its own slot." }
     ] },
     { key: "master-forging", name: "Master Forging", levelLabel: "Level 7", techniques: [
       { key: "cooperative-channeling", name: "Cooperative Channeling", cost: "1 to 3 FP per Contributor",

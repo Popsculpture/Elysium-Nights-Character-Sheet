@@ -171,7 +171,7 @@ EN.chases = {
 
   /* ---- Collisions and Ramming ------------------------------------------- */
   collisions: {
-    ram: "To ram an Enemy, the pilot makes an opposed piloting check (d20 + Agility Modifier + Vehicle Proficiency Bonus + Handling) against the defender's piloting check; an unpiloted or parked vehicle presents a static Defense of 10 + its Handling.",
+    ram: "To ram an enemy, the pilot makes an opposed piloting check (d20 + Agility Modifier + Vehicle Proficiency Bonus + Handling) against the defender's piloting check; an unpiloted or parked vehicle presents a static Defense of 10 + its Handling.",
     onWin: "If the pilot wins, both vehicles take Bludgeoning damage based on the attacking vehicle's mass and Speed, but the defending Target takes double damage. If the defending Target is organic and on foot, they must make an Agility Save against the Impact DC for the attacker's speed or take the full impact and be knocked Prone.",
     ramDamage: { name: "Ram damage by vehicle mass",
       text: "Light (bike, hydrofoil) 2d10; Standard (sedan, shuttle) 3d10; Heavy (cargo hauler, VTOL) 4d10; Massive (riot mech) 5d10. A vehicle ramming at Fast or Very Fast adds +1d10." },
@@ -217,7 +217,7 @@ EN.chases = {
       { lead: 5, band: "Escape",  gap: "Out of sight. The fleeing Target vanishes into the city." }
     ],
     ranges: "Close is short range for weapons and Quick Hacks. Distant is long range. Lead 1 is 6 spaces, Lead 2 is 12, Lead 3 is 24, and Lead 4 is 48. A weapon, cipher, or ability reaches the rival vehicle if its listed Range in spaces is equal to or greater than the current gap. Weapons with short and long bands use the short band if it covers the gap, otherwise the long band with its normal long-range Snag, otherwise no shot. A Quick Hack's 12 spaces works through all of Close and dies at Distant. If the chase drops onto the map, place the vehicles at the current gap distance; in practice only Contact and Close ever land on a map.",
-    startAndEnd: "A chase begins at Lead 2 (Close) unless the fiction sets otherwise, and Lead never drops below 0. The fleeing side escapes at Lead 5. The pursuer wins at Lead 0 (Contact) by resolving a capture on their turn: a ram, a board, or a force-stop against the target.",
+    startAndEnd: "A chase begins at Lead 2 (Close) unless the fiction sets otherwise, and Lead never drops below 0. The fleeing side escapes at Lead 5. The pursuer wins at Lead 0 (Contact) by resolving a capture on their turn: a ram, a board, or a force-stop against the Target.",
     // ### Resolving the Chase
     resolving: "Each round of the chase, the pursuing and fleeing pilots engage in a Contested Action: the **Chase Check**, made with the standard piloting formula. If the chase involves active combat and gunfire, use the d20 Method. If it is an extended out-of-combat pursuit through the districts, use the Dice Pool Method.",
     outcomes: [
@@ -307,7 +307,7 @@ EN.chases = {
 
   /* ---- Cyberware and #GRID Hacking Hooks -------------------------------- */
   hacking: {
-    codebreaker: "Every modern vehicle projects a Node at its Node Tier, drawing Security Rating, Cipher Save Bonus, and System Integrity from the Node Attributes table, while the vehicle's own Integrity stays its own line. A **Codebreaker** can target an Enemy vehicle to seize control or disable its critical systems mid-pursuit.",
+    codebreaker: "Every modern vehicle projects a Node at its Node Tier, drawing Security Rating, Cipher Save Bonus, and System Integrity from the Node Attributes table, while the vehicle's own Integrity stays its own line. A **Codebreaker** can target an enemy vehicle to seize control or disable its critical systems mid-pursuit.",
     nodes: [
       { name: "Rudimentary and Standard Nodes (Street Bikes, Civilian Cars)", text: "These low-tier systems have no System Integrity to chew through, and a Firewall only if the owner paid for one. A single successful Quick Hack or Cipher Attack can kill the engine, lock the steering, or trigger the airbags, instantly blinding the pilot and forcing a loss of control." },
       { name: "Improved and higher Nodes (Armored Transports, Corporate VTOLs)", text: "These systems carry a Firewall and System Integrity, so a Codebreaker must chew through them first. Once breached, the **Codebreaker** can hijack the mounted weapons, falsify sensor readouts, or force the vehicle to brake aggressively." }

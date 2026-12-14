@@ -234,7 +234,7 @@ EN.gearCatalog.tools = {
       category: "Media Tools", skill: "Perception, Investigation", effect: "Clean media capture. Snag on attempts to fake or discredit it.",
       desc: "Camera, mic, mounts, power, and an edit pad. The difference between a rumor and a receipt. Live broadcast runs on this kit, and so does the audience it feeds.",
       basic: "Enables clean capture, documentation, and playback without improvising.",
-      proficient: "Run verification and capture metadata as you record. Your footage is harder to dispute, and an Enemy's attempts to tamper with it, deepfake it, or discredit it roll with Snag unless they bring specialized counter tech." },
+      proficient: "Run verification and capture metadata as you record. Your footage is harder to dispute, and an enemy's attempts to tamper with it, deepfake it, or discredit it roll with Snag unless they bring specialized counter tech." },
     { name: "Disguise and Styling Kit", bucket: "kits", group: "Media & Presence", price: 120, availability: "Common", legality: "Legal",
       category: "Glamour Tools", categoryAlt: "Infiltration Tools", skill: "Persuasion, Deception, Performance", effect: "Edge to hold a persona for the next scene after 10 minutes prep.",
       desc: "Wardrobe pieces, cosmetics, adhesives, and quick silhouette tools for becoming somebody nobody is looking for.",
@@ -350,7 +350,7 @@ EN.gearCatalog.tools = {
       effect: "Burns through thin ties, lights fuses, and triggers existing flammable hazards.",
       desc: "A cheap flame for cigarettes, fuses, and small fires." },
     { name: "Echolight Baton", bucket: "devices", group: "Light & Illumination", price: 120, availability: "Uncommon", legality: "Licensed",
-      effect: "Effect (Free): With a brief focus, shift it into echo mode: chosen Allies still read the area as bright, clear light, while everyone else sees a faint emergency glow that barely counts as dim. Switch echo mode on or off while the baton is active.",
+      effect: "Effect (Free): With a brief focus, shift it into echo mode: chosen allies still read the area as bright, clear light, while everyone else sees a faint emergency glow that barely counts as dim. Switch echo mode on or off while the baton is active.",
       desc: "A slender Mystech baton that draws light up out of the Flow.",
       activation: "As an Action, extend and ignite it, shedding bright light in an Area 4 Aura and dim light for another 4 spaces.",
       limitation: "It doesn't make you invisible. It lets your crew work in useful light without broadcasting it." },
@@ -375,7 +375,7 @@ EN.gearCatalog.tools = {
       effect: "While you have a good feed, gain Edge on in-combat Perception or Investigation d20 checks to assess that area.",
       desc: "A launch case loaded with tiny drones patterned after local pests.",
       activation: "As an Action, release the swarm into an adjacent area. For the next 10 minutes, direct it to scout, record, or harass Targets within a short radius.",
-      synergy: "At GM discretion, impose Snag on one Enemy's Perception check per scene as the swarm distracts them." },
+      synergy: "At GM discretion, impose Snag on one enemy's Perception check per scene as the swarm distracts them." },
 
     /* ---- Comms & Signal Routing ---- */
     { name: "Whisperlink Earpiece", wearable: true, load: 0, bucket: "devices", group: "Comms & Signal Routing", price: 60, availability: "Common", legality: "Legal",
@@ -439,7 +439,7 @@ EN.gearCatalog.tools = {
       desc: "A narrow-field emitter that scrambles cheap RFID tags and basic tracers within a few inches. Grants Edge on checks to remove or disable low-grade tracking tags without damaging the host item. No effect on hardened or shielded devices." },
     { name: "Camera Neutralizer", bucket: "devices", group: "Entry, Bypass & Tampering", price: 160, availability: "Rare", legality: "Restricted",
       effect: "Edge on Stealth to avoid standard security feeds.",
-      desc: "A patterned interference field that confuses consumer-grade cameras aimed at it. While active, gain Edge on in-combat Stealth d20 checks to avoid being clearly captured on standard feeds, at GM discretion. No effect on a line-of-sight Enemy." },
+      desc: "A patterned interference field that confuses consumer-grade cameras aimed at it. While active, gain Edge on in-combat Stealth d20 checks to avoid being clearly captured on standard feeds, at GM discretion. No effect on a line-of-sight enemy." },
     { name: "Signal Spoofer", bucket: "devices", group: "Entry, Bypass & Tampering", price: 180, availability: "Rare", legality: "Restricted",
       effect: "Edge to mislead motion sensors, drones, or scanners.",
       desc: "A handheld that broadcasts false IDs and pings. When you actively use it and the GM calls for a roll to mislead motion sensors, basic drones, or traffic scanners, gain Edge on the relevant in-combat Systems or Awareness d20 check." },
@@ -476,7 +476,7 @@ EN.gearCatalog.tools = {
       activation: "As an Action against an adjacent Target that is willing, Restrained, or Grappled, jack into a visible cyberlimb or implant. The Target makes a Tech Save against your Cipher Save DC.",
       drawback: "On a successful save, the jack locks out and can't affect that Target again this scene." },
     { name: "Flux Gel Sprayer", bucket: "devices", group: "Restraints & Suppression", price: 90, availability: "Rare", legality: "Restricted",
-      effect: "On a failure, a Target is Restrained by the gel until it spends an Action to break free or an Ally helps. Any space you coat becomes Difficult Terrain until cleaned, caught Targets or not.",
+      effect: "On a failure, a Target is Restrained by the gel until it spends an Action to break free or an ally helps. Any space you coat becomes Difficult Terrain until cleaned, caught Targets or not.",
       desc: "A single-use canister of crackling Flow-infused adhesive.",
       activation: "As an Action, spray an Area 2 Cone or coat an Area 1 Cube within 4 spaces. Targets in the area make a Body Save, DC 13." },
 
@@ -488,7 +488,7 @@ EN.gearCatalog.tools = {
        either/or slot (a slot ARRAY occupies every slot it lists), so `slot` stays Arms, the one
        slot it seats in, until a slot choice lands; `slotText` is what the card prints. */
     { name: "Bio Monitor Band", load: 0, bucket: "devices", group: "Worn Tech", price: 140, availability: "Uncommon", legality: "Licensed", slot: "Arms", slotText: "Arms or Torso",
-      effect: "First 0 Wounds each day: pings your location to Allies with comms; their first Medtech check to Stabilize you gets Edge.",
+      effect: "First 0 Wounds each day: pings your location to allies with comms; their first Medtech check to Stabilize you gets Edge.",
       desc: "An arm or chest vitals monitor with a short-range distress ping." },
     { name: "Adaptive Camo Cloak", load: 0, bucket: "devices", group: "Worn Tech", price: 260, availability: "Rare", legality: "Restricted", slot: "Accessories",
       effect: "Edge on Stealth to hide in clutter or low light.",
@@ -509,9 +509,9 @@ EN.gearCatalog.tools = {
       desc: "A personal array of camera, mic, halo light, and edit software, wired to broadcast your night to anyone watching. The influencer's chrome and the Glow Idol's livelihood.",
       drawback: "Going live gives away your position to anyone watching the feed, and any Approach or action that relied on plausible deniability rolls with Snag. Loud, public work tends to raise Heat with the wrong people." },
     { name: "Vital Sync Bracer", load: 0, bucket: "devices", group: "Worn Tech", price: 230, availability: "Rare", legality: "Restricted", slot: "Arms",
-      effect: "Effect (Special): The first time each day you drop to 0 Wounds, the bracer auto-fires. You are treated as Stabilized as if a successful Stabilize check had been made, and you fall Unconscious instead of spiraling into immediate worsening. It pings Allies with your status and location if they have linked comms or monitors.",
+      effect: "Effect (Special): The first time each day you drop to 0 Wounds, the bracer auto-fires. You are treated as Stabilized as if a successful Stabilize check had been made, and you fall Unconscious instead of spiraling into immediate worsening. It pings allies with your status and location if they have linked comms or monitors.",
       desc: "A woven bracer that maps your vitals and Flow rhythm, riding the line between medical device and guardian charm.",
-      synergy: "Guided Treatment: Once per day, when an Ally or Freelancer attempts to Treat Wounds, Treat Fatigue, or Stabilize a Target wearing the bracer, they roll that check with Edge. On a success, the Target also regains 1d4 Vitality in addition to the normal effects." },
+      synergy: "Guided Treatment: Once per day, when an ally or Freelancer attempts to Treat Wounds, Treat Fatigue, or Stabilize a Target wearing the bracer, they roll that check with Edge. On a success, the Target also regains 1d4 Vitality in addition to the normal effects." },
     { name: "Hazmat Suit", wearable: true, bucket: "devices", group: "Worn Tech", price: 220, availability: "Uncommon", legality: "Licensed",
       effect: "Immunity to contact and inhaled toxins while sealed.",
       desc: "A sealed chemsuit worn over your armor. While sealed and intact, it grants Immunity to many contact and inhaled toxic hazards. Take damage that can tear or slice it, and the seal fails until the suit is repaired and resealed." },
@@ -670,8 +670,8 @@ EN.gearCatalog.tools = {
       effect: "Turn a failed Breakflow Check into 2d6 unpreventable Vitality.",
       desc: "A bracer that grounds and dampens runaway resonance. Once per scene, when you fail a Breakflow Check, you may take 2d6 Vitality instead of gaining the Stage. This damage cannot be reduced, resisted, or prevented." },
     { name: "Flow Ward Projector", load: 0, bucket: "flow", group: "Worn Resonant Gear", price: 260, availability: "Rare", legality: "Restricted", slot: "Arms",
-      effect: "Your Ward applies half its reduction to an adjacent Ally for 1 round.",
-      desc: "A wrist emitter that reinforces your Ward. Once per encounter, when you activate Ward, trigger the projector. Until the start of your next turn, your Ward also applies half its total reduction (round down) to one adjacent Ally." },
+      effect: "Your Ward applies half its reduction to an adjacent ally for 1 round.",
+      desc: "A wrist emitter that reinforces your Ward. Once per encounter, when you activate Ward, trigger the projector. Until the start of your next turn, your Ward also applies half its total reduction (round down) to one adjacent ally." },
 
     /* ---- Handheld Resonant Tools (no slot) ---- */
     { name: "Flow Lantern", bucket: "flow", group: "Handheld Resonant Tools", price: 160, availability: "Uncommon", legality: "Licensed",

@@ -257,7 +257,7 @@ EN.versatile = {
     "TEC|Acrobatics|intimidation":    { name: "Drone Swarm",            desc: "Swarming with buzzing drones." },
     "TEC|Stealth|intimidation":       { name: "Active Camo Stalking",   desc: "Remaining cloaked while hunting." },
     "TEC|Sleight|intimidation":       { name: "Cyber Weapon Deployment", desc: "Deploying concealed cyber weaponry." },
-    "TEC|Perception|intimidation":    { name: "Laser Targeting",        desc: "Painting a target with a laser sight." },
+    "TEC|Perception|intimidation":    { name: "Laser Targeting",        desc: "Painting a Target with a laser sight." },
     "TEC|Investigation|intimidation": { name: "Digital Erasure Threat", desc: "Threatening digital erasure." },
     "TEC|Intuition|intimidation":     { name: "Algorithmic Doom",       desc: "Showing algorithms of inevitable death." },
     "TEC|Engineering|intimidation":   { name: "Calculated Sabotage",    desc: "Explaining a rigged explosive." },

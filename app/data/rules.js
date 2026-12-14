@@ -274,7 +274,7 @@ EN.rules = {
     ],
     specialEffects: "On a Critical hit or a high Margin of success, the GM may rule that an improvised weapon inflicts a fitting condition: Bleeding from a shattered bottle, Staggered from a slab of concrete. When this happens, the Target makes a relevant Body or Wits Save to resist it.",
     // PHB:9178-9184, in the book's words (the author's answer 4, 24 October 2026)
-    peopleIntro: "To swing a motherfucker at another motherfucker, you first have to Grapple them.\n\nAn Unconscious, Restrained, or willing Target can be Grappled automatically as a Swift Action. A conscious, unwilling Target must be Grappled by force and can be wielded until they break free.",
+    peopleIntro: "To swing a motherfucker at another motherfucker, you first have to Grapple them.\n\nAn Unconscious, Restrained, or willing target can be Grappled automatically as a Swift Action. A conscious, unwilling target must be Grappled by force and can be wielded until they break free.",
     wieldedBody: "A body is a Heavy, Unwieldy improvised weapon dealing 1d10 Bludgeoning. Every attack carries Snag, and any features or abilities that augment improvised weapons apply.\n\nBoth the Target and the body you swing take the rolled damage.",
     meatShield: [
       "A shield smaller than you grants Half Cover (+2 Defense). One your Size or larger grants Three-Quarter Cover (+5 Defense), against attacks that have to pass through them.",
@@ -284,7 +284,7 @@ EN.rules = {
     ],
     bludgeon: "Spend an Action to swing your Grappled Target at another Target within reach as an improvised melee attack. On a hit, deal 1d10 Bludgeoning to the Target and the same to the body. On a Critical or a wide Margin, the Target also makes a Body Save or is knocked Prone.",
     // PHB:9215, in the book's words
-    throw: "Spend an Action to lob your Grappled target at a target. Treat it as a Heavy improvised throw: range 2 / 6, attack rolls carry Snag (the same Snag the Unwieldy body already imposes; it doesn't stack). On a hit, deal 1d10 Bludgeoning to both, and the thrown Target lands Prone in the nearest open space to the Target, who makes a Body Save or is knocked Prone alongside it. On a miss, your projectile still finds the floor: it lands Prone and takes 1d6 from the arrival."
+    throw: "Spend an Action to lob your Grappled target at a Target. Treat it as a Heavy improvised throw: range 2 / 6, attack rolls carry Snag (the same Snag the Unwieldy body already imposes; it doesn't stack). On a hit, deal 1d10 Bludgeoning to both, and the thrown Target lands Prone in the nearest open space to the Target, who makes a Body Save or is knocked Prone alongside it. On a miss, your projectile still finds the floor: it lands Prone and takes 1d6 from the arrival."
   },
   // Features that shift EFFECTIVE Size for one purpose only. None changes the
   // character's actual Size, footprint, or Encumbrance beyond what it states.

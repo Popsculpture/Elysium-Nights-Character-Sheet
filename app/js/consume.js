@@ -114,7 +114,7 @@ EN.consume = (function () {
     "Channel Cleanse Tonic": { act: "Action", run: function (x) {
       var st = eng().strainOf ? eng().strainOf(x.ch) : 0;
       if (st > 0) store.update(function (c) { eng().setStrainStage(c, eng().mergeStrain(c) - 1); });
-      return { short: st > 0 ? "−1 Strain" : "Edge on your next save", lines: [st > 0 ? "1 Stage of Strain removed." : "You carry no Strain to remove.", "Edge on your next Breakflow Check within 1 hour.", "It removes Strain once per Long Rest."] };
+      return { short: st > 0 ? "−1 Stage of Strain" : "Edge on your next save", lines: [st > 0 ? "1 Stage of Strain removed." : "You carry no Strain to remove.", "Edge on your next Breakflow Check within 1 hour.", "It removes Strain once per Long Rest."] };
     } },
     "Focus Draught": { act: "Swift Action", run: function () {
       return { short: "Edge this turn", lines: lasting("Focus Draught", ["Until the end of your turn: Edge on Flow-based attack rolls and d20 checks, and your next Invocation this turn costs 1 fewer FP (minimum 1).", "Afterward, a DC 12 Flow Attribute Save or 1 Stage of Strain."]), actions: [strainBtn("+1 STAGE (failed the save)")] };

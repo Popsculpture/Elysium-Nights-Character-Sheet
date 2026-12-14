@@ -836,7 +836,7 @@ EN.quickstart.job = {
       { kind: "rule", name: "Chases", text:
         "Lead 0 Contact, 1 / 2 Close (6 / 12 spaces), 3 / 4 Distant (24 / 48), 5 Escape; start at 2. Quick Hacks reach through Close only. Contested Chase Check each round: winner moves Lead 1, or 2 by winning by 5+. Tie: Stalemate, roll a hazard. One tilt per round (Edge or Snag). System Hits move Lead 1, once per round; a crit on the vehicle can be one. On foot: an Athletics or Acrobatics check; the route (Scene 4) says who rolls with Edge on each stretch." },
       { kind: "rule", name: "The Sit-Down", text:
-        "Resolve: Pushover 3, Standard 5, Hardened 8, Iron 12, Apex 16+. Each Round, everyone makes one play: Press, Read, Support, Disrupt, or Hold. Helpers add up to 3 Edge Dice. Press: Flawless 3 Pressure, Costly 2, Mixed 1 and Social Fallout, Failure 0, Critical Failure 0 and the target gains 1 Resolve.\n" +
+        "Resolve: Pushover 3, Standard 5, Hardened 8, Iron 12, Apex 16+. Each Round, everyone makes one play: Press, Read, Support, Disrupt, or Hold. Helpers add up to 3 Edge Dice. Press: Flawless 3 Pressure, Costly 2, Mixed 1 and Social Fallout, Failure 0, Critical Failure 0 and the Target gains 1 Resolve.\n" +
         "Postures, one a Round: Deflect or Compose takes 1 off. Stonewall takes 2 off, then Cornered. Counter is a contested roll. Weak spot: take the Posture off first, then double what's left." },
       { kind: "table", name: "Who's at the Table",
         columns: ["Freelancer", "Def", "DR", "Vit", "Wnd", "PP", "Also"],
