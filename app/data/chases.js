@@ -201,10 +201,10 @@ EN.chases = {
        W1). `systemHit` is the last sentence of the Handbook's crew paragraph, `straightaway` the
        last sentence of its Chase Check paragraph. */
     handbook: {
-      crew: "A successful, plausible crew action (suppressive fire, a countermeasure, a Quick Hack) grants your pilot Edge or the rival Snag. Help doesn't stack on a d20 Chase Check, and caps at +2 Edge Dice in a pool.",
-      systemHit: "A System Hit (a vehicle first dropping below half Integrity, or a critical hit taken as one) moves Lead 1 at once, at most 1 step per round per side.",
+      crew: "A successful, plausible crew action (suppressive fire, a countermeasure, a Quick Hack) grants your pilot Edge or the rival Snag. Help doesn't stack on a d20 Chase Check, and caps at +3 Edge Dice in a pool.",
+      systemHit: "A System Hit (a vehicle first dropping below half Integrity, a blown tire, or a critical hit taken as one) moves Lead 1 at once, at most 1 step per round per side. An attack aimed at a ground vehicle's tires takes Snag but ignores Structure, and a hit of 10 or more damage blows one.",
       heat: "A loud, public chase adds +1 Heat with whoever owns the territory, +1 more for a crash, casualties, or property nobody can ignore. Escaping never reduces it.",
-      onFoot: "On foot, the Chase Check is d20 + Agility Modifier + Athletics or Acrobatics Proficiency Bonus.",
+      onFoot: "On foot, the Chase Check is an Athletics or Acrobatics check.",
       straightaway: "On a straightaway, the strictly higher Speed rating gains Edge; Handling doesn't count."
     },
     intro: "Lead is an abstract scale measuring the gap between the fleeing Target and the pursuing Character. It tracks distance and momentum without a tactical map.",
@@ -233,7 +233,7 @@ EN.chases = {
     // ### The Crew
     crewIntro: "Crew actions touch the Lead track in exactly two ways.",
     tilt: { name: "Tilt",
-      text: "A crew member's successful, plausible action tilts the round: navigation intel (a Wits or Systems check), suppressive fire, a countermeasure, a successful Quick Hack against the rival vehicle's Node. Each grants the allied pilot Edge on this round's Chase Check, or imposes Snag on the rival pilot's, whichever the fiction supports. The Modifier Stack Cap (see Scanning and Detection in The #GRID) governs: no stacking on a d20 Chase Check (a second helper adds nothing), and +2 Edge Dice at most if the chase runs on the Dice Pool Method." },
+      text: "A crew member's successful, plausible action tilts the round: navigation intel (a Wits or Systems check), suppressive fire, a countermeasure, a successful Quick Hack against the rival vehicle's Node. Each grants the allied pilot Edge on this round's Chase Check, or imposes Snag on the rival pilot's, whichever the fiction supports. The Help Action cap governs: no stacking on a d20 Chase Check (a second helper adds nothing), and +3 Edge Dice at most if the chase runs on the Dice Pool Method." },
     systemHits: { name: "System Hits",
       text: "Certain concrete results move Lead by 1 in the acting side's favor the moment they land, on top of the round's contest:",
       list: [
@@ -259,7 +259,7 @@ EN.chases = {
     // ### Chases Beyond Vehicles
     beyondIntro: "Anything that runs can be chased on the Lead track.",
     beyond: [
-      { name: "Foot chases", text: "the Chase Check becomes d20 + Agility Modifier + Athletics or Acrobatics Proficiency Bonus. No Handling." },
+      { name: "Foot chases", text: "the Chase Check becomes an Athletics or Acrobatics check." },
       { name: "Mixed chases", text: "each side rolls its own kind of check. For the straightaway trigger, a Character on foot counts as Slow. Terrain the vehicle can't enter (a stairwell, a market crush, a gap between rooftops) forces the pursuer to dismount or find another route, taking Snag on the Chase Check if they stay in the vehicle." },
       { name: "#GRID traces", text: "a pursuit through the network runs on the same 0 to 5 bands, with the check as d20 + Tech Modifier + Systems Proficiency Bonus. Where a printed cipher such as Backtrace applies, its text governs." }
     ]

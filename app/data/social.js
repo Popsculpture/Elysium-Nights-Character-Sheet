@@ -222,7 +222,7 @@ EN.social = {
       { key: "burnedBridge", name: "Burned Bridge", text: "You get what you need now, but the relationship is finished." },
       { key: "publicTrace", name: "Public Trace", text: "Word spreads. A rumor or official note now follows you." }
     ],
-    outro: "Friction is enough for most social scenes. When one earns more, the GM can run it as a Sit-Down: the opposition gets Resolve, and the crew has rounds to break it."
+    outro: "Friction is enough for most social scenes. When one earns more, the GM can run it as a Sit-Down: the opposition gets Resolve, and the crew has rounds to break it. Each round, every Freelancer makes one play: Press (a social roll that takes Resolve off), Support (+1 Edge Die to an ally's next Press), Read (an Insight roll that finds what moves them), Disrupt (change the room with a non-social Skill), or Hold (stay quiet and let your presence back an ally). At 0 Resolve they break and give up what was on the table."
   },
 
   /* ---- The Sit-Down (Optional) ----------------------------------------------------------------- */
@@ -361,11 +361,11 @@ EN.social = {
       columns: ["Cred", "What It Means"],
       ladder: [
         { key: "unknown", range: "0", min: 0, max: 0, label: "Unknown", text: "Unknown. Nobody has heard of you." },
-        { key: "newFace", range: "1-2", min: 1, max: 2, label: "New face", text: "New face. Some people know your name. Probably mispronounce it." },
-        { key: "known", range: "3-4", min: 3, max: 4, label: "Known quantity", text: "Known quantity. The people who matter in this scene have an opinion." },
-        { key: "established", range: "5-6", min: 5, max: 6, label: "Established", text: "Established. You can call in favors and expect them to land." },
-        { key: "legend", range: "7-8", min: 7, max: 8, label: "Legend in the scene", text: "Legend in the scene. Doors open before you reach them." },
-        { key: "mythic", range: "9-10", min: 9, max: 10, label: "Mythic", text: "Mythic. People tell stories about you that you do not remember being in." }
+        { key: "newFace", range: "1 to 2", min: 1, max: 2, label: "New face", text: "New face. Some people know your name. Probably mispronounce it." },
+        { key: "known", range: "3 to 4", min: 3, max: 4, label: "Known quantity", text: "Known quantity. The people who matter in this scene have an opinion." },
+        { key: "established", range: "5 to 6", min: 5, max: 6, label: "Established", text: "Established. You can call in favors and expect them to land." },
+        { key: "legend", range: "7 to 8", min: 7, max: 8, label: "Legend in the scene", text: "Legend in the scene. Doors open before you reach them." },
+        { key: "mythic", range: "9 to 10", min: 9, max: 10, label: "Mythic", text: "Mythic. People tell stories about you that you do not remember being in." }
       ]
     },
     heat: {
@@ -376,11 +376,11 @@ EN.social = {
       columns: ["Heat", "What It Means"],
       ladder: [
         { key: "offRadar", range: "0", min: 0, max: 0, label: "Off the radar", text: "Off the radar. Nobody is looking." },
-        { key: "file", range: "1-2", min: 1, max: 2, label: "A file with your name on it", text: "A file with your name on it sits in someone's inbox." },
-        { key: "interest", range: "3-4", min: 3, max: 4, label: "Active interest", text: "Active interest. Surveillance, asset assignment, follow-up calls." },
-        { key: "targeted", range: "5-6", min: 5, max: 6, label: "Targeted", text: "Targeted. They have a plan for you. The plan is being budgeted." },
-        { key: "hunted", range: "7-8", min: 7, max: 8, label: "Hunted", text: "Hunted. Resources are committed. People are coming." },
-        { key: "marked", range: "9-10", min: 9, max: 10, label: "Marked", text: "Marked. The order is out. The next move is theirs." }
+        { key: "file", range: "1 to 2", min: 1, max: 2, label: "A file with your name on it", text: "A file with your name on it sits in someone's inbox." },
+        { key: "interest", range: "3 to 4", min: 3, max: 4, label: "Active interest", text: "Active interest. Surveillance, asset assignment, follow-up calls." },
+        { key: "targeted", range: "5 to 6", min: 5, max: 6, label: "Targeted", text: "Targeted. They have a plan for you. The plan is being budgeted." },
+        { key: "hunted", range: "7 to 8", min: 7, max: 8, label: "Hunted", text: "Hunted. Resources are committed. People are coming." },
+        { key: "marked", range: "9 to 10", min: 9, max: 10, label: "Marked", text: "Marked. The order is out. The next move is theirs." }
       ]
     },
     /* How They Shift. `name` is each paragraph's bold run-in. `heatPerMonth`
@@ -394,6 +394,7 @@ EN.social = {
     ],
     heatPerMonth: 1,
     effectsIntro: "Cred and Heat change what you can do.",
+    thresholds: "On the 0 to 10 scale, high means 7 or more and low means 2 or less. From 3 to 6, neither applies.",
     effects: [
       { key: "highCred", name: "High Cred in a scene", text: "grants Edge on social rolls within that scene, access to contacts and venues and information that ordinary people can't reach, and small material favors like comp tabs and discounts at GM discretion." },
       { key: "lowCred", name: "Low or no Cred", text: "imposes Snag on social rolls within scenes where the Character is unknown." },
@@ -421,7 +422,7 @@ EN.social = {
     lead: "Reputation in Elysium is local. Cred is your standing within a specific scene or community. Heat is hostile attention from a specific source: a corporation, a precinct, a gang, a shrine. Each is tracked per source on a 0 to 10 scale, and the GM keeps the ledger.",
     credRises: "Cred rises when you finish a major contract where the scene can see it, do a notable favor for someone who matters there, land a Flawless Success in a social encounter that counts, or get a flattering story going around (true or not).",
     toolkit: "Your GM keeps the full rules.",
-    heat: "Heat rises when a job goes loud, you are publicly identified at a crime scene, a Critical Failure lands in a scene involving institutional targets, or you earn a Profile like Flagged or Under Watch. It falls by about 1 per month of quiet Downtime (GM discretion), or when a data scrub, bribe, or legal scrub lands, a contact clears the record, or a bigger fish draws the eye. High Heat from a source imposes Snag on Stealth and Deception rolls in territory it controls and brings active opposition."
+    heat: "Heat rises when a job goes loud, you are publicly identified at a crime scene, a Critical Failure lands in a scene involving institutional targets, or you earn a Profile like Flagged or Under Watch. It falls by about 1 per month of quiet Downtime (GM discretion), or when a data scrub, bribe, or legal scrub lands, a contact clears the record, or a bigger fish draws the eye. High Heat from a source imposes Snag on Stealth and Deception rolls in territory it controls and brings active opposition. On either track, 7 or more is high and 2 or less is low."
   },
 
   gmGuidance: [

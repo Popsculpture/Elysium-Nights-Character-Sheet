@@ -117,6 +117,10 @@ window.EN = window.EN || {};
         g.cipherSaveFormula ? K.ruleBlock("Cipher Save DC", unlead(g.cipherSaveFormula, "Cipher Save DC")) : null,
         g.cipherOutcomes ? K.ruleBlock("Cipher Outcomes", g.cipherOutcomes) : null,
         g.quickHackNote ? K.ruleBlock("Quick Hack", g.quickHackNote) : null,
+        g.quickHackList ? K.entry("quick-hack-list", "Quick Hack List", [
+          K.proseBlock(g.quickHackList.intro),
+          K.refTable(g.quickHackList.columns, g.quickHackList.rows.map(function (r) { return [r.name, r.tag, r.text]; }), [0])
+        ], { text: g.quickHackList.intro }) : null,
         g.cipherComplexityNote ? K.ruleBlock("Complexity and Casting Cost", g.cipherComplexityNote) : null,
         (g.cipherDamage || []).length ? K.subTitle("Cipher Damage") : null,
         (g.cipherDamage || []).length ? K.entry("cipher-damage", "Cipher Damage", [

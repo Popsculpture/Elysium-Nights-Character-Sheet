@@ -233,7 +233,8 @@ EN.recovery = {
       lines: [
         "**Check:** Medtech, Tech, or Flow Dice Pool check.",
         "**Snag Dice:** 2 Snag Dice for minor trauma, 4+ Snag Dice for critical trauma.",
-        "**Equipment:** Basic Medkit (Advanced Medkit grants +2, or +1 Edge Die).",
+        "**Equipment:** Basic Medkit (Advanced Medkit grants +1 Edge Die).",
+        "**Mixed Result (Margin 0):** Recover **1 Wound** and take one cost that fits.",
         "**Effect (Costly Success / Margin +1 to +2):** Recover **1d4 Wounds**.",
         "**Flawless Success (Margin +3 or more):** Recover **1d6 Wounds**."
       ]
@@ -242,7 +243,7 @@ EN.recovery = {
       use: "Used to accelerate recovery from exhaustion (requires 1 hour or more).",
       rows: [
         { fatigue: "1 to 3 (Mild)",     snag: "2", equipment: "Basic Medkit", effect: "Reduce Fatigue by 1." },
-        { fatigue: "4 to 5 (Severe)",   snag: "4", equipment: "Advanced Medkit (+2, or +1 Edge Die) or Flow-assisted", effect: "Reduce Fatigue by 1. A negative Margin (Failure) prevents further treatment until a Long Rest." },
+        { fatigue: "4 to 5 (Severe)",   snag: "4", equipment: "Advanced Medkit (+1 Edge Die) or Flow-assisted", effect: "Reduce Fatigue by 1. A negative Margin (Failure) prevents further treatment until a Long Rest." },
         { fatigue: "6 (Helpless)",   snag: "5", equipment: "Specialized facility or Flow chamber", effect: "Reduce Fatigue by 1 and stabilize. Requires 8 hours." }
       ]
     }

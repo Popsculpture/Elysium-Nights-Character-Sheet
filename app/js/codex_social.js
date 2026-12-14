@@ -305,7 +305,7 @@ window.EN = window.EN || {};
         ]),
         // each shift and each effect is a named line ("so-credheat/heat-decreases")
         K.ruleBlock("How They Shift", ch.shiftIntro + "\n" + named(ch.shifts), null, L),
-        K.ruleBlock("Mechanical Effects", ch.effectsIntro + "\n" + named(ch.effects), null, L),
+        K.ruleBlock("Mechanical Effects", ch.effectsIntro + " " + ch.thresholds + "\n" + named(ch.effects), null, L),
         K.ruleBlock("Using Cred and Heat Together", ch.together.join("\n\n"), null, L),
         gmSee(ctx, K, "For the GM, what high Heat sends:", [["gmx-check", "Heat Response"]])
       ];

@@ -44,6 +44,21 @@ EN.grid = {
   /* PHB:9094. The Device Bonus is not a Quick Hack extra: it applies to the Cipher Attack too.
      The book's "(see Smartdeck table for values per tier)" is left out; the tier values are on
      the Smartdeck's gray market card. */
+  /* The Quick Hack list (Player's Handbook, 13 Dec 2026): Codebreakers know every one; anyone else knows only the ones a Talent teaches. */
+  quickHackList: {
+    intro: "Codebreakers know every Quick Hack below. Anyone else knows only the ones a Talent teaches. Each takes one Action, rolls d20 + Tech Modifier + Systems Proficiency Bonus + Device Bonus against the Node's Security Rating, and reaches 12 spaces.",
+    columns: ["Quick Hack", "Type", "Effect"],
+    rows: [
+    { name: "Blackout", tag: "basic", text: "A light, screen, or camera goes dark until the end of your next turn. A dark camera records nothing." },
+    { name: "Lockout", tag: "basic", text: "A door, gate, or lock opens or seals, and stays that way until someone with access resets it." },
+    { name: "Jam", tag: "basic", text: "The Target can't send or receive comms until the end of its next turn." },
+    { name: "Readout", tag: "diagnostic", text: "Learn a Node's Tier, its System Integrity, and one active Link on it." },
+    { name: "Stall", tag: "Engineering", text: "A vehicle, lift, or machine stops for one round. A drone is Staggered until the end of its next turn." },
+    { name: "Overclock", tag: "Engineering", text: "An ally's drone, smartgun, or cyberlimb gains Edge on its next roll." },
+    { name: "Static Veil", tag: "sensory", text: "Cameras and sensors in a 2-space area read static until the end of your next turn. Anyone inside is Hidden from them." },
+    { name: "Spoof", tag: "sensory", text: "One sensor sees what you tell it for 1 minute: an empty hall, a friendly ID." }
+    ]
+  },
   quickHackNote: "A Quick Hack is a single-action d20 hack made under fire, no cipher behind it: same formula as a Cipher Attack. Your Smartdeck's Device Bonus applies to both. Burner Relays and B&E Buddies use their own baked-in Attack Bonus instead of yours.",
 
   elements: [
@@ -101,7 +116,7 @@ EN.grid = {
     { complexity: "Elite",    c: 4, roll: "5d6" },
     { complexity: "Apex",     c: 5, roll: "6d6" }
   ],
-  cipherDamageNote: "Combat ciphers roll damage by Complexity. Subtract the target Node's Firewall Damage Threshold (if any) from the roll; whatever remains comes off the Node's System Integrity. A roll reduced to 0 or less is discarded entirely. At 0 System Integrity the Node is Bricked.",
+  cipherDamageNote: "Combat ciphers roll damage by Complexity. Subtract the target Node's Firewall Damage Threshold (if any) from the roll; whatever remains comes off the Node's System Integrity. A roll reduced to 0 or less is discarded entirely. At 0 System Integrity the Node is Bricked. A Node with no System Integrity (N/A) is Bricked by any cipher damage that gets past its Firewall.",
   minionRule: "Rudimentary and Standard Nodes ignore the Firewall-threshold rule: they have no Integrity to whittle down, so any successful cipher hit bricks them outright.",
 
   /* ---- Firewalls (node armor) ---- */
