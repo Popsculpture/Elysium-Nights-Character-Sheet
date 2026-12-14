@@ -160,7 +160,7 @@ EN.classes.hustler = {
           level: 1,
           name: "Risk Assessment",
           grants: { tools: ["Security Tools"] },
-          text: "You gain Proficiency with Security Tools, and you may use your Wits Modifier instead of Agility when rolling Initiative. If you spend 10 minutes observing a location or studying its blueprints, you can't get lost in it, and you gain Edge on in-combat Wits-based d20 checks to identify security blind spots, structural weaknesses, or hidden routes there."
+          text: "You gain Proficiency with Security Tools, and you have Edge on Initiative rolls. If you spend 10 minutes observing a location or studying its blueprints, you can't get lost in it, and you gain Edge on in-combat Wits-based d20 checks to identify security blind spots, structural weaknesses, or hidden routes there."
         },
         {
           level: 3,

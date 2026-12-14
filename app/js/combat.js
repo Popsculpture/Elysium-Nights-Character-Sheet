@@ -4145,6 +4145,8 @@ EN.combatView = (function () {
     var autoSnag = [];
     if (fx.snagAtk) autoSnag.push("Active condition");
     if (h.tier === "untrained") autoSnag.push("Untrained (" + h.cat + ")");
+    // Heavy trait: with a Body score below 13, attack rolls with a Heavy weapon suffer Snag
+    if ((it.traits || []).some(function (t) { return /^Heavy\b/.test(t); }) && d.attributes.BOD.score < 13) autoSnag.push("Heavy weapon (Body below 13)");
     // the threat range: 20, expanded by Precision Frame and by a Specialization naming this weapon
     var cr = weaponCrit(ch, it, wk, h);
     return Object.assign({
@@ -4464,7 +4466,6 @@ EN.combatView = (function () {
         // the Edge names every source the engine found (Tuned Synapses, First Responder, Veteran Instincts); it never stacks
         foot: ("Initiative roll = d20 + this. A tie goes to the higher modifier used (" + init.attrName + " " + eng.fmtMod(initMod) + ")." + (init.edge
           ? " Roll with Edge (" + ((init.edgeSources && init.edgeSources.length) ? init.edgeSources.join(", ") : "Tuned Synapses") + ")." : "")
-          + (init.overrides || []).filter(function (o) { return o.source === "Risk Assessment"; }).map(function () { return " Risk Assessment: Wits in place of Agility."; }).join("")
           + (init.social ? " Social Encounters (Cold Reader): " + init.social.label + ", with Edge; Presence in place of Wits." : "")),
         rules: [["ref-round", "Initiative & the Round"]] },
       // Size is derived from height, and its only mechanical reach is the

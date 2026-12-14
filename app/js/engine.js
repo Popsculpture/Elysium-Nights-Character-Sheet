@@ -57,10 +57,10 @@ EN.engine = (function () {
      `label` is the sheet's text, for example "+4 (Wits)". A tie between two combatants goes to
      the higher modifier USED, which is `mod`.
 
-     The Suit's Risk Assessment ("use your Wits Modifier instead of Agility when rolling
-     Initiative") is the base rule's own Wits option; `overrides` names it as a source. Cold
-     Reader ("Edge on Initiative checks made during social Encounters, and you can use your
-     Presence Modifier in place of Wits for Initiative in such Encounters") turns on what kind
+     The Suit's Risk Assessment ("you have Edge on Initiative rolls") is a subclass-feature Edge,
+     read in derive(). Cold Reader ("Edge on Initiative checks made during social
+     Encounters, and you can use your Presence Modifier in place of Agility or Wits for
+     Initiative in such Encounters") turns on what kind
      of Encounter it is, which the sheet cannot see, so it is the separate `social` reading and
      never folded into `total`. */
   function initiative(d, condInit) {
@@ -85,14 +85,12 @@ EN.engine = (function () {
     var bonus = m + flat + cond;
     var total = cal + bonus;
     var overrides = [];
-    if (d.initRiskAssessment) overrides.push({ source: "Risk Assessment", text: "Wits in place of Agility" });
     var social = null;
     if (d.initColdReader) {
-      overrides.push({ source: "Cold Reader", text: "Presence in place of Wits, with Edge, in social Encounters" });
-      // Presence stands in for Wits only: a pick of Agility keeps Agility, a pick of Wits
-      // reads Presence, and with no pick the higher of the two again
-      var sAttr = choice === "AGI" ? "AGI" : choice === "WIT" ? "PRE" : (pre > agi ? "PRE" : "AGI");
-      var sMod = sAttr === "PRE" ? pre : agi;
+      overrides.push({ source: "Cold Reader", text: "Presence in place of Agility or Wits, with Edge, in social Encounters" });
+      // Presence may stand in for Agility or Wits: the highest of the three
+      var sAttr = pre > Math.max(agi, wit) ? "PRE" : best;
+      var sMod = sAttr === "PRE" ? pre : sAttr === "WIT" ? wit : agi;
       var sTotal = cal + sMod + flat + cond;
       social = { attr: sAttr, attrName: sAttr === "PRE" ? "Presence" : "Agility", mod: sMod, total: sTotal, edge: true,
                  source: "Cold Reader", label: fmtMod(sTotal) + " (" + (sAttr === "PRE" ? "Presence" : "Agility") + ")" };
@@ -1579,7 +1577,7 @@ EN.engine = (function () {
     "Warmblood Sense":       { sense: "Heat Sense",     range: "6 sp.",  note: "Ignore Invisible and Hidden for living, heat-producing targets." },
     "Blood-Scent Tracker":   { sense: "Blood Scent",    range: "6 sp.",  note: "Know the direction of anyone Bleeding or below half Vitality, even hidden or behind cover." },
     "Disturbance Compass":   { sense: "Flow Sense",     range: "12 sp.", note: "Presence and direction of Flow disturbances and active Invocations, through walls. Always on." },
-    "Scent Marker":          { sense: "Scent Tracking", range: "1 mile", note: "Tagged targets only, for 48 hours. Automatic within range, no check; Edge to hunt them beyond it." },
+    "Scent Marker":          { sense: "Scent Tracking", range: "district", note: "Tagged targets only, for 48 hours. Automatic anywhere in the same district, no check; Edge to hunt them beyond it." },
     "The Machine Medium":    { sense: "Sprite Sight",   range: "passive", note: "Passively see and communicate with Nixies and Gremlins, the Flow sprites in complex machinery." },
     "Echo Sighted":          { sense: "Resonance Sense", range: "12 sp." },
     /* The Ryn's headline sense, which rendered as a paragraph while both of its siblings on
@@ -4561,6 +4559,8 @@ EN.engine = (function () {
     // Edge on Initiative: the lineage features that grant it (Tuned Synapses, Static Premonition),
     // then each class feature that grants it
     var initEdgeSources = linMech.initEdgeSources.concat(classMech.initEdge);
+    // The Suit (Hustler, Level 1): Risk Assessment, "you have Edge on Initiative rolls" (a subclass feature, so it is not on the class level table)
+    if (ch.subclass === "the_suit") initEdgeSources.push("Risk Assessment");
     var speed = Math.max(3, 6 + agiMod) + (cyberFlat.speed || 0) + (defLoadout.speedPenalty || 0) + linMech.speed + speedFeatureTotal;
 
     /* encumbrance: state from the declared Loadout, on-person Load, and hauls;
@@ -4972,8 +4972,7 @@ EN.engine = (function () {
       resistNotes: conditionalResistances(ch),
       lineageInit: { caliber: linMech.initCaliber ? cal : 0, edge: linMech.initEdge },
       cyberInit: (cyberFlat.init || 0),   // Reflex Booster "+2" / "+4" at Blackware
-      // the two features that speak to Initiative; initiative() reads both
-      initRiskAssessment: ch.subclass === "the_suit",
+      // the feature that speaks to Initiative by attribute; initiative() reads it
       initColdReader: talentHeld(ch, "cold-reader"),
       encumbrance: enc,
       // `unarmed` is the whole resolved strike: {die, flat, type, traits, note,

@@ -28,7 +28,7 @@ EN.consume = (function () {
   function bonusOn(name) { var o = bonusOf(name); if (o) C().applyStatusChange(o); return o; }
   function levelOf(ch, cond) { return (ch.conditions || []).indexOf(cond) !== -1 ? ((ch.conditionLevels || {})[cond] || 1) : 0; }
   function strainUp(n) { store.update(function (c) { var s = eng().mergeStrain(c); eng().setStrainStage(c, Math.min(5, s + (n || 1))); }); }
-  function strainBtn(label) { return { label: label || "+1 STRAIN", title: "Take 1 Strain", run: function () { strainUp(1); EN.ui.toast("1 Strain taken."); } }; }
+  function strainBtn(label) { return { label: label || "+1 STAGE", title: "Take 1 Stage of Strain", run: function () { strainUp(1); EN.ui.toast("1 Stage of Strain taken."); } }; }
   function lasting(name, lines) {
     var o = bonusOn(name);
     lines.push(o ? "On in Status Changes: " + name + (o.endsOn ? " (ends: " + o.endsOn + ")" : "") + ". Clear it there when it ends." : "Track it by hand: " + name + ".");
@@ -109,15 +109,15 @@ EN.consume = (function () {
       run: function (x, r, g) {
         var max = x.d.flow.max, cur = (x.ch.flow && x.ch.flow.current != null) ? x.ch.flow.current : max, got = Math.max(0, Math.min(max, cur + r.fp.total) - cur);
         store.update(function (c) { c.flow = c.flow || {}; var now = c.flow.current != null ? c.flow.current : max; c.flow.current = Math.min(max, now + r.fp.total); });
-        return { short: "+" + got + " FP", lines: [rt(g[0], r.fp) + ": you regain " + got + " FP" + (got < r.fp.total ? " (up to your maximum)" : "") + "."], actions: [strainBtn("+1 STRAIN (not your first vial this scene)")] };
+        return { short: "+" + got + " FP", lines: [rt(g[0], r.fp) + ": you regain " + got + " FP" + (got < r.fp.total ? " (up to your maximum)" : "") + ".", "Each vial after the first in a scene also calls for a Breakflow Check; a failed check is +1 Stage of Strain."], actions: [strainBtn("+1 STAGE (failed the Breakflow Check)")] };
       } },
     "Channel Cleanse Tonic": { act: "Action", run: function (x) {
       var st = eng().strainOf ? eng().strainOf(x.ch) : 0;
       if (st > 0) store.update(function (c) { eng().setStrainStage(c, eng().mergeStrain(c) - 1); });
-      return { short: st > 0 ? "−1 Strain" : "Edge on your next save", lines: [st > 0 ? "1 Strain removed." : "You carry no Strain to remove.", "Edge on your next Body or Mystique Save against Overdraw or backlash within 1 hour.", "It removes Strain once per Long Rest."] };
+      return { short: st > 0 ? "−1 Strain" : "Edge on your next save", lines: [st > 0 ? "1 Stage of Strain removed." : "You carry no Strain to remove.", "Edge on your next Breakflow Check within 1 hour.", "It removes Strain once per Long Rest."] };
     } },
     "Focus Draught": { act: "Swift Action", run: function () {
-      return { short: "Edge this turn", lines: lasting("Focus Draught", ["Until the end of your turn: Edge on Flow-based attack rolls and d20 checks, and your next Invocation this turn costs 1 fewer FP (minimum 1).", "Afterward, a DC 12 Mystique Save or 1 Strain."]), actions: [strainBtn("+1 STRAIN (failed the save)")] };
+      return { short: "Edge this turn", lines: lasting("Focus Draught", ["Until the end of your turn: Edge on Flow-based attack rolls and d20 checks, and your next Invocation this turn costs 1 fewer FP (minimum 1).", "Afterward, a DC 12 Flow Attribute Save or 1 Stage of Strain."]), actions: [strainBtn("+1 STAGE (failed the save)")] };
     } },
     "Attunement Draught": { act: "Action", run: function () {
       return { short: "10 minutes", lines: lasting("Attunement Draught", ["For 10 minutes: Edge on Awareness or Esoterica checks to sense or read the Invocation or Mystech focus you held in mind."]) };
@@ -127,11 +127,10 @@ EN.consume = (function () {
     } },
     "Flow Surge Ampoule": { act: "Swift Action", dice: function () { return [{ key: "d", n: 3, sides: 6, label: "damage, or Vigor if it heals" }]; },
       run: function (x, r, g) {
-        strainUp(1);
-        return { short: "+" + r.d.total + " to the Invocation", lines: [rt(g[0], r.d) + ": that Invocation deals +" + r.d.total + " damage of its type, or grants " + r.d.total + " Vigor if it heals.", "1 Strain taken (it comes even if the Invocation fails)."] };
+        return { short: "+" + r.d.total + " to the Invocation", lines: [rt(g[0], r.d) + ": your next Invocation deals +" + r.d.total + " damage, or grants " + r.d.total + " Vigor if it heals.", "After it resolves, make a Breakflow Check, even if the Invocation fails."], actions: [strainBtn("+1 STAGE (failed the Breakflow Check)")] };
       } },
     "Overchannel Amp Shot": { act: "Swift Action", run: function () {
-      return { short: "Overchannel", lines: lasting("Overchannel Amp Shot", ["Until the encounter ends: Edge on Flow attack rolls and Esoterica checks, +1 to Flow attack rolls and Flow Save DC, +1d6 Invocation damage once each turn, and once, an Invocation costs 3 fewer FP.", "When it ends: 2 Strain, and a DC 12 Body Save or 1 level of Fatigue. One per Long Rest."]) };
+      return { short: "Overchannel", lines: lasting("Overchannel Amp Shot", ["Until the encounter ends: Edge on Flow attack rolls and Esoterica checks, +1 to Flow attack rolls and Flow Save DC, +1d6 Invocation damage once each turn, and once, an Invocation costs 3 fewer FP.", "When it ends: two Breakflow Checks, and a DC 12 Body Save or 1 level of Fatigue. One per Long Rest."]) };
     } },
     "Breach Charge": { act: "Action",
       dice: function (x) { return [{ key: "p", n: 4, sides: 6, flat: prof(x.d, "engineering"), label: "vs Integrity (Heavy or better)" }, { key: "b", n: 2, sides: 6, label: "Force damage" }]; },

@@ -38,7 +38,7 @@ EN.gearCatalog.weaponTraits = {
   /* From Part 3, pulled 2026-08-19. The app previously claimed Heavy "adds to
      encumbrance", which the book never says: no item carries an individual Load value, Load
      comes from a generic category table, and Bulky is the only trait that touches it. */
-  "Heavy": "Dense, reinforced, and it takes your whole body to bring to bear. Unsuitable for off-hand or dual-wield use without proper training or powered assistance.",
+  "Heavy": "Dense, reinforced, and it takes your whole body to bring to bear. Unsuitable for off-hand or dual-wield use without proper training or powered assistance. If your Body score is below 13, your attack rolls with a Heavy weapon suffer Snag.",
   "High Recoil": "Multiple attacks with the same weapon in one round apply Snag to later attacks unless Stabilized.",
   "Incendiary": "It deals Fire and leaves fire behind: a struck target may catch Burning, or the effect may leave a burning zone, as the entry describes. Either way it readily ignites fuel, flammable cover, and environmental hazards.",
   "Intrusion": "Against a target with significant cyberware, a drone, or a smart device, the round delivers a digital payload alongside its damage. On a failed save it can leave the target Breached and open a foothold an ally on the #GRID can exploit. Against a purely organic target it does nothing.",

@@ -492,7 +492,7 @@ EN.threats.optionalDamageEffects = {
       text: "Target makes a Body Save or gains the **Poisoned** condition." },
 
     { name: "Strain Feedback", type: "Resonant", group: "tech",
-      text: "A Character with a Flow Reservoir who takes this damage makes a Mystique Save. On a failure, they gain 1 Strain Point." },
+      text: "A Character with a Flow Reservoir who takes this damage makes a Flow Attribute Save (DC 13). On a failure, they gain 1 Stage of Strain." },
     { name: "Resonant Armor Bypass", type: "Resonant", group: "tech",
       text: "Ignores standard Armor DR unless the armor possesses Resonant Plating." },
     { name: "System Failure", type: "Tech", group: "tech",
