@@ -118,7 +118,7 @@ EN.cyberware = {
       ] },
     { key: "disruption", short: "Disruption Lattice", name: "Disruption Lattice", zone: "Neural", enhancement: "None", mystech: true,
       desc: "Resonance-dampening circuitry through the upper spine and skull. Built to counter Shapers; it does not discriminate; it dampens the Flow for everyone near the wearer, including the wearer.",
-      effect: "Passive Area 2 disruption field: all Invocations cost +1 FP, friend or foe, always on. Pulse (Impulse, 1/Short Rest, at any point outside your turn): each character within 3 spaces who is sustaining an Invocation must succeed on a Focus Check (a Mystique or Body Save, DC 14), or every effect they're sustaining ends immediately.",
+      effect: "Passive Area 2 disruption field: all Invocations cost +1 FP, friend or foe, always on. Pulse (Impulse, 1/Short Rest, at any point outside your turn): each character within 3 spaces who is sustaining an Invocation must succeed on a Focus Check (a Flow Attribute or Body Save, DC 14), or every effect they're sustaining ends immediately.",
       street: "Field shrinks to Area 1, no Pulse; audible static → Snag on Stealth within 2 spaces of anyone.",
       black: "Area 3 field, Pulse up to 2/Short Rest, plus targeted suppression (Action, 3 charges/Long Rest): one Flow-user within 6 spaces shapes at +2 FP with Snag until the start of your next turn.",
       tiers: [

@@ -168,10 +168,10 @@ EN.store = (function () {
       resources: { current: {} },
       vitality: { current: null, temp: 0 },   // current null = full; temp = Vigor
       wounds: { current: null },               // countdown pool; null = full (Body score)
-      // Flow: current FP (null = full), Strain stage (0-5), strainPoints (Overdraw
-      // accumulator, 3 = +1 stage), the one sustained effect, Breakflow state, and
-      // saved Resonant Patterns (formulations recomputed from live Caliber/Flow Mod).
-      flow: { current: null, strain: 0, strainPoints: 0, sustained: null, sustained2: null, breakflow: false, patterns: [] },
+      // Flow: current FP (null = full), Strain stage (0-5, counted in Stages only), the one
+      // sustained effect, Breakflow state, and saved Resonant Patterns (formulations
+      // recomputed from live Caliber/Flow Mod).
+      flow: { current: null, strain: 0, sustained: null, sustained2: null, breakflow: false, patterns: [] },
       resonances: [],                          // Shaper: known Base Resonance keys (3 at L1, +1 at L3, +1 at L5)
       resilience: { spent: 0 },                // Resilience Dice spent (max = level)
       featureUses: {},                         // {featureName: {n: spent, r: recharge}} for limited-use features
@@ -392,6 +392,31 @@ EN.store = (function () {
      things, so the pattern says what happened in its note, unless it already has one. A pattern's own name is
      the player's label, and is left as it is. Idempotent. */
   var REGROWTH_NOTE = "Cellular Crash became Regrowth in the Handbook of 11 Nov 2026. Regrowth heals a willing target, so check this pattern.";
+  /* 13 Dec 2026 books: Strain is counted in Stages only. The old partial-point counter is dropped
+     on load; the Stage a sheet already holds stays as it is. */
+  function migrateStrainPoints(ch) {
+    if (ch && ch.flow && typeof ch.flow === "object" && "strainPoints" in ch.flow) delete ch.flow.strainPoints;
+  }
+  /* 13 Dec 2026 books: the Base Effects have names ("Shove", "Cushion", "Temper", "Swap", "Fetch",
+     "Sending", "Phantom", "Rewrite", "Wither", "Glimpse", "Recall"). A saved Pattern stores its Base
+     Effect by NAME (and a layered one too), so the old names are moved over, per Resonance. */
+  var BASE_EFFECT_RENAMES = {
+    kinetic: { "Push or Pull": "Shove", "Cushion a Fall": "Cushion" },
+    thermal: { "Regulate Temperature": "Temper" },
+    spatial: { "Swap Places": "Swap", "Retrieve an Object": "Fetch" },
+    cognitive: { "Project Thoughts": "Sending", "Sensory Hallucination": "Phantom", "Alter Memory": "Rewrite" },
+    temporal: { "Age an Object": "Wither", "Glimpse the Future": "Glimpse", "Perfect Recall": "Recall" }
+  };
+  function migrateBaseEffectNames(ch) {
+    var pats = ch && ch.flow && ch.flow.patterns;
+    if (!Array.isArray(pats)) return;
+    function fix(o) {
+      if (!o || typeof o !== "object" || Array.isArray(o)) return;
+      var map = BASE_EFFECT_RENAMES[o.resonance];
+      if (map && typeof o.baseEffect === "string" && Object.prototype.hasOwnProperty.call(map, o.baseEffect)) o.baseEffect = map[o.baseEffect];
+    }
+    pats.forEach(function (p) { fix(p); if (p && typeof p === "object") fix(p.layer); });
+  }
   function migrateRegrowth(ch) {
     var pats = ch && ch.flow && ch.flow.patterns;
     if (!Array.isArray(pats)) return;
@@ -1235,6 +1260,8 @@ EN.store = (function () {
     migrateScrapFamiliar(ch);
     migrateDiscipline(ch);
     migrateRegrowth(ch);
+    migrateStrainPoints(ch);
+    migrateBaseEffectNames(ch);
     /* The damage-type picks, rebuilt the same way and for the same reason: the schema fill deep
        copies through JSON and hands back a plain object, so a save file carrying a key of
        "toString" would otherwise read as present and feed the engine a prototype method. Renames

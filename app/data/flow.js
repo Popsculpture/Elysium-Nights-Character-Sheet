@@ -21,7 +21,7 @@ EN.flow = {
     { term: "Flow Attribute", text: "The attribute your Flow Modifier comes from, set by subclass (Mystique for a Harmonist, Tech for a Sourcerer). Only attuned classes (such as the Shaper) have an FP pool." },
     { term: "Overdraw", text: "Channeling Flow after the Reservoir is empty, causing bodily harm." },
     { term: "Strain", text: "A tracked condition representing spiritual and physical tension from Overdrawing." },
-    { term: "Breakflow", text: "A state of total disconnection from the current following Stage 5 Strain or a failed Breakflow Check." },
+    { term: "Breakflow", text: "A state of total disconnection from the current, which follows when Strain reaches Stage 5." },
     { term: "Invocation", text: "The formal process of shaping the Flow into a specific effect." }
   ],
 
@@ -32,7 +32,7 @@ EN.flow = {
   /* How to read the "Flow Save DC (Body)" notation the Resonance entries use. Part 2, Invocation
      Checks. Shown above the Resonances list in the Codex (js/codex_flow.js) and beside the Flow
      Save DC there. */
-  saveNotation: "The number a target rolls against when it saves. When an entry says a target makes a Flow Save DC (Body), it makes a Body Save against your Flow Save DC.",
+  saveNotation: "The number a target rolls against when it saves. When an entry says a Target makes a Flow Save DC (Body), it makes a Body Save against your Flow Save DC. When it names two, the Target picks.",
 
   /* Handbook, Flow Connection and Unattuned Classes, and Flow Attribute Checks */
   unattunedRule: "Codebreakers, Furies, Hustlers, Operators, Scoundrels, and Stitchers are Unattuned: zero Flow Points (FP), no Flow Attribute, no Invocations, no cooperative channeling, no ability that spends FP, and no risk of Overdraw. Targeted by an Enemy Invocation, an Unattuned Character rolls the save that Invocation names. Mystique still governs their Awareness. Unattuned Freelancers and other beings without a Flow Attribute cannot attempt Flow Attribute Checks.",
@@ -42,7 +42,7 @@ EN.flow = {
   /* The Shaping page and its tables (Handbook, 2 Nov 2026 handoff): every cost, reach and length is printed here;
      the Codex (fl-shaping) and the Flow tab read these. */
   mirrorRule: "When an Invocation rolls no Flow Attack, anything that changes your Invocation roll changes the save instead, in reverse. Snag on your roll gives targets Edge on the save. Edge gives them Snag. A bonus to your roll adds to your Flow Save DC.",
-  criticals: "A natural 20 on your Flow Attack, or a target's natural 1 on its save, adds your Flow Modifier once more to that target's damage from that Invocation. Only the roll that lands the Invocation's damage can crit. Re-saves against a sustained effect and anchoring checks never do.",
+  criticals: "A Flow Attack reads the Attack Margin Table like any attack. A save reads it in reverse: a Target that fails its save by 5 to 9 takes a Strong Hit (+1d4 damage), and one that fails by 10 or more, or rolls a natural 1, takes a Critical Hit. A Critical Hit adds your Flow Modifier once more, plus the maximum value of one of the Invocation's damage dice, to that Target's damage from that Invocation. Only the roll that lands the Invocation's damage can earn either. Re-saves against a sustained effect and anchoring checks never do.",
   shapingRules: "Every Invocation is three choices, made in the order below, and each one has a price in FP. Shaping takes your voice, a free hand, and an Action (Channel Flow), unless a feature says otherwise. Add up the costs: one Invocation can't cost more than your Caliber + Flow Modifier in FP, counting everything you pay to shape it, Strain surcharges included. Overdraw can pay that cost, but never past it.",
   whenToRoll: "An Invocation takes one roll per target at most. Check these in order:\nNo roll: Willing targets and environmental objects are affected automatically.\nA save: If the effect names a save, that save is the only roll, even when damage rides along. Area damage (Focused or Wide Area delivery) and Spatial, Cognitive, and Synthetica Invocations take a save instead of a Flow Attack. Each target makes one save against your Flow Save DC: an Agility Save for area damage, unless the Resonance or the effect names another. A failure takes the damage and the effect. A success avoids the effect and takes no damage, or half the damage in an area.\nA Flow Attack: Anything else aimed at an unwilling target takes an Invocation Check (Flow Attack) against Defense. On a miss, the FP is spent and nothing happens. On a hit, the damage and the effect land.",
   costRowsIntro: "First, select a Base Resonance from your known list (see Base Resonances, below). This determines the frequency of the effect and the type of damage dealt. Then pick one row below. It sets what the Invocation does and what it costs.",
@@ -115,12 +115,12 @@ EN.flow = {
   /* Stability Factor: sustained resonance is fragile. Taking damage while sustaining
      forces a Focus Check or the effect collapses. */
   focusDisruption: {
-    save: "Focus Check (a Mystique or Body Save, your choice)",
+    save: "Focus Check (a Flow Attribute or Body Save, your choice)",
     dc: 12,
     dcNote: "12, or half your biggest single hit, whichever is higher. You roll with Snag if you took two or more hits. A hit is one instance of damage from any source: an attack, a blast, a hazard, a Burning tick. Losing Vitality (Bleeding, Suffocating, Overdraw, Strain) isn't damage.",
     failure: "One sustained effect of your choice ends as the Flow destabilizes.",
-    checkPoint: "Each start of your turn is a check point, after anything else that happens then. If you took damage since the last check point (or since you began sustaining), make one Mystique or Body Saving Throw (Shaper's choice).",
-    text: "Taking damage while sustaining an effect can end it. Each start of your turn is a check point, after anything else that happens then. If you took damage since the last check point (or since you began sustaining), make one Mystique or Body Saving Throw (Shaper's choice). DC 12, or half your biggest single hit, whichever is higher. You roll with Snag if you took two or more hits. A hit is one instance of damage from any source: an attack, a blast, a hazard, a Burning tick. Losing Vitality (Bleeding, Suffocating, Overdraw, Strain) isn't damage. On a failure, one sustained effect of your choice ends as the Flow destabilizes."
+    checkPoint: "Each start of your turn is a check point, after anything else that happens then. If you took damage since the last check point (or since you began sustaining), make one Saving Throw with your Flow Attribute or Body (your choice).",
+    text: "Taking damage while sustaining an effect can end it. Each start of your turn is a check point, after anything else that happens then. If you took damage since the last check point (or since you began sustaining), make one Saving Throw with your Flow Attribute or Body (your choice). DC 12, or half your biggest single hit, whichever is higher. You roll with Snag if you took two or more hits. A hit is one instance of damage from any source: an attack, a blast, a hazard, a Burning tick. Losing Vitality (Bleeding, Suffocating, Overdraw, Strain) isn't damage. On a failure, one sustained effect of your choice ends as the Flow destabilizes."
   },
   precisionShaping: {
     fp: 1, fpStrain3: 2,
@@ -141,51 +141,53 @@ EN.flow = {
       plain: "Kinetic is the manipulation of mass, gravity, and momentum.",
       resolution: "attack",
       ruleNote: "Forced movement from a Kinetic push or pull doesn't trigger Opportunity Attacks.",
-      base: "Push or pull a target up to 2 spaces (an unwilling target makes a Flow Save DC, Body or Agility, to resist), or cushion a fall to negate impact damage.",
+      base: "Base Effect (0 FP): Choose one when shaping. Shove (push or pull a Target up to 2 spaces; an unwilling target makes a Flow Save DC (Body or Agility) to hold its ground) or Cushion (catch a fall and negate its impact damage).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
-        { name: "Push or Pull", save: "Body or Agility", text: "Push or pull a target up to 2 spaces (an unwilling target makes a Flow Save DC, Body or Agility, to resist)." },
-        { name: "Cushion a Fall", text: "Cushion a fall to negate impact damage." }
+        { name: "Shove", save: "Body or Agility", text: "Push or pull a Target up to 2 spaces. An unwilling target makes a Flow Save DC (Body or Agility) to hold its ground." },
+        { name: "Cushion", text: "Catch a fall and negate its impact damage." }
       ],
       empowered: [
-        { name: "Kinetic Barrier", sustain: true, zone: true, text: "Solidify the air across the Invocation's area into a physical barrier. This grants Half Cover (+2 Defense) to Targets behind it." },
-        { name: "Gravity Pin", sustain: true, save: "Body or Agility", text: "Force a target to make a Flow Save DC (Body or Agility). On a failure, they suffer the Restrained condition. A Restrained Character can use an Action on their turn to make a physical check against your Flow Save DC to break free." }
+        { name: "Kinetic Barrier", sustain: true, zone: true, text: "Solidify the air across the Invocation's area into a physical barrier. Nothing moves through its spaces, and it grants Half Cover to Targets behind it." },
+        { name: "Gravity Pin", sustain: true, save: "Body or Agility", text: "Force a target to make a Flow Save DC (Body or Agility). On a failure, they suffer the Restrained condition. A Restrained Character can use an Action on their turn to make an Athletics (Body) check against your Flow Save DC to break free." },
+        { name: "Downforce", sustain: false, save: "Body", text: "Drive a Target into the ground. It makes a Flow Save DC (Body) or is knocked Prone." }
       ] },
     { key: "thermal", name: "Thermal", unlock: 1, focus: "Molecular Speed", damage: "Fire / Cold",
       plain: "Thermal is the manipulation of molecular speed.",
       resolution: "attack",
-      base: "Ignite flammable objects (if worn or carried by an unwilling target, they make a Flow Save DC, Agility, to smother it), instantly freeze a small body of liquid, or regulate the ambient temperature of an area.",
+      base: "Base Effect (0 FP): Choose one when shaping. Ignite (light a flammable object; if an unwilling target wears or carries it, they make a Flow Save DC (Agility) to smother the spark before it catches), Freeze (flash-freeze a small body of liquid), or Temper (set the ambient temperature of an area).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
-        { name: "Ignite", save: "Agility", text: "Ignite flammable objects (if worn or carried by an unwilling target, they make a Flow Save DC, Agility, to smother it)." },
-        { name: "Freeze", text: "Instantly freeze a small body of liquid." },
-        { name: "Regulate Temperature", text: "Regulate the ambient temperature of an area." }
+        { name: "Ignite", save: "Agility", text: "Light a flammable object. If an unwilling target wears or carries it, they make a Flow Save DC (Agility) to smother the spark before it catches." },
+        { name: "Freeze", text: "Flash-freeze a small body of liquid." },
+        { name: "Temper", text: "Set the ambient temperature of an area." }
       ],
       empowered: [
         { name: "Structural Melt", sustain: true, text: "Soften physical cover or armor until it runs. For the duration, cover the target is using counts as one grade lower, and armor the target is wearing has its DR reduced by 1." },
-        { name: "Thermal Fog", sustain: true, zone: true, text: "Flood the Invocation's area with blinding steam or thick frost. It becomes Heavily Obscured, blocking line of sight." }
+        { name: "Thermal Fog", sustain: true, zone: true, text: "Flood the Invocation's area with blinding steam or thick frost. It becomes Heavily Obscured, blocking line of sight." },
+        { name: "Flashpoint", sustain: false, save: "Agility", text: "Superheat a Target's skin and gear. It makes a Flow Save DC (Agility) or starts Burning." }
       ] },
     { key: "electromagnetic", name: "Electromagnetic", unlock: 1, focus: "Charge, Magnetism, and Light", damage: "Electric / Energy",
       plain: "Electromagnetic is the command of charge, field, and light.",
       resolution: "attack",
-      base: "Choose one: Magnetize (a target holding or wearing metal makes a Flow Save DC, Body or Agility, or the object tears free and loose metal leaps to your hand); Live Current (light a spark, deal 1 Electric damage to a target you touch or see, or push power into a dead device or rip it out of a live one; you can break or feed a machine, never command it); Flare (brighten a dark space to daylight, or lance a beam a target must make a Flow Save DC, Agility, to avoid or be dazzled, taking Snag on their next attack roll).",
+      base: "Base Effect (0 FP): Choose one when shaping. Magnetize (a Target holding or wearing metal makes a Flow Save DC (Body or Agility) or the object tears free (disarmed); loose metal leaps to your hand); Live Current (light a spark, or push power into a dead device or rip it out of a live one, waking it or killing it; you can break or feed a machine, never command it); Flare (kindle harsh light: brighten a dark space to daylight, or launch a beam a Target must make a Flow Save DC (Agility) to avoid, or take -1d4 on its next attack roll).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
-        { name: "Magnetize", save: "Body or Agility", text: "A target holding or wearing metal makes a Flow Save DC, Body or Agility, or the object tears free and loose metal leaps to your hand." },
-        { name: "Live Current", text: "Light a spark, deal 1 Electric damage to a target you touch or see, or push power into a dead device or rip it out of a live one; you can break or feed a machine, never command it." },
-        { name: "Flare", save: "Agility", text: "Brighten a dark space to daylight, or lance a beam a target must make a Flow Save DC, Agility, to avoid or be dazzled, taking Snag on their next attack roll." }
+        { name: "Magnetize", save: "Body or Agility", text: "A Target holding or wearing metal makes a Flow Save DC (Body or Agility) or the object tears free (disarmed); loose metal leaps to your hand." },
+        { name: "Live Current", text: "Light a spark, or push power into a dead device or rip it out of a live one, waking it or killing it. You can break or feed a machine, never command it." },
+        { name: "Flare", save: "Agility", text: "Kindle harsh light. Brighten a dark space to daylight, or launch a beam a Target must make a Flow Save DC (Agility) to avoid, or take -1d4 on its next attack roll." }
       ],
       empowered: [
         // every target saves, synthetic optics included; only unattended devices go dark with no roll (Handbook 2026-11-11A)
-        { name: "Optic Scramble", sustain: true, save: "Body", text: "A blaze of light and current overloads everything watching. Unattended cameras and sensors in the area go dark for the duration. Every target in the area, organic eyes and synthetic optics alike, must succeed on a Flow Save DC (Body) or suffer the Blinded condition." },
+        { name: "Optic Scramble", sustain: true, save: "Body", text: "A blaze of light and current overloads everything watching. Unattended cameras and sensors go dark for the duration. Each Target, organic eyes and synthetic optics alike, must succeed on a Flow Save DC (Body) or suffer the Blinded condition." },
         { name: "Overload", sustain: false, save: "Body", text: "Drive raw current through a target. They make a Flow Save DC (Body) or are Staggered until the end of their next turn. A target in metal armor or running cyberware rolls this save with Snag." },
-        { name: "Magnetic Seize", sustain: true, save: "Body", text: "Each target in the area makes a Flow Save DC (Body) or has any metal weapon wrenched from their grip, and can't draw, aim, or fire a metal weapon while the effect lasts." }
+        { name: "Magnetic Seize", sustain: true, save: "Body", text: "Each Target makes a Flow Save DC (Body) or has any metal weapon wrenched from their grip, and can't draw, aim, or fire a metal weapon while the effect lasts." }
       ] },
     // Toxic or Genesis since the Handbook of 2026-11-11A; Entropy is Temporal's alone now
     { key: "visceral", name: "Visceral", unlock: 1, focus: "Biology and Growth", damage: "Toxic / Genesis",
       plain: "Visceral is the manipulation of biology, cellular rhythm, and living things.",
       resolution: "attack",
-      targeting: "Applies to living and resonant targets. Against a Clanker the mechanics are identical.",
+      targeting: "Visceral effects apply to living and Flow-touched targets. Against a Clanker the mechanics are identical.",
       base: "Choose one: Patch (a willing target spends one Resilience Die and regains Vitality equal to the roll plus their Body Modifier; a target with no Resilience Dice left gains nothing); Purge (remove one mundane toxin, drug, or low-severity bio-effect from a willing target); Faltering Pulse (an unwilling target makes a Flow Save DC, Body, or takes -1d4 on their next physical check or attack).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
@@ -205,31 +207,31 @@ EN.flow = {
       plain: "Spatial is the manipulation of dimensions, geometry, and distance.",
       // the Damage Profile's closing clause (25 October 2026); armor DR never stops Force anyway
       resolution: "save", saveAttr: "Body", damageNote: "Deals Force (Spatial Shearing) damage, which ignores Resistance to Force.",
-      base: "Swap places with an adjacent willing target, or retrieve an object from across a room.",
+      base: "Base Effect (0 FP): Choose one when shaping. Swap (trade places with an adjacent willing target) or Fetch (pull an object from across a room into your hand).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
-        { name: "Swap Places", text: "Swap places with an adjacent willing target." },
-        { name: "Retrieve an Object", text: "Retrieve an object from across a room." }
+        { name: "Swap", text: "Trade places with an adjacent willing target." },
+        { name: "Fetch", text: "Pull an object from across a room into your hand." }
       ],
       empowered: [
-        { name: "Spatial Displacement", sustain: false, text: "Instantly teleport a willing target up to 3 spaces to an unoccupied space you can see." },
+        { name: "Spatial Displacement", sustain: false, text: "Instantly teleport a willing target, which can be you, up to 3 spaces to an unoccupied space you can see." },
         { name: "Folded Terrain", sustain: true, zone: true, text: "Warp the geometry of the Invocation's area. It becomes Difficult Terrain, costing 2 Speed for every 1 space moved." },
         { name: "Void Pocket", sustain: true, save: "Body", zone: true, hazard: true, text: "Open a localized vacuum across the Invocation's area. It's a hazard zone: each target inside when it opens, or that enters it or starts its turn there, makes a Flow Save DC (Body). On a failure, it suffers the Deafened condition and gains the Suffocating condition until the start of its next turn or until it leaves. On a success, it's unaffected until then." }
       ] },
     { key: "cognitive", name: "Cognitive", unlock: 3, focus: "Synapses and Perception", damage: "Psychic",
       plain: "Cognitive is the manipulation of synapses, perception, and neurological patterns.",
       resolution: "save", saveAttr: "Mystique", armorNote: "Bypasses physical armor (Stability Factor).",
-      base: "Project thoughts telepathically to a visible target, induce a minor sensory hallucination, or alter a single short-term memory (an unwilling target makes a Flow Save DC, Mystique, to resist the alteration).",
+      base: "Base Effect (0 FP): Choose one when shaping. Sending (project your thoughts to a Target you can see), Phantom (plant a minor hallucination, like a sound or smell that isn't there), or Rewrite (alter a single short-term memory; an unwilling target makes a Flow Save DC (Mystique) to resist).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
-        { name: "Project Thoughts", noRoll: true, text: "Project thoughts telepathically to a visible target." },
-        { name: "Sensory Hallucination", noRoll: true, text: "Induce a minor sensory hallucination." },
-        { name: "Alter Memory", save: "Mystique", text: "Alter a single short-term memory (an unwilling target makes a Flow Save DC, Mystique, to resist the alteration)." }
+        { name: "Sending", noRoll: true, text: "Project your thoughts to a Target you can see." },
+        { name: "Phantom", noRoll: true, text: "Plant a minor hallucination, like a sound or smell that isn't there." },
+        { name: "Rewrite", save: "Mystique", text: "Alter a single short-term memory. An unwilling target makes a Flow Save DC (Mystique) to resist." }
       ],
       empowered: [
         { name: "Neural Override", sustain: false, save: "Mystique", text: "Target makes a Flow Save DC (Mystique) or you dictate their movement and Action on their next turn. You can't force direct lethal self-harm." },
         { name: "Sensory Collapse", sustain: true, save: "Mystique", text: "Target makes a Flow Save DC (Mystique) or suffers Frightened or Charmed (your choice) for the duration." },
-        { name: "Blind Spot", sustain: true, text: "A target you choose slips beneath notice, gaining the Invisible condition. Ends immediately if that target makes an attack or forces a saving throw." }
+        { name: "Blind Spot", sustain: true, text: "A willing target, which can be you, slips beneath notice, gaining the Invisible condition. The effect ends immediately if that Target makes an attack or forces a saving throw." }
       ] },
     { key: "synthetica", name: "Synthetica", unlock: 1, unique: "sourcerer", focus: "Favor and Malfunction", damage: "Tech / Resonant",
       plain: "Synthetica asks the Nixies and Gremlins living inside a machine to do the work.",
@@ -253,28 +255,31 @@ EN.flow = {
     { key: "temporal", name: "Temporal", unlock: 5, focus: "Chronological Flow", damage: "Entropy",
       plain: "Temporal is the manipulation of chronological flow and relative time.",
       resolution: "attack", noSustain: true,
-      stabilityNote: "The timeline resists alteration: Temporal Empowered Effects are strictly Instant and resolve at the end of the target's next turn. They can't be sustained.",
-      base: "Age a small mundane object (rusting a lock or rotting a beam), glimpse the immediate future for Edge on your next Initiative roll, or perfectly recall an event from the past 24 hours.",
+      stabilityNote: "The timeline resists alteration: Temporal Empowered Effects are strictly Instant, and they last until the end of the Target's next turn. They can't be sustained.",
+      base: "Base Effect (0 FP): Choose one when shaping. Wither (age a small mundane object, rusting a lock to breaking point or rotting a wooden beam), Glimpse (see the next few seconds coming and gain Edge on your next Initiative roll), or Recall (remember an event from the past 24 hours perfectly).",
       /* the base sentence above, split into the effects it offers: the builder's EFFECT row (js/flow.js) */
       baseOptions: [
-        { name: "Age an Object", text: "Age a small mundane object (rusting a lock or rotting a beam)." },
-        { name: "Glimpse the Future", text: "Glimpse the immediate future for Edge on your next Initiative roll." },
-        { name: "Perfect Recall", text: "Perfectly recall an event from the past 24 hours." }
+        { name: "Wither", text: "Age a small mundane object, rusting a lock to breaking point or rotting a wooden beam." },
+        { name: "Glimpse", text: "See the next few seconds coming and gain Edge on your next Initiative roll." },
+        { name: "Recall", text: "Remember an event from the past 24 hours perfectly." }
       ],
       empowered: [
         { name: "Chronal Acceleration", sustain: false, text: "Bend time around a willing ally. On their next turn their Speed is doubled and they gain one additional Action." },
-        { name: "Stasis Field", sustain: false, save: "Agility or Wits", text: "Target makes a Flow Save DC (Agility or Wits) or their Speed is halved and they lose their primary Action on their next turn." }
+        { name: "Stasis Field", sustain: false, save: "Agility or Wits", text: "Target makes a Flow Save DC (Agility or Wits) or their Speed is halved and they lose their Action on their next turn." },
+        { name: "Foresight", sustain: false, noRoll: true, text: "A willing target, which can be you, sees the next second before it happens. It gains Edge on its next attack roll or save." }
       ] }
   ],
-  objectInteractions: "When targeting objects held or worn by an unwilling target, the Flow must overcome the target's physical resistance. Unattended objects, or willing targets, automatically fail this save.",
+    damageChoiceNote: "When a Resonance lists two damage types, you pick one each time you shape.",
   resonanceUnlockNote: "At Level 1 a Shaper knows three of the standard Base Resonances (Kinetic, Thermal, Electromagnetic, Visceral, Spatial). Cognitive unlocks at Level 3 (Resonance Synthesis); Temporal unlocks at Level 5 (Expanded Frequency). A Sourcerer is the exception: Synthetica, their Unique Resonance, counts as one of the three known at Level 1, so they choose only two more from the standard list. No other Shaper can learn it.",
 
   /* ---- Sustain compatibility -------------------------------------------- */
   sustainCompat: [
     { resonance: "Kinetic", effect: "Kinetic Barrier", allowed: true, notes: "Fills the Invocation's area; needs Focused or Wide Area delivery." },
     { resonance: "Kinetic", effect: "Gravity Pin", allowed: true, notes: "Target repeats the save at the start of each of its turns (Shaking It Off); the break-free Action still works." },
+    { resonance: "Kinetic", effect: "Downforce", allowed: false, notes: "Resolves at once." },
     { resonance: "Thermal", effect: "Structural Melt", allowed: true, notes: "Cover grade and DR loss persist while held." },
     { resonance: "Thermal", effect: "Thermal Fog", allowed: true, notes: "Fills the Invocation's area; needs Focused or Wide Area delivery." },
+    { resonance: "Thermal", effect: "Flashpoint", allowed: false, notes: "Resolves at once." },
     { resonance: "Electromagnetic", effect: "Optic Scramble", allowed: true, notes: "Unattended devices in the area stay dark; every target repeats the save (Shaking It Off)." },
     { resonance: "Electromagnetic", effect: "Overload", allowed: false, notes: "Staggered resolves at the end of the target's next turn." },
     { resonance: "Electromagnetic", effect: "Magnetic Seize", allowed: true, notes: "Targets repeat the save at the start of each of their turns (Shaking It Off)." },
@@ -291,51 +296,43 @@ EN.flow = {
     { resonance: "Synthetica", effect: "Gremlin Tantrum", allowed: false, notes: "Short Attention Spans: no Sustain." },
     { resonance: "Synthetica", effect: "Poltergeist", allowed: false, notes: "Short Attention Spans: no Sustain." },
     { resonance: "Temporal", effect: "Chronal Acceleration", allowed: false, notes: "Resolves on the target's next turn." },
-    { resonance: "Temporal", effect: "Stasis Field", allowed: false, notes: "Always Instant per Stability Factor." }
+    { resonance: "Temporal", effect: "Stasis Field", allowed: false, notes: "Always Instant per Stability Factor." },
+    { resonance: "Temporal", effect: "Foresight", allowed: false, notes: "Always Instant per Stability Factor." }
   ],
 
   /* ---- Strain, Overdraw, Breakflow -------------------------------------- */
   /* The Strain Track (Stage / Name / Effect; the book's Symptoms column is flavour and is left out). `penalty` is the key
-     the sheet and the tests already read and now holds the book's Effect column. Stage 3 no longer says
-     "Precision Shaping costs 2 FP." (the book's table does not): that rule stays in precisionShaping.desc
-     and in the engine. Each Stage keeps the effects of the Stages below it (js/flow.js lists them so). */
+     the sheet and the tests already read and now holds the book's Effect column. Stage 3 says "Precision
+     Shaping costs 2 FP." again (13 Dec 2026 books); the engine applies it (precisionFp). Each Stage keeps
+     the effects of the Stages below it (js/flow.js lists them so). */
   strainNote: "Strain is the cost of Overdraw, counted in five Stages. Each Stage keeps the effects of the Stages below it.",
   strainTrack: [
     { stage: 1, name: "Ripple", symptoms: "A faint hum or vibration follows your movements.", penalty: "You roll with Snag on Invocation rolls." },
     { stage: 2, name: "Wave", symptoms: "Faint static or flickering light surrounds you.", penalty: "All Invocations cost +1 FP." },
-    { stage: 3, name: "Surge", symptoms: "Visual distortions and a racing heartbeat.", penalty: "Overdraw Vitality damage increases from 1d4 to 1d6 per FP. Snag on Breakflow Checks." },
-    { stage: 4, name: "Rend", symptoms: "Crackling energy, tremors, and uncontrolled bursts.", penalty: "Must roll a Breakflow Check when Overdrawing. Spending FP (not just Overdraw) costs 1 flat Vitality per FP." },
-    { stage: 5, name: "Collapse", symptoms: "Total silence and disconnection.", penalty: "Immediate Breakflow; you fall Unconscious." }
+    { stage: 3, name: "Surge", symptoms: "Visual distortions and a racing heartbeat.", penalty: "Overdraw Vitality damage increases from 1d4 to 1d6 per FP. Snag on Breakflow Checks. Precision Shaping costs 2 FP." },
+    { stage: 4, name: "Rend", symptoms: "Crackling energy, tremors, and uncontrolled bursts.", penalty: "Spending FP (not just Overdraw) costs 1 flat Vitality per FP (Overdraw at this Stage costs 1d6 + 1 per FP)." },
+    { stage: 5, name: "Collapse", symptoms: "Total silence and disconnection.", penalty: "Immediate Breakflow; you fall Unconscious until the encounter ends or an ally Stabilizes you (DC 10)." }
   ],
   overdraw: {
-    vitalityLoss: "Lose 1d4 Vitality per 1 FP spent past your Reservoir (1d6 at Stage 3 Strain or higher).",
-    strain: "If an Overdraw causes any Vitality loss, accumulate Strain points equal to the FP spent beyond your Reservoir. Gain 1 Stage of Strain per 3 Strain points.",
-    nonCombat: "A negative Margin on a narrative Flow Dice Pool check (such as cleansing an anomaly) automatically inflicts 1 Stage of Strain."
+    vitalityLoss: "Lose 1d4 Vitality for every 1 FP spent beyond your Reservoir (1d6 if at Stage 3 Strain or higher).",
+    strain: "Every Overdraw calls for a Breakflow Check. Fail it and gain 1 Stage of Strain.",
+    backlash: "When a Flow check against something that pushes back (an Anomaly, a Null Scar, or anything else the GM rates by Severity) fails, the current kicks back. Lose 1d6 Vitality per point of its Severity. A Critical Failure (Margin -3 or worse) deals the Backlash and calls for a Breakflow Check. Fail with nothing pushing back and it's just a failure."
   },
   breakflow: {
     dcFormula: "12 + Current Strain Stage",
-    /* This field said three things and two of them were wrong, in different ways. "Or a critical
-       failure" is the retired trigger the 2026-09-18 audit struck from the two sites it knew
-       about; this was a third it did not name. And the other two clauses are not the same kind of
-       thing: Overdrawing at Stage 4 makes you ROLL, while reaching Stage 5 is Breakflow outright
-       with nothing to roll. Blended into one list, either reading of the field left a clause
-       false, so it now states both routes and says which is which.
-
-       No new rule is authored here. Both halves are already stated in this file's own strainTrack
-       (Stage 4 "Must roll a Breakflow Check when Overdrawing", Stage 5 "Immediate Breakflow") and
-       agree with the Breakflow condition entry in conditions.js, which reads "Occurs automatically
-       when Strain reaches Stage 5 or when you fail a Breakflow Check".
-
-       Data-only, as is dcFormula above it: js/flow.js renders `check` and `onFailure`, and the
-       engine computes breakflowDC itself. So this is source truth rather than display. */
-    triggers: "Overdrawing at Stage 4 (Rend) forces a Breakflow Check. Reaching Stage 5 (Collapse) is Breakflow outright, with no check to make.",
-    onFailure: "Your FP drops to 0, all sustained effects end, and you can't channel until you undergo Breakflow Restoration.",
-    check: "Roll a Flow Attribute Saving Throw vs DC 12 + your current Strain Stage (Snag at Stage 3+)."
+    /* 13 Dec 2026 books: every Overdraw calls for a Breakflow Check, and a failed one is +1 Stage of
+       Strain, never instant Breakflow. Breakflow itself comes when Strain reaches Stage 5 (nothing to
+       roll). A Critical Failure on a Flow check against something that pushes back (Backlash) also
+       calls for the check. Data-only, as is dcFormula above it: js/flow.js renders `check` and
+       `onFailure`, and the engine computes breakflowDC itself. */
+    triggers: "Every Overdraw calls for a Breakflow Check, and so does a Critical Failure on a Flow check against something that pushes back (Backlash). Reaching Stage 5 (Collapse) is Breakflow outright, with no check to make.",
+    onFailure: "On a failure, gain 1 Stage of Strain. At Stage 5 you enter Breakflow: your FP drops to 0, all sustained effects end, and you can't channel until you undergo Breakflow Restoration.",
+    check: "When triggered, roll a Flow Attribute Saving Throw: d20 + your Flow Attribute Modifier + your Caliber. DC = 12 + Current Strain Stage (Snag at Stage 3 or higher)."
   },
 
   /* ---- Ritual Recovery + Breakflow Restoration -------------------------- */
   ritualRecovery: {
-    note: "A structured meditation that repairs the Reservoir and eases Strain. Usable once per 24 hours; extra attempts fail and inflict 1 Stage of Strain (Resonant Saturation). The Lead Shaper chooses how many Stages of Strain to recover; each Stage needs its own Flow Dice Pool check.",
+    note: "A structured meditation that repairs the Reservoir and eases Strain. Resonant Saturation: a Character may only benefit from Ritual Recovery once per 24-hour period, and any additional attempts automatically fail. The Lead Shaper chooses how many Stages of Strain to recover; each Stage needs its own Flow Dice Pool check.",
     byStage: [
       { stage: 1, name: "Ripple", time: "10 Minutes", snag: 1 },
       { stage: 2, name: "Wave", time: "30 Minutes", snag: 2 },
@@ -345,14 +342,15 @@ EN.flow = {
     outcomes: [
       { margin: "+3 or more", result: "Flawless", text: "Remove 2 Stages of Strain and restore 2d4 Flow Points." },
       { margin: "+1 to +2", result: "Costly", text: "Restore 1d4 Flow Points and remove 1 Stage of Strain." },
-      { margin: "0", result: "Mixed", text: "Remove 1 Stage of Strain, but restore no Flow Points." },
-      { margin: "-1 or worse", result: "Failure", text: "Apply 1 Stage of Strain." }
+      { margin: "0", result: "Mixed", text: "Remove 1 Stage of Strain, but don't restore any Flow Points." },
+      { margin: "-1 to -2", result: "Failure", text: "Nothing is restored." },
+      { margin: "-3 or worse", result: "Critical Failure", text: "The resonance throws the Shaper out. Make a Breakflow Check." }
     ],
     cooperative: "Up to three additional Shapers may assist. Each must remain focused for the entire duration. Each grants +2 Edge Dice to the Lead Shaper's pool, or instead makes their own check to remove 1 Stage of Strain from a different participant."
   },
   breakflowRestoration: {
     intro: "Breakflow Restoration is the specialized Ritual Recovery that ends Breakflow.",
-    full: "Full Restoration: in a Flow-rich area (Anomaly Severity 0) during an 8-hour Long Rest, a Positive Margin on a Flow Dice Pool check vs 5 Snag Dice restores the Reservoir to half capacity and reduces Strain to Stage 2. On failure, you stay in Breakflow and take 2d6 Vitality loss.",
+    full: "Full Restoration: must be performed in a Flow-rich area (Anomaly Severity 0) during a Long Rest (8 hours). A Positive Margin on a Flow Dice Pool check vs 5 Snag Dice restores the Reservoir to half capacity and reduces Strain to Stage 2. On failure, you stay in Breakflow and take 2d6 Vitality loss.",
     rough: "Rough Restoration: in a Severity 1 or lower area during a 4 hour rest, a Positive Margin vs 6 Snag Dice restores the Reservoir to one-quarter capacity and reduces Strain to Stage 3. On failure, you stay in Breakflow and take 2d6 Vitality loss."
   },
 
@@ -366,19 +364,19 @@ EN.flow = {
   advancedTechniques: [
     { key: "resonance-synthesis", name: "Resonance Synthesis", levelLabel: "Level 3", techniques: [
       { key: "flow-linking", name: "Flow Linking", cost: "2 FP per participant",
-        text: "Flow Linking briefly joins the resonance of two or more Characters into one shared frequency.\nActivation: Spend 2 FP per participant and make simultaneous Flow Dice Pool checks against 2 Snag Dice.\nDuration: A Positive Margin (+1 or more) creates a stable connection lasting 10 minutes.\nEffects: Participants communicate thoughts and sensory data instantly. Linked members may transfer up to 2 FP per round to another linked member as a Free Action.\nRisks: If one participant enters Breakflow or falls Unconscious, all linked members immediately gain 1 Stage of Strain." },
+        text: "Flow Linking briefly joins the resonance of two or more attuned Characters into one shared frequency.\nActivation: Out of combat, spend 2 FP per participant and make simultaneous Flow Dice Pool checks against 2 Snag Dice. A Link made before a fight holds through it.\nDuration: A Positive Margin (+1 or more) creates a stable connection lasting 10 minutes.\nEffects: Participants communicate thoughts and sensory data instantly. Linked members may transfer up to 2 FP per round to another linked member as a Free Action.\nRisks: If one participant enters Breakflow or falls Unconscious, all linked members immediately gain 1 Stage of Strain." },
       { key: "resonance-amplification", name: "Resonance Amplification", cost: "2 additional FP",
-        text: "A Shaper may focus and magnify their output beyond normal limits.\nActivation: Declare you are entering Amplified Resonance before making an Invocation. Spend 2 additional FP and make a Flow Attribute Check (DC 15).\nOn Success: Add an extra 1d6 damage to the Invocation, beyond the Caliber dice. Alternatively, increase the Empowered Effect by one tier of intensity at the GM's discretion.\nOn Failure: You immediately suffer 1 Stage of Strain and 1d4 Vitality loss. The Invocation resolves at its standard power level." }
+        text: "A Shaper may focus and magnify their output beyond normal limits.\nActivation: Declare you are entering Amplified Resonance before making an Invocation. Spend 2 additional FP and make a Flow Attribute Check (DC 15).\nOn Success: Add an extra 1d6 damage to the Invocation, beyond the Caliber dice. Alternatively, increase the Empowered Effect by one tier of intensity at the GM's discretion.\nOn Failure: You lose 1d4 Vitality and make a Breakflow Check. The Invocation resolves at its standard power level." }
     ] },
     { key: "layered-force", name: "Layered Force", levelLabel: "Level 5", techniques: [
       { key: "layered-force", name: "Layered Force", cost: "+1 FP to layer",
-        text: "Layered Force braids two Resonances into a single Invocation.\nEmpowered Pair: On an Empowered Invocation, spend +1 FP to get both the Caliber dice and the Empowered Effect. It still takes one Action.\nLayering: Spend +1 FP to layer a secondary Resonance onto a primary in one Invocation. This is Channel Major Flow, a Complex Action. A Resonance can be layered onto itself.\nCosts: Each layer picks its own row from Intent and Force, and both rows come from the same family: Damage or Empowered Damage, Base Effect or Empowered Effect, Hybrid or Empowered Pair. Only one layer can take a row with Caliber dice (Empowered Damage or Empowered Pair). Delivery, Scaling, and Precision Shaping are paid once. The cap covers the whole Invocation.\nDamage: Each layer rolls its own 1d6 + Flow Modifier, and the Caliber dice are added once. The total counts as both damage types: Resistance applies only if the target resists both, Vulnerability applies if it's vulnerable to either, and armor doesn't reduce it if either layer bypasses armor. A critical adds your Flow Modifier once, not per layer.\nEffects: Two layers can't apply the same effect, and a condition both layers would impose applies once.\nThe Roll: The primary Resonance decides how the Invocation is rolled: its Flow Attack, or the save its rules call for. The secondary's Stability Factor doesn't change the roll, but its other limits stand: what it can target, whether it can be held, and what it ignores. A layer that can't affect a target does nothing to it. A target the primary can't affect isn't a valid target.\nHolding: You can sustain two effects at once. Each layer you hold pays its own upkeep and takes its own slot." }
+        text: "Layered Force braids two Resonances into a single Invocation.\nEmpowered Pair: On an Empowered Invocation, spend +1 FP to get both the Caliber dice and the Empowered Effect. It still takes one Action.\nLayering: Spend +1 FP to layer a secondary Resonance onto a primary in one Invocation. This is Channel Major Flow, a Complex Action. A Resonance can be layered onto itself.\nCosts: Each layer picks its own row from Intent and Force, and both rows come from the same family: Damage or Empowered Damage, Base Effect or Empowered Effect, Hybrid or Empowered Pair. Only one layer can take a row with Caliber dice (Empowered Damage or Empowered Pair). Delivery, Scaling, and Precision Shaping are paid once. The cap covers the whole Invocation.\nDamage: Each layer rolls its own 1d6 + Flow Modifier, and the Caliber dice are added once. The total counts as both damage types: Resistance applies only if the target resists both, Vulnerability applies if it's vulnerable to either, and armor doesn't reduce it if either layer bypasses armor. A critical adds your Flow Modifier and the maximum of one damage die once, not per layer.\nEffects: Two layers can't apply the same effect, and a condition both layers would impose applies once.\nThe Roll: The primary Resonance decides how the Invocation is rolled: its Flow Attack, or the save its rules call for. The secondary's Stability Factor doesn't change the roll, but its other limits stand: what it can target, whether it can be held, and what it ignores. A layer that can't affect a target does nothing to it. A target the primary can't affect isn't a valid target.\nHolding: You can sustain two effects at once. Each layer you hold pays its own upkeep and takes its own slot." }
     ] },
     { key: "master-forging", name: "Master Forging", levelLabel: "Level 7", techniques: [
       { key: "cooperative-channeling", name: "Cooperative Channeling", cost: "1 to 3 FP per Contributor",
-        text: "Multiple Shapers may join their resonance to perform a single massive Invocation. One Shaper acts as the Conductor, while the others serve as Contributors.\nSetup: Each Contributor must share the Conductor's wavelength. This requires a Flow Attribute Check (DC 10) from each participant.\nMechanics: Each Contributor adds 1 to 3 FP toward the total cost of the Invocation. Each Shaper's share counts against their own cap, so the whole can run past any one of them.\nThe Conductor rolls the Invocation Check, adding a +1 bonus per Contributor (max +3).\nThe Recoil: If the Invocation Check results in a Critical Failure (Margin -5 or worse), or every target beats your Flow Save DC by 5 or more, all participants apply 1 Stage of Strain." },
+        text: "Multiple Shapers may join their resonance to perform a single massive Invocation. One Shaper acts as the Conductor, while the others serve as Contributors.\nSetup: Each Contributor must share the Conductor's wavelength. This requires a Flow Attribute Check (DC 10) from each participant.\nMechanics: Each Contributor adds 1 to 3 FP toward the total cost of the Invocation. Each Shaper's share counts against their own cap, so the whole can run past any one of them.\nThe Conductor rolls the Invocation Check, adding a +1 bonus per Contributor (max +3).\nThe Recoil: If the Invocation's Flow Attack misses by 5 or more, or every Target beats your Flow Save DC by 5 or more, all participants apply 1 Stage of Strain." },
       { key: "sustained-fields", name: "Sustained Fields", cost: "5 FP, reserved",
-        text: "A Sustained Field is a long-term Flow effect maintained over hours or days, such as a protective ward or environmental purification.\nWhat It Holds: One Empowered Effect that can be sustained (see Sustain), or a helpful Base Effect. Shape it as usual (its Delivery and Scaling set the Field's area), then anchor it in place of Sustain. A Field takes no sustain slot.\nAnchoring: Spend 5 FP and make a Flow Dice Pool check against 3 Snag Dice, plus 1 Snag Die per 2 spaces of Scaling. You need the 5 FP on hand; Overdraw can't pay for it. A positive Margin anchors the Field. A Mixed Result anchors it and applies 1 Stage of Strain. A Failure spends the 5 FP, anchors nothing, and applies 1 Stage of Strain.\nReserved FP: While the Field stands, your maximum FP is 5 lower. It has no hourly cost and no daily Strain. Ending the Field restores your maximum, not the points.\nEnding It: You can end a Field at any time, no action needed. It also ends if you enter Breakflow or a Null Scar touches it. Sleep and unconsciousness don't end it.\nShared Fields: Shapers can split the 5 FP. Each spends their share and lowers their own maximum by it. The Field ends if any of them drops their share or enters Breakflow." }
+        text: "A Sustained Field is a long-term Flow effect maintained over hours or days, such as a protective ward or environmental purification.\nWhat It Holds: One Empowered Effect that can be sustained (see Sustain), or a helpful Base Effect. Shape it as usual (its Delivery and Scaling set the Field's area), then anchor it in place of Sustain. A Field takes no sustain slot.\nAnchoring: Spend 5 FP and make a Flow Dice Pool check against 3 Snag Dice, plus 1 Snag Die per 2 spaces of Scaling. You need the 5 FP on hand; Overdraw can't pay for it. A positive Margin anchors the Field. A Mixed Result anchors it, with a cost from the Flow consequence menu. A Failure spends the 5 FP and anchors nothing. A Critical Failure does the same and calls for a Breakflow Check.\nReserved FP: While the Field stands, your maximum FP is 5 lower. It has no hourly cost and no daily Strain. Ending the Field restores your maximum, not the points.\nEnding It: You can end a Field at any time, no action needed. It also ends if you enter Breakflow or a Null Scar touches it. Sleep and unconsciousness don't end it.\nShared Fields: Shapers can split the 5 FP. Each spends their share and lowers their own maximum by it. The Field ends if any of them drops their share or enters Breakflow." }
     ] }
   ],
 
@@ -399,7 +397,7 @@ EN.flow = {
     // "Automatic" on the row and loads into the builder as Willing / Object; `note` is the
     // book's Resolution line, shown under the row.
     { name: "Flash-Freeze Zone", resonance: "thermal", intent: "effect", deliveryBand: "wide", deliveryOption: "Sphere (3 spaces)", force: "base", duration: "instant", precision: true, unwilling: false, baseEffect: "Freeze",
-      note: "Resolution: No roll. Liquids in an Area 3 sphere freeze automatically, sparing 4 chosen Allies." },
+      note: "Resolution: No roll. Liquids in an Area 3 sphere freeze automatically, sparing 3 chosen allies." },
     { name: "Dimensional Tear", resonance: "spatial", intent: "damage", deliveryBand: "directed", deliveryOption: "Remote", force: "empowered", duration: "instant", precision: false },
     { name: "Gravity Anchor", resonance: "kinetic", intent: "effect", deliveryBand: "focused", deliveryOption: "Cube (2 spaces)", force: "empowered", duration: "instant", precision: false, empoweredEffect: "Gravity Pin" }
   ],
@@ -457,12 +455,27 @@ EN.flow.disturbances = {
   /* ### Anomaly Classifications: Type and Mechanical Impact, in the book's order */
   classifications: [
     { key: "echo", name: "Echo Field", effect: "Characters suffer **Snag** on Perception checks, and **Snag** on Invocation checks." },
-    { key: "static", name: "Static Zone", effect: "Invocations cost **+1 FP**; damage dice and effect magnitudes are **halved**; targets of Empowered Effects gain **Edge** on saves; FP can't be recovered while inside; sustained effects require a **Focus Check** at the start of each of your turns, at DC 12 if you took no damage." },
+    { key: "static", name: "Static Zone", effect: "Invocations cost **+1 FP**; their damage, after it's rolled, and their effect magnitudes are **halved** (round down); targets of Empowered Effects gain **Edge** on saves; FP can't be recovered while inside; sustained effects require a **Focus Check** at the start of each of your turns, at DC 12 if you took no damage." },
     { key: "storm", name: "Resonant Storm", effect: "Invocations cost **+1 FP**. Failed checks deal **1d4 Vitality damage**." },
     { key: "corrupted", name: "Corrupted Signature", effect: "Every Invocation performed in the zone that costs **2 or more FP** causes **1 Stage of Strain**." },
     { key: "parasite", name: "Flow Parasite", effect: "Characters attuned to the Flow within 2 spaces lose **1 FP per round**." },
-    { key: "scar", name: "Null Scar", effect: "Total vacuum. FP is suppressed to 0. Attempts to shape cause **Automatic Overdraw**. The Scar may be temporarily collapsed by destroying its **Focal Anchor**." }
+    { key: "scar", name: "Null Scar", effect: "Total vacuum. FP is suppressed to 0. Attempts to shape cause **Automatic Overdraw**, and Counter Flow can't touch the Scar until its **Focal Anchor** falls." }
   ],
+
+  /* The Null Scar Severity table (13 Dec 2026 books, new): Severity 1 to 5, what the place looks like,
+     and the three numbers that climb with it. Printed in the Codex (fl-dist) under the classifications. */
+  severityTable: {
+    intro: "Severity runs from 1 to 5. Target Progress, Snag Dice, and the Counter Flow DC all climb with it.",
+    columns: ["Severity", "What it looks like", "Target Progress", "Snag Dice", "Counter Flow DC"],
+    rows: [
+      { severity: 1, name: "Flicker", looks: "Lights stutter and phones drop a bar.", progress: 2, snag: 1, dc: 12 },
+      { severity: 2, name: "Knot", looks: "Shaping feels wrong, and dogs won't walk the block.", progress: 4, snag: 2, dc: 14 },
+      { severity: 3, name: "Tear", looks: "Glass hums, and people get headaches.", progress: 6, snag: 3, dc: 16 },
+      { severity: 4, name: "Wound", looks: "Civilians get sick or leave.", progress: 8, snag: 4, dc: 18 },
+      { severity: 5, name: "Rupture", looks: "It makes the news.", progress: 10, snag: 5, dc: 20 }
+    ],
+    flowRich: "A Flow-rich place is Severity 0, with the current running strong and clean: a working shrine, an old-growth park, a Flow well. Your GM marks them. A block with no Anomaly is Severity 0 too, but that doesn't make it Flow-rich."
+  },
 
   /* Player's Handbook, ## Breakflow Restoration > ### Rough Restoration, the closing run-in
      "Disturbed Ground", as printed (the book's "\-" escape dropped, nothing else). It is a
@@ -478,7 +491,7 @@ EN.flow.disturbances = {
     methods: [
       { name: "Resonance Sense", mode: "Passive", text: "You automatically detect strong disturbances within **6 spaces**." },
       { name: "Focused Tuning", mode: "Active", text: "Make a **d20 Flow Attribute Check (DC 10 + Anomaly Severity)** to identify its exact type, Severity, and the required Target Progress to cleanse it." },
-      { name: "Echo Listening", mode: "Meditation", text: "Spend 1 minute in silence to gain **Edge** on your next analysis check. On a failure, the sensory overload inflicts **1 Stage of Strain**." }
+      { name: "Echo Listening", mode: "Meditation", text: "Spend 1 minute in silence to gain **Edge** on your next analysis check. If that analysis check fails, the Anomaly's Backlash hits you." }
     ]
   },
 
@@ -496,9 +509,9 @@ EN.flow.disturbances = {
     outcomes: [
       { margin: "+3 or more", result: "Flawless Success", text: "2 Progress, and participating Shapers regain 1 FP." },
       { margin: "+1 to +2", result: "Costly Success", text: "1 Progress." },
-      { margin: "0", result: "Mixed Result", text: "1 Progress, but the Lead Shaper suffers **1 Stage of Strain** from turbulent energy." },
-      { margin: "-1 to -2", result: "Failure", text: "0 Progress, and the Lead Shaper suffers **1 Stage of Strain**." },
-      { margin: "-3 or worse", result: "Critical Failure", text: "0 Progress. The Anomaly violently rejects the alignment; Severity **increases** by 1, and all participating Shapers suffer **1 Stage of Strain**." }
+      { margin: "0", result: "Mixed Result", text: "1 Progress." },
+      { margin: "-1 to -2", result: "Failure", text: "0 Progress, and Backlash hits the Lead Shaper." },
+      { margin: "-3 or worse", result: "Critical Failure", text: "0 Progress. Backlash hits every participating Shaper, then the Anomaly's Severity increases by 1." }
     ],
     complete: "When the accrued Progress meets the Target Progress, the Anomaly is completely cleansed."
   },
@@ -516,7 +529,7 @@ EN.flow.disturbances = {
   },
 
   /* ### Ritual Chorus */
-  ritualChorus: "Multiple Shapers can join a Harmonic Realignment Project. The Lead Shaper rolls the primary Dice Pool, and each assisting Shaper grants +2 Edge Dice to the pool. This is a fixed benefit of the ritual, separate from the Help Action and not bound by its cap. On a Critical Failure, *all* participants suffer the resulting Strain.",
+  ritualChorus: "Multiple Shapers can join a Harmonic Realignment Project. The Lead Shaper rolls the primary Dice Pool, and each assisting Shaper grants +2 Edge Dice to the pool. This is a fixed benefit of the ritual, separate from the Help Action and not bound by its cap. On a Critical Failure, *all* participants suffer the resulting Backlash.",
 
   /* the GM advice after Ritual Chorus (the Toolkit's Anomalies at the Table): each label is a bold run-in
      the book prints, shown as its own card with no GM label */

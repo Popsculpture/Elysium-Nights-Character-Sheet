@@ -87,7 +87,7 @@ EN.talents = [
     name: "Resonance Dabbler",
     category: "The Flow & Resonance",
     requirements: "",
-    text: "Something you touched, a Mystech relic or a room thick with old resonance, touched you back. You gain the following benefits:\n• Increase your Tech, Mystique, or Presence score by 1, to a maximum of 20.\n• You learn one Base Resonance (its 0 FP rows: Damage and Base Effect) and one Empowered Effect (1 FP) from the Shaper class, or two basic Quick Hacks.\n• Once per Long Rest, you can activate the Empowered Effect without spending Flow Points or generating Strain. These checks use the Attribute this Talent raised.\n\n**Upgrade (Level 6+):** You learn one additional Empowered Effect (1 FP), and the free use feature now refreshes on a Short Rest."
+    text: "Something you touched, a Mystech relic or a room thick with old resonance, touched you back. You gain the following benefits:\n• Increase your Tech, Mystique, or Presence score by 1, to a maximum of 20.\n• You learn one Base Resonance (its 0 FP rows: Damage and Base Effect) and one Empowered Effect (1 FP) from the Shaper class, or two basic Quick Hacks.\n• Once per Long Rest, you can activate the Empowered Effect without spending Flow Points or generating Strain. These checks use the Attribute this Talent raised: your Flow Attack is d20 + its modifier + your Caliber, your Flow Save DC is 8 + its modifier + your Caliber, and its modifier stands in for your Flow Modifier.\n\n**Upgrade (Level 6+):** You learn one additional Empowered Effect (1 FP), and the free use feature now refreshes on a Short Rest."
   },
   {
     key: "resonance-weaver",

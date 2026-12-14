@@ -4787,8 +4787,8 @@ EN.engine = (function () {
         // Invocation cap (Caliber + Flow Modifier), the Level 5 and 7 features, and the sustain slots they open
         cap: cal + fMod, layeredForce: layeredForce, masterForging: masterForging, sustainSlots: layeredForce ? 2 : 1,
         fieldReserve: fieldReserve,
-        /* `attack` is the bare Flow Modifier (used for FP recovery on a Short Rest
-           and Resurge rebound damage). `attackBonus` is Flow Modifier + Caliber,
+        /* `attack` is the bare Flow Modifier (used for
+           Resurge rebound damage). `attackBonus` is Flow Modifier + Caliber,
            which is the bonus for BOTH d20 rolls a Shaper makes with the current:
            the Flow Attack, and the Flow Attribute Check added to Part 2 on
            2026-09-16 (the roll for work that is not an attack, such as stabilizing
@@ -4802,7 +4802,11 @@ EN.engine = (function () {
         strainName: stInfo ? stInfo.name : "Stable",
         strainPenalty: stInfo ? stInfo.penalty : null,
         breakflowDC: 12 + strainStage,
+        breakflowSnag: strainStage >= 3,           // Surge: Snag on Breakflow Checks
         overdrawDie: strainStage >= 3 ? 6 : 4,     // Surge: 1d6 per FP instead of 1d4
+        overdrawFlat: strainStage >= 4 ? 1 : 0,    // Rend: Overdraw costs 1d6 + 1 per FP
+        fpVitality: strainStage >= 4 ? 1 : 0,      // Rend: spending FP at all costs 1 flat Vitality per FP
+        controlledOverdraw: classFeatureUnlocked(ch, "Controlled Overdraw"),   // an Overdraw of 2 FP or less is free
         fpSurcharge: conduit ? 0 : (strainStage >= 2 ? 1 : 0),   // Wave: every Invocation costs +1 FP
         precisionFp: strainStage >= 3 ? 2 : 1,     // Surge: Precision Shaping costs 2 FP
         snagInvoke: conduit ? false : strainStage >= 1,          // Ripple: Snag on all Invocation rolls
@@ -4821,7 +4825,7 @@ EN.engine = (function () {
           ? "Burden of the Earth: Strain transferred this way is treated as if caused by Overdraw and can't be ignored by the Absolute Conduit feature's Strain Resistance."
           : null,
         inBreakflow: !!(ch.flow && ch.flow.breakflow),
-        note: "Overdraw builds Strain when FP hits 0."
+        note: "Overdraw costs Vitality and calls for a Breakflow Check; a failed check is +1 Stage of Strain."
       };
     }
 
@@ -5337,7 +5341,8 @@ EN.engine = (function () {
   function mergeStrain(c) {
     if (!c) return 0;
     var legacy = legacyStrainLevel(c);
-    c.flow = c.flow || { current: null, strain: 0, strainPoints: 0, sustained: null, breakflow: false, patterns: [] };
+    c.flow = c.flow || { current: null, strain: 0, sustained: null, breakflow: false, patterns: [] };
+    if ("strainPoints" in c.flow) delete c.flow.strainPoints;   // Strain is counted in Stages only
     var own = clamp((c.flow.strain | 0), 0, 5);
     if ((c.conditions || []).indexOf("Strain") !== -1) {
       c.conditions = c.conditions.filter(function (n) { return n !== "Strain"; });
@@ -5352,12 +5357,11 @@ EN.engine = (function () {
   }
   /* A hand set of the Stage (the Flow tab's track, the Status Changes stepper and Remove):
      Stage 5 is Collapse and turns Breakflow on; setting it below 5 by hand turns it off, as
-     the Flow tab's track always has. Removing a Stage clears the partial Strain points. */
+     the Flow tab's track always has. */
   function setStrainStage(c, n) {
     var was = mergeStrain(c);
     n = clamp(n | 0, 0, 5);
     c.flow.strain = n;
-    if (n < was) c.flow.strainPoints = 0;
     if (n < 5) c.flow.breakflow = false; else { c.flow.breakflow = true; c.flow.sustained = null; c.flow.sustained2 = null; c.flow.fieldReserve = 0; }
     return n;
   }

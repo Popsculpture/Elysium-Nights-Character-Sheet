@@ -27,6 +27,7 @@ EN.flowView = (function () {
   var _fieldShare = 5;          // FP a Sustained Field reserves (a shared Field splits the 5)
   var _open = {};              // collapse state for folds (Premade Templates)
   var _od = 1;                 // overdraw amount input
+  var _ctrl = false;           // Controlled Overdraw switched on for the next logged Overdraw
   /* Immersive Flow tab: opt-in cosmetic layer (see theme.css ".flowtab.immersive").
      Device-level preference; intensity "auto" follows the live Strain stage, or a
      forced "1".."5" pins the animation to that escalation level. */
@@ -155,12 +156,10 @@ EN.flowView = (function () {
     return open ? [head, build()] : [head];
   }
 
-  // accumulate Overdraw strain points; 3 points = +1 Stage, Stage 5 = Breakflow
-  function bumpStrain(fl, pts) {
-    fl.strainPoints = (fl.strainPoints || 0) + pts;
-    var stage = fl.strain || 0;
-    while (fl.strainPoints >= 3 && stage < 5) { stage++; fl.strainPoints -= 3; }
-    fl.strain = Math.min(5, stage);
+  /* A failed Breakflow Check is +1 Stage of Strain (13 Dec 2026 books); Stage 5 is Breakflow. Strain is
+     counted in Stages only: there is no partial count to carry. */
+  function addStage(fl) {
+    fl.strain = Math.min(5, (fl.strain || 0) + 1);
     if (fl.strain >= 5) { fl.breakflow = true; fl.sustained = null; fl.sustained2 = null; fl.fieldReserve = 0; }
   }
 
@@ -308,20 +307,35 @@ EN.flowView = (function () {
         kids.push(el("p.help", { dataset: { strainLine: String(t.stage) }, style: { margin: "2px 0 6px", color: "var(--warn)", fontSize: "11.5px" }, text: "Stage " + t.stage + " (" + t.name + "): " + t.penalty }));
       });
     } else {
-      kids.push(ruleNote("No Strain. Overdraw and failed Flow rituals build it."));
+      kids.push(ruleNote("No Strain. A failed Breakflow Check builds it."));
     }
 
-    // Overdraw logger
+    /* Overdraw logger. Every Overdraw loses Vitality (1d4 per FP, 1d6 from Stage 3, +1 per FP at Stage 4) and calls
+       for a Breakflow Check (Snag from Stage 3); a failed check is +1 Stage. Controlled Overdraw (the ruling of 13 Dec
+       2026): 2 FP or less costs nothing and needs no check; a larger one pays only for the FP past the first 2. */
     var odIn = el("input", { type: "number", min: "1", value: _od, style: { width: "54px", textAlign: "center", fontFamily: "var(--mono)" },
       oninput: function () { _od = Math.max(1, parseInt(this.value, 10) || 1); }, onchange: function () { EN.app.render(); } });
-    kids.push(el("div.row.wrap.flow-overdraw", { style: { gap: "8px", alignItems: "center", marginTop: "10px", padding: "8px 10px", border: "1px solid var(--border2)", borderRadius: "4px", background: "rgba(0,0,0,.18)" } }, [
+    var ctrl = !!f.controlledOverdraw && _ctrl;
+    var paid = ctrl ? Math.max(0, _od - 2) : _od;
+    var odText = paid === 0
+      ? "→ Controlled Overdraw: no Vitality loss, no Breakflow Check"
+      : "→ lose " + paid + "d" + f.overdrawDie + (f.overdrawFlat ? " + " + paid : "") + " Vitality, then a Breakflow Check (DC " + f.breakflowDC + (f.breakflowSnag ? ", Snag" : "") + ")";
+    var odKids = [
       el("span", { style: { fontFamily: "var(--disp)", fontSize: "9.5px", letterSpacing: ".12em", color: "var(--danger)" } }, [EN.ui.ruleLink("fl-overdraw", "OVERDRAW")]),
-      odIn, el("span.mono", { style: { fontSize: "11px", color: "var(--text3)" }, text: "FP past empty" }),
-      el("span.help", { style: { margin: 0, flex: "1 1 120px", fontSize: "10.5px" }, text: "→ lose " + _od + "d" + f.overdrawDie + " Vitality, +" + _od + " Strain point" + (_od === 1 ? "" : "s") }),
-      el("button.btn.sm", { title: "Log an Overdraw: builds Strain and zeroes FP (apply the Vitality loss yourself, under Vitality)",
-        style: { color: "var(--danger)", borderColor: "var(--danger)" },
-        onclick: function () { var n = _od, die = f.overdrawDie; fset(function (fl) { fl.current = 0; bumpStrain(fl, n); }); toast("Overdrew " + n + " FP · lose " + n + "d" + die + " Vitality · +" + n + " Strain"); } }, "LOG")
-    ]));
+      odIn, el("span.mono", { style: { fontSize: "11px", color: "var(--text3)" }, text: "FP past empty" })
+    ];
+    if (f.controlledOverdraw) odKids.push(el("button.btn.sm" + (_ctrl ? ".primary" : ""), { dataset: { odControlled: "1" }, "aria-pressed": _ctrl ? "true" : "false",
+      title: "Controlled Overdraw (once per Short Rest): an Overdraw of 2 FP or less costs no Vitality and needs no Breakflow Check",
+      onclick: function () { _ctrl = !_ctrl; EN.app.render(); } }, "CONTROLLED"));
+    odKids.push(el("span.help", { style: { margin: 0, flex: "1 1 120px", fontSize: "10.5px" }, text: odText }));
+    odKids.push(el("button.btn.sm", { dataset: { odLog: "1" }, title: "Log an Overdraw: zeroes FP (apply the Vitality loss yourself, under Vitality), then make the Breakflow Check",
+      style: { color: "var(--danger)", borderColor: "var(--danger)" },
+      onclick: function () { var n = _od, die = f.overdrawDie, was = ctrl; fset(function (fl) { fl.current = 0; }); _ctrl = false;
+        toast("Overdrew " + n + " FP" + (paid === 0 ? " · Controlled: no cost" : " · lose " + paid + "d" + die + (f.overdrawFlat ? " + " + paid : "") + " Vitality · make a Breakflow Check (DC " + f.breakflowDC + ")")); } }, "LOG"));
+    odKids.push(el("button.btn.sm", { dataset: { breakflowFailed: "1" }, disabled: stage >= 5,
+      title: "Failed the Breakflow Check: gain 1 Stage of Strain (Stage 5 is Breakflow)",
+      onclick: function () { var now = 0; fset(function (fl) { addStage(fl); now = fl.strain; }); toast("Breakflow Check failed: Strain Stage " + now + (now >= 5 ? " · Breakflow" : "")); } }, "CHECK FAILED +1 STAGE"));
+    kids.push(el("div.row.wrap.flow-overdraw", { style: { gap: "8px", alignItems: "center", marginTop: "10px", padding: "8px 10px", border: "1px solid var(--border2)", borderRadius: "4px", background: "rgba(0,0,0,.18)" } }, odKids));
 
     kids.push(ritualRecoveryRow(ch, d, cur, stage));
     if (f.masterForging) kids.push(fieldRow(ch, d, cur));
@@ -337,8 +351,8 @@ EN.flowView = (function () {
         // read from EN.flow.breakflow, so the banner cannot drift from the rule it summarises
         ruleNote(EN.flow.breakflow.onFailure + " Breakflow Check: " + EN.flow.breakflow.check, "var(--text2)"),
         el("div.row.wrap", { style: { gap: "8px", marginTop: "4px" } }, [
-          el("button.btn.sm", { dataset: { restore: "full" }, title: "Ritual Restoration success: Reservoir to half, Strain to Stage 2", onclick: function () { fset(function (fl) { fl.current = Math.floor(f.max / 2); fl.strain = 2; fl.strainPoints = 0; fl.breakflow = false; }); toast("Restored: half Reservoir, Strain → Wave"); } }, "RITUAL (½ · Stage 2)"),
-          el("button.btn.sm", { dataset: { restore: "rough" }, title: "Rough Restoration success: Reservoir to one-quarter, Strain to Stage 3", onclick: function () { fset(function (fl) { fl.current = Math.floor(f.max / 4); fl.strain = 3; fl.strainPoints = 0; fl.breakflow = false; }); toast("Rough restore: ¼ Reservoir, Strain → Surge"); } }, "ROUGH (¼ · Stage 3)")
+          el("button.btn.sm", { dataset: { restore: "full" }, title: "Ritual Restoration success: Reservoir to half, Strain to Stage 2", onclick: function () { fset(function (fl) { fl.current = Math.floor(f.max / 2); fl.strain = 2; fl.breakflow = false; }); toast("Restored: half Reservoir, Strain → Wave"); } }, "RITUAL (½ · Stage 2)"),
+          el("button.btn.sm", { dataset: { restore: "rough" }, title: "Rough Restoration success: Reservoir to one-quarter, Strain to Stage 3", onclick: function () { fset(function (fl) { fl.current = Math.floor(f.max / 4); fl.strain = 3; fl.breakflow = false; }); toast("Rough restore: ¼ Reservoir, Strain → Surge"); } }, "ROUGH (¼ · Stage 3)")
         ])
       ]));
     }
@@ -374,9 +388,10 @@ EN.flowView = (function () {
   /* Ritual Recovery (The Ritual of Alignment): roll the Flow Dice Pool at the table, then log the
      result here. Each button applies its row of EN.flow.ritualRecovery.outcomes to the one Strain
      value: Flawless removes 2 Stages and restores 2d4 FP, Costly restores 1d4 FP and removes 1
-     Stage, Mixed removes 1 Stage, Failure applies 1 Stage. While you're in Breakflow it does
+     Stage, Mixed removes 1 Stage and restores no FP, Failure restores nothing, and a Critical Failure
+     calls for a Breakflow Check (13 Dec 2026 books: a failure no longer adds a Stage). While you're in Breakflow it does
      nothing ("Long Rests and Ritual Recovery work again once it ends"), so the row says so. */
-  var RITUAL_FX = { Flawless: { strain: -2, fpDice: 2 }, Costly: { strain: -1, fpDice: 1 }, Mixed: { strain: -1, fpDice: 0 }, Failure: { strain: 1, fpDice: 0 } };
+  var RITUAL_FX = { Flawless: { strain: -2, fpDice: 2 }, Costly: { strain: -1, fpDice: 1 }, Mixed: { strain: -1, fpDice: 0 }, Failure: { strain: 0, fpDice: 0 }, "Critical Failure": { strain: 0, fpDice: 0, check: true } };
   function rollD4s(n) { var t = 0; for (var i = 0; i < n; i++) t += 1 + Math.floor(Math.random() * 4); return t; }
   function ritualRecoveryRow(ch, d, cur, stage) {
     var rr = EN.flow.ritualRecovery || {}, f = d.flow;
@@ -395,11 +410,10 @@ EN.flowView = (function () {
             var was = fl.strain | 0;
             now = Math.max(0, Math.min(5, was + fx.strain));
             fl.strain = now;
-            if (now < was) fl.strainPoints = 0;
             if (now >= 5) { fl.breakflow = true; fl.sustained = null; fl.sustained2 = null; fl.fieldReserve = 0; }
             if (gained) { var have = (fl.current != null) ? eng.clamp(fl.current, 0, f.max) : f.max; fl.current = Math.min(f.max, have + gained); }
           });
-          toast("Ritual Recovery, " + o.result + ": Strain Stage " + now + (gained ? " · +" + gained + " FP" : "") + ".");
+          toast(fx.check ? "Ritual Recovery, " + o.result + ": make a Breakflow Check (DC " + f.breakflowDC + ")." : "Ritual Recovery, " + o.result + ": Strain Stage " + now + (gained ? " · +" + gained + " FP" : "") + ".");
         } }, o.result.toUpperCase());
     });
     return el("div.row.wrap", box, [label].concat(btns).concat([
@@ -718,10 +732,9 @@ EN.flowView = (function () {
     fset(function (fl) {
       var have = (fl.current != null) ? eng.clamp(fl.current, 0, d.flow.max) : d.flow.max;
       fl.current = Math.max(0, have - cost);
-      if (over > 0) bumpStrain(fl, over);
       if (!fl.breakflow) entries.forEach(function (e, i) { fl[plan[i]] = e; });
     });
-    toast(over > 0 ? nm + " · OVERDRAW " + over + " FP · lose " + over + "d" + die + " Vitality" : nm + " · −" + cost + " FP");
+    toast(over > 0 ? nm + " · OVERDRAW " + over + " FP · lose " + over + "d" + die + (d.flow.overdrawFlat ? " + " + over : "") + " Vitality · make a Breakflow Check (DC " + d.flow.breakflowDC + ")" : nm + " · −" + cost + " FP");
   }
   function savePattern(R) {
     var entry = cloneForm(); entry.name = entry.name || defaultName(R);

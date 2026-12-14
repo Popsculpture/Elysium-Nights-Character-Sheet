@@ -258,7 +258,7 @@ EN.quickstart.premades = [
     flow: {
       patterns: [
         { name: "Spark", resonance: "electromagnetic", intent: "damage", deliveryBand: "directed", deliveryOption: "Remote", force: "base", duration: "instant", precision: false },
-        { name: "Shove", resonance: "kinetic", intent: "effect", deliveryBand: "directed", deliveryOption: "Remote", force: "base", duration: "instant", precision: false, baseEffect: "Push or Pull" },
+        { name: "Shove", resonance: "kinetic", intent: "effect", deliveryBand: "directed", deliveryOption: "Remote", force: "base", duration: "instant", precision: false, baseEffect: "Shove" },
         { name: "Patch", resonance: "visceral", intent: "effect", deliveryBand: "directed", deliveryOption: "Remote", force: "base", duration: "instant", precision: false, baseEffect: "Patch", unwilling: false },
         { name: "Kinetic Slam", resonance: "kinetic", intent: "damage", deliveryBand: "directed", deliveryOption: "Remote", force: "empowered", duration: "instant", precision: false },
         { name: "Lights Out", resonance: "visceral", intent: "effect", deliveryBand: "directed", deliveryOption: "Remote", force: "empowered", duration: "instant", precision: false, empoweredEffect: "Forceful Sedation" },

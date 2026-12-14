@@ -120,7 +120,7 @@ EN.briefs = {
   "Reservoir": "Max FP = Caliber x3 + Flow mod; refresh on rest; at 0, Overdraw costs 1d4 Vitality/FP, risks Strain",
   "Core Channeling": "Know three Base Resonances; spend FP to build Invocations via Intent and Force, Delivery, Duration",
   "Flow Subclass": "Choose a Shaper subclass granting features at set levels as you advance",
-  "Controlled Overdraw": "Once per Short Rest, ignore the Vitality loss and Strain for up to 2 FP worth",
+  "Controlled Overdraw": "Once per Short Rest, an Overdraw of 2 FP or less costs no Vitality and needs no Breakflow Check",
   "Resonance Synthesis": "Unlock Flow Linking and Resonance Amplification; learn Cognitive plus one new Base Resonance (total four)",
   "Expanded Frequency": "Learn Temporal plus one new Base Resonance (total five)",
   "Layered Force": "Empowered Pair (2 FP); +1 FP layers a second Resonance (Complex Action); second sustain slot",

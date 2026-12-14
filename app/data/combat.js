@@ -131,7 +131,7 @@ EN.combat = {
   ],
 
   // Mystique or Tech, set by subclass: the author's decision 12 (2026-10-16), the Shaper launches with two subclasses
-  flowModifierNote: "Each Flow-using class is tied to one Attribute: Mystique or Tech, set by subclass. That Attribute is your Flow Attribute, and its modifier is your Flow Modifier. You use your Flow Modifier for all Flow Attacks and Flow Attribute Checks, and to set your Flow Save DC.",
+  flowModifierNote: "Each Flow-using subclass is tied to one Attribute, named in the subclass. That Attribute is your Flow Attribute, and its modifier is your Flow Modifier. You use your Flow Modifier for all Flow Attacks and Flow Attribute Checks, and to set your Flow Save DC.",
 
   defense: "Your Defense measures your ability to avoid, deflect, or absorb incoming harm.\n\nDefense = 10 + Agility Modifier + Shield + Cover + Active Defense Bonuses",
 
@@ -143,7 +143,7 @@ EN.combat = {
      Enemy's turn"), and the lead-in ends in the book's colon. Intercept is an Impulse but not a
      defense: it spends the round's Impulse budget (the Impulse Action text above) and does not
      count toward the per-attacker Limit. */
-  activeDefenseRules: "Active Defenses allow a Character to burn an Impulse Action to intercept, deflect, or absorb incoming damage before it depletes their health pools. You can use one Active Defense per round, or two if you traded your Move Action for a second Impulse. Resurge and Siphon each cost 1 FP on top of the Impulse Action. Using either at 0 FP counts as an Overdraw of 1 FP: you still resolve the defense, and you lose 1d4 Vitality (1d6 at Strain Stage 3 or higher) and gain 1 Strain point.\n\nThe Core Rules of Active Defense:\n- The Trigger: You may declare an Active Defense immediately after an Enemy's attack successfully meets or beats your Defense score, but before the final damage is applied to your Vigor or Vitality.\n- The Cost: It costs 1 Impulse Action (your reaction).\n- The Limit: A Character may only use one defensive Impulse per attacking Enemy's turn, regardless of how many total Impulse actions they have generated.\n\nIf you meet the equipment requirements, you may choose one of the following defensive maneuvers:",
+  activeDefenseRules: "Active Defenses allow a Character to burn an Impulse Action to intercept, deflect, or absorb incoming damage before it depletes their health pools. You can use one Active Defense per round, or two if you traded your Move Action for a second Impulse. Resurge and Siphon each cost 1 FP on top of the Impulse Action. Using either at 0 FP counts as an Overdraw of 1 FP, with every cost an Overdraw carries at your current Stage; you still resolve the defense.\n\nThe Core Rules of Active Defense:\n- The Trigger: You may declare an Active Defense immediately after an Enemy's attack successfully meets or beats your Defense score, but before the final damage is applied to your Vigor or Vitality.\n- The Cost: It costs 1 Impulse Action (your reaction).\n- The Limit: A Character may only use one defensive Impulse per attacking Enemy's turn, regardless of how many total Impulse actions they have generated.\n\nIf you meet the equipment requirements, you may choose one of the following defensive maneuvers:",
 
   activeDefenses: [
     /* Every entry below is the Player's Handbook's fields as printed (r5, 17 October 2026): no flavor

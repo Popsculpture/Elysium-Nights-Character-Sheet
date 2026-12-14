@@ -164,7 +164,7 @@ EN.recovery = {
         "Spend **Resilience Dice** to restore **Vitality**.",
         "If you begin the rest with **0 Resilience Dice**, regain **1 die** and may spend it during this rest.",
         "Some features and class abilities refresh after a Short Rest.",
-        "Regain **Flow Points (FP)** equal to your **Flow Attribute Modifier** (minimum 1).",
+        "Regain **Flow Points (FP)** equal to half your maximum (rounded down, minimum 1).",
         "No natural recovery of **Wounds**, but first aid can stabilize injuries or slow worsening conditions.",
         "Doesn't reduce **Strain**."
       ] },
@@ -184,8 +184,8 @@ EN.recovery = {
     { key: "ritual", name: "Ritual Recovery", duration: "10 minutes to 2 hours, scaling with current Strain Stage",
       lines: [
         "A Shaper realigns their resonance through guided meditation and a **Flow Dice Pool check**, reducing Strain and recovering Flow Points.",
-        "Duration, Snag Dice, and full resolution (Flawless / Costly / Mixed / Failure) are governed by **The Ritual of Alignment** (see The Flow).",
-        "**Resonant Saturation:** A Character may only benefit from Ritual Recovery once per 24-hour period. Any additional attempts automatically fail and inflict 1 Stage of Strain."
+        "Duration, Snag Dice, and full resolution (Flawless / Costly / Mixed / Failure / Critical Failure) are governed by **The Ritual of Alignment** (see The Flow).",
+        "**Resonant Saturation:** A Character may only benefit from Ritual Recovery once per 24-hour period. Any additional attempts automatically fail."
       ],
       // the Flow chapter's Ritual Recovery panel states Resonant Saturation (EN.flow.ritualRecovery.note)
       inFlowChapter: [2] },
@@ -197,12 +197,12 @@ EN.recovery = {
         "Clear lingering **Fatigue** and **temporary conditions**.",
         "Recover from emotional or Flow-based instability."
       ] },
-    { key: "breakflow", name: "Breakflow Restoration", duration: "8-hour Long Rest in a Flow-rich area (Anomaly Severity 0)",
+    { key: "breakflow", name: "Breakflow Restoration", duration: "Long Rest (8 hours) in a Flow-rich area (Anomaly Severity 0)",
       lines: [
         "Make a Flow Dice Pool check against 5 Snag Dice.",
         ["On a positive Margin, your Reservoir returns to half capacity and Strain drops to Stage 2.",
          "On a failure, you remain in Breakflow and take 2d6 Vitality loss."],
-        "Requires meditation, ritual guidance, or assistance from another Flow adept."
+        "Must be performed in a Flow-rich area (Anomaly Severity 0) during a Long Rest (8 hours)."
       ],
       /* the book's sub-sub-bullet under the failure line, a pointer: "This is Breakflow
          Restoration; see The Flow." The Flow chapter's Full Restoration line states the check,

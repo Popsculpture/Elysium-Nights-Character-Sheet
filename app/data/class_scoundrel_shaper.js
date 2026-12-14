@@ -260,18 +260,18 @@ EN.classes.shaper = {
   saveFocus: "Mystique and Body",
 
   attributePriorities: [
-    "1. Your Flow Attribute (Primary): Mystique or Tech, set by subclass. It drives your maximum Flow pool, Flow Attack, and Flow Save DC.",
+    "1. Your Flow Attribute (Primary): Your subclass sets your Flow Attribute. It drives your maximum Flow pool, Flow Attack, and Flow Save DC.",
     "2. Body or Agility (Secondary): Body increases your Vitality and maximum Wounds, helping you survive the physical toll of combat. Agility keeps your Defense high to avoid taking hits while channeling.",
     "3. Wits (Tertiary): Powers Intuition and Perception, allowing you to read the battlefield and react to sudden threats before they disrupt your resonance."
   ],
 
   resource: {
     name: "Flow Points",
-    attribute: "Mystique or Tech, set by subclass",
+    attribute: "Set by subclass",
     maxFormula: "(Caliber x 3) + Flow Modifier",
-    refresh: "You regain all spent FP at the end of a Long Rest, and an amount equal to your Flow Modifier at the end of a Short Rest. If your FP drops to 0, you may continue to shape by entering Overdraw, losing 1d4 Vitality per FP spent and risking Strain.",
+    refresh: "You regain all spent FP at the end of a Long Rest, and half your maximum FP (rounded down, minimum 1) at the end of a Short Rest. If your FP drops to 0, you may continue to shape by entering Overdraw, losing 1d4 Vitality per FP spent and calling for a Breakflow Check.",
     cardTitle: "Flow Points (FP)",
-    fuels: "Mystique or Tech depending on subclass."
+    fuels: "Your subclass sets your Flow Attribute."
   },
 
   startingProficiencies: {
@@ -287,7 +287,7 @@ EN.classes.shaper = {
     "1": [
       {
         name: "Reservoir",
-        text: "You have awakened a deep connection to the metaphysical current. Your capacity to hold and channel this energy safely is represented by your Reservoir of **Flow Points (FP)**.\n\nYour maximum FP equals **(Caliber x 3) + your Flow Modifier**.\n\nYou regain all spent FP at the end of a Long Rest, and an amount equal to your Flow Modifier at the end of a Short Rest.\n\n*If your FP drops to 0, you may continue to shape by entering **Overdraw**, losing 1d4 Vitality per FP spent and risking Strain.*"
+        text: "You have awakened a deep connection to the metaphysical current. Your capacity to hold and channel this energy safely is represented by your Reservoir of **Flow Points (FP)**.\n\nYour maximum FP equals **(Caliber x 3) + your Flow Modifier**.\n\nYou regain all spent FP at the end of a Long Rest, and half your maximum FP (rounded down, minimum 1) at the end of a Short Rest.\n\n*If your FP drops to 0, you may continue to shape by entering **Overdraw**, losing 1d4 Vitality per FP spent and calling for a **Breakflow Check**.*"
       },
       {
         name: "Core Channeling",
@@ -301,7 +301,7 @@ EN.classes.shaper = {
     "2": [
       {
         name: "Controlled Overdraw",
-        text: "Once per Short Rest, when your FP is at 0 and you declare an Overdraw, you may ignore the Vitality loss and Strain accumulation for up to **2 FP** worth of Overdraw. If the Invocation costs more than 2 FP, you take the Vitality damage and Strain for the remainder as normal."
+        text: "Once per Short Rest, when your FP is at 0 and you declare an Overdraw of **2 FP or less**, it costs no Vitality and needs no Breakflow Check. A larger Overdraw loses Vitality for the FP past the first 2 and makes the Breakflow Check as normal."
       },
       {
         name: "Universal Upgrade",
@@ -454,7 +454,7 @@ EN.classes.shaper = {
       winningEncounters: "You win by dictating the terms of reality. You shift the battlefield environment, exploit enemy elemental vulnerabilities, and use your subclass abilities to violently disrupt the opposition. When a fight gets desperate, Overdraw lets you keep shaping after your Reservoir runs dry, at a cost to your body.",
       whatToAvoid: "Reckless Overdraw and ignoring your physical limits. Burning through your Flow Points too early leaves you reliant on Overdraw. Accumulating too much Strain will quickly tear your body apart from the inside out before the enemy even touches you."
     },
-    flowDC: "Flow Save DC and Flow Attack are driven by your subclass Flow Attribute (Mystique or Tech, set by subclass). Subclass-stated saves use DC = 8 + your [Flow Attribute] Modifier + your Caliber (e.g., The Harmonist: DC = 8 + your Mystique Modifier + your Caliber).",
+    flowDC: "Flow Save DC and Flow Attack are driven by your subclass Flow Attribute (set by subclass). Subclass-stated saves use DC = 8 + your [Flow Attribute] Modifier + your Caliber (e.g., The Harmonist: DC = 8 + your Mystique Modifier + your Caliber).",
     maxFlow: "Your maximum FP is equal to (Caliber x 3) + your Flow Modifier.",
     flowAttributeBySubclass: {
       harmonist: "Mystique",
@@ -466,8 +466,8 @@ EN.classes.shaper = {
       advancedTechniques: ["Flow Linking (Level 3, Resonance Synthesis)", "Resonance Amplification (Level 3, Resonance Synthesis)", "Layered Force (Level 5)", "Cooperative Channeling (Level 7, Master Forging)", "Sustained Fields (Level 7, Master Forging)"]
     },
     invocations: "When you channel the Flow, you spend FP to build an Invocation using your known Resonances combined with the Intent and Force, Delivery, and Duration rules. Layered Force (Level 5) adds the Empowered Pair, layers a second Resonance into one Invocation, and opens a second sustain slot.",
-    overdraw: "If your FP drops to 0, you may continue to shape by entering Overdraw, losing 1d4 Vitality per FP spent and risking Strain. Controlled Overdraw (Level 2): once per Short Rest, when FP is at 0 and you declare an Overdraw, you may ignore the Vitality loss and Strain accumulation for up to 2 FP worth of Overdraw; if the Invocation costs more than 2 FP, you take the Vitality damage and Strain for the remainder as normal.",
-    strain: "Strain accumulates from Overdraw and certain effects. Strain stages referenced: Stage 1 Strain (Ripple), Stage 2 Strain (Wave), Stage 3 (Surge). Absolute Conduit (Level 9) completely ignores the mechanical penalties of Stage 1 (Ripple) and Stage 2 (Wave) at any Stage; penalties only begin at Stage 3 (Surge). Note: Strain transferred through the Harmonist's Burden of the Earth is treated as if caused by Overdraw and can't be ignored by Absolute Conduit's Strain Resistance.",
+    overdraw: "If your FP drops to 0, you may continue to shape by entering Overdraw, losing 1d4 Vitality per FP spent and calling for a Breakflow Check. Controlled Overdraw (Level 2): once per Short Rest, when FP is at 0 and you declare an Overdraw of 2 FP or less, it costs no Vitality and needs no Breakflow Check; a larger Overdraw loses Vitality for the FP past the first 2 and makes the Breakflow Check as normal.",
+    strain: "Strain builds in Stages: a failed Breakflow Check adds one, and certain effects add more. Strain stages referenced: Stage 1 Strain (Ripple), Stage 2 Strain (Wave), Stage 3 (Surge). Absolute Conduit (Level 9) completely ignores the mechanical penalties of Stage 1 (Ripple) and Stage 2 (Wave) at any Stage; penalties only begin at Stage 3 (Surge). Note: Strain transferred through the Harmonist's Burden of the Earth is treated as if caused by Overdraw and can't be ignored by Absolute Conduit's Strain Resistance.",
     breakflow: "Referenced under the Harmonist's Primal Resonance: Shaping takes your voice and a free hand. A Ritual Implement is needed only for Ritual Recovery and Breakflow Restoration. (Full Breakflow rules are not detailed within this source range.)",
     /* The Scrap Companion (Level 7), replacing the Scrap Familiar (25 October handoff, batch 78).
        The pieces the sheet's builder needs: residents, movement types, sizes and the four rigs, in the

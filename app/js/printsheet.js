@@ -1063,7 +1063,7 @@ EN.printSheet = (function () {
     out.push(sect("Known Resonances", "Kinetic · Thermal · EM · Visceral · Spatial · Cognitive · Temporal"));
     var res = el("div.ps-rep"); for (var i = 0; i < 5; i++) res.appendChild(writeLine("")); out.push(res);
     out.push(el("div.ps-grid2", null, [pblock("Counter Flow", null, false), pblock("Static Zones", null, false)]));
-    out.push(note("Invocation = Resonance + Intent + Delivery + Force + Duration. Spend FP; Overdraw costs 1d4 Vitality per FP and risks Strain."));
+    out.push(note("Invocation = Resonance + Intent + Delivery + Force + Duration. Spend FP; Overdraw costs 1d4 Vitality per FP and calls for a Breakflow Check."));
     return el("div", null, out);
   }
   function gridSystem(ch, d) {

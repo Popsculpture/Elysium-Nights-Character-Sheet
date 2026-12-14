@@ -175,7 +175,7 @@ EN.resolution = {
     pool: [
       { margin: "+3 or more", result: "Flawless Success", desc: "Cinematic or resonant. Gain a narrative advantage, grant Edge on a follow-up, or recover 1 FP." },
       { margin: "+1 to +2", result: "Costly Success", desc: "Effective, but with a minor cost: delay, spent material, a favor you were owed, or attention." },
-      { margin: "0", result: "Mixed Result", desc: "Success with a consequence. Take one cost that fits the scene: 1 Fatigue, 1 Strain, a Debt, a new Profile, a Trace, or concede terms." },
+      { margin: "0", result: "Mixed Result", desc: "Success with a consequence. Take one cost that fits the scene: 1 Fatigue, a Breakflow Check, a Debt, a new Profile, a Trace, or concede terms." },
       { margin: "-1 to -2", result: "Failure", desc: "The action falters and costs resources, position, or attention." },
       { margin: "-3 or worse", result: "Critical Failure", desc: "The attempt collapses, causes harm, or invites backlash. Immediate escalation." }
     ],
@@ -193,8 +193,8 @@ EN.resolution = {
       costs: [{ cost: "Owe a favor", tag: "lasting" }, { cost: "concede terms", tag: "scene-bound" }, { cost: "reveal what gives you sway", tag: "scene-bound" }, { cost: "gain scrutiny", tag: "scene-bound" }, { cost: "earn a Profile", tag: "lasting" }, { cost: "worsen faction posture", tag: "lasting" }] },
     { key: "grid", scene: "Hacking / #GRID", consequences: "Gain Trace, alert IC, lose access, burn a tool, expose your location, trigger a counter-intrusion",
       costs: [{ cost: "Gain Trace", tag: "lasting" }, { cost: "alert IC", tag: "scene-bound" }, { cost: "lose access", tag: "scene-bound" }, { cost: "burn a tool", tag: "scene-bound" }, { cost: "expose your location", tag: "scene-bound" }, { cost: "trigger a counter-intrusion", tag: "scene-bound" }] },
-    { key: "flow", scene: "Flow / Resonance", consequences: "Gain 1 Strain, distort the environment, destabilize the effect, attract attention, reveal your resonance signature",
-      costs: [{ cost: "Gain 1 Strain", tag: "lasting" }, { cost: "distort the environment", tag: "scene-bound" }, { cost: "destabilize the effect", tag: "scene-bound" }, { cost: "attract attention", tag: "scene-bound" }, { cost: "reveal your resonance signature", tag: "scene-bound" }] },
+    { key: "flow", scene: "Flow / Resonance", consequences: "Make a Breakflow Check, distort the environment, destabilize the effect, attract attention, reveal your resonance signature",
+      costs: [{ cost: "Make a Breakflow Check", tag: "lasting" }, { cost: "distort the environment", tag: "scene-bound" }, { cost: "destabilize the effect", tag: "scene-bound" }, { cost: "attract attention", tag: "scene-bound" }, { cost: "reveal your resonance signature", tag: "scene-bound" }] },
     { key: "crafting", scene: "Crafting / Technical", consequences: "Waste materials, reduce quality, increase time, require a replacement part, create instability",
       costs: [{ cost: "Waste materials", tag: "scene-bound" }, { cost: "reduce quality", tag: "scene-bound" }, { cost: "increase time", tag: "scene-bound" }, { cost: "require a replacement part", tag: "scene-bound" }, { cost: "create instability", tag: "scene-bound" }] }
   ],

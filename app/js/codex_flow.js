@@ -108,7 +108,7 @@ window.EN = window.EN || {};
       var out = [];
       if (f.saveNotation) out.push(K.note(f.saveNotation));
       if (f.resonanceUnlockNote) out.push(K.ruleBlock("Resonance Unlocks", f.resonanceUnlockNote));
-      if (f.objectInteractions) out.push(K.ruleBlock("Object Interactions", f.objectInteractions));
+      if (f.damageChoiceNote) out.push(K.ruleBlock("Two Damage Types", f.damageChoiceNote));
       f.resonances.forEach(function (r) {
         var how = r.resolution === "save"
           ? "Flow Save DC" + (r.saveAttr && r.saveAttr !== "varies" ? " (" + r.saveAttr + ")" : "")
@@ -152,7 +152,7 @@ window.EN = window.EN || {};
           f.strainNote ? K.proseBlock(f.strainNote) : null,
           K.refTable(["Stage", "Name", "Symptoms", "Effect"], f.strainTrack.map(function (s) { return [String(s.stage), s.name, s.symptoms || "", s.penalty]; }), [0, 1])
         ]),
-        K.seeAlso("How Strain builds:", [["fl-overdraw/strain-points", "Strain Points"], ["fl-overdraw/non-combat-overdraw", "Non-Combat Overdraw"]]),
+        K.seeAlso("How Strain builds:", [["fl-overdraw/strain", "Strain"], ["fl-overdraw/backlash", "Backlash"]]),
         K.seeAlso("Clearing it:", [["fl-recovery", "Ritual Recovery"], ["fl-breakflow/breakflow-restoration", "Breakflow Restoration"]]),
         K.seeAlso("The condition:", [["ref-conds/strain", "Strain"]])
       ];
@@ -163,10 +163,10 @@ window.EN = window.EN || {};
       var o = F().overdraw;
       return [
         K.ruleBlock("Vitality Loss", o.vitalityLoss),
-        K.ruleBlock("Strain Points", o.strain),
-        /* "cleansing an anomaly" is the Cleansing Project, whose own table is stricter (a
-           Mixed Result and a Critical Failure cost Strain too), so it links there */
-        o.nonCombat ? K.ruleBlock("Non-Combat Overdraw", o.nonCombat, null, { terms: { "cleansing an anomaly": "fl-dist-cleanse/the-cleansing-project" } }) : null,
+        K.ruleBlock("Strain", o.strain),
+        /* Backlash: a failed Flow check against something that pushes back. The Cleansing Project is
+           the usual case (its table sends Backlash to the Lead Shaper), so Anomaly links there */
+        o.backlash ? K.ruleBlock("Backlash", o.backlash, null, { terms: { "Anomaly": "fl-dist-cleanse/the-cleansing-project" } }) : null,
         K.seeAlso("What each Stage does:", [["fl-strain", "The Strain Track"]])
       ];
     } },
@@ -313,6 +313,15 @@ window.EN = window.EN || {};
         d.coreConcepts.map(function (c) { return K.ruleBlock(c.term, c.text, APP_SUMMARY); }),
         K.subTitle("Anomaly Classifications"),
         d.classifications.map(function (a) { return K.ruleBlock(a.name, a.effect); }),
+        // the Null Scar Severity table (13 Dec 2026 books): Severity 1 to 5, and the Flow-rich Severity 0 line
+        d.severityTable ? K.entry("null-scar-severity", "Null Scar Severity", [
+          K.subTitle("Null Scar Severity"),
+          K.proseBlock(d.severityTable.intro),
+          K.refTable(d.severityTable.columns, d.severityTable.rows.map(function (r) {
+            return [r.severity + " · " + r.name, r.looks, String(r.progress), String(r.snag), String(r.dc)];
+          }), [0]),
+          K.proseBlock(d.severityTable.flowRich)
+        ]) : null,
         // the Handbook's run-in under Rough Restoration, a player rule, so both desktops; the tag names that section (no GM label)
         d.disturbedGround ? K.ruleBlock("Disturbed Ground", d.disturbedGround, "BREAKFLOW RESTORATION") : null,
         K.seeAlso("A Flow-rich area is Anomaly Severity 0:", [["fl-breakflow/full-restoration", "Full Restoration"], ["fl-recovery", "Ritual Recovery"]]),
@@ -350,7 +359,7 @@ window.EN = window.EN || {};
         admin(ctx) ? (d.gmGuidance || []).map(function (g) { return K.ruleBlock(g.label, g.text); }) : null,
         // not printed in the Handbook either, so the app's summary carries the same tag as the Core Concepts
         (d.summary || []).length ? K.ruleBlock("Gameplay Summary", named(d.summary, "label"), APP_SUMMARY) : null,
-        K.seeAlso("The Strain it costs:", [["fl-strain", "The Strain Track"], ["fl-overdraw/non-combat-overdraw", "Non-Combat Overdraw"], ["fl-recovery", "Ritual Recovery"]]),
+        K.seeAlso("The Strain it costs:", [["fl-strain", "The Strain Track"], ["fl-overdraw/backlash", "Backlash"], ["fl-recovery", "Ritual Recovery"]]),
         K.seeAlso("How a Dice Pool runs:", [["rz-pool", "Dice Pools"], ["rz-margin", "Success Margin & Consequence"]])
       ];
     } },

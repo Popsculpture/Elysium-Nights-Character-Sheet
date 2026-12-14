@@ -275,7 +275,6 @@ EN.examples = [
   "flow": {
    "current": null,
    "strain": 0,
-   "strainPoints": 0,
    "sustained": null,
    "breakflow": false,
    "patterns": []
@@ -734,7 +733,6 @@ EN.examples = [
   "flow": {
    "current": null,
    "strain": 0,
-   "strainPoints": 0,
    "sustained": null,
    "breakflow": false,
    "patterns": []
@@ -1202,7 +1200,6 @@ EN.examples = [
   "flow": {
    "current": null,
    "strain": 0,
-   "strainPoints": 0,
    "sustained": null,
    "breakflow": false,
    "patterns": []
@@ -1667,7 +1664,6 @@ EN.examples = [
   "flow": {
    "current": null,
    "strain": 0,
-   "strainPoints": 0,
    "sustained": null,
    "breakflow": false,
    "patterns": []
@@ -2141,7 +2137,6 @@ EN.examples = [
   "flow": {
    "current": null,
    "strain": 0,
-   "strainPoints": 0,
    "sustained": null,
    "breakflow": false,
    "patterns": []

@@ -42,7 +42,7 @@ EN.conditions = [
   {
     name: "Breakflow",
     summary: "Connection to the Flow severed; can't channel or recover FP",
-    text: "Your connection to the Flow has snapped.\n\n- Occurs automatically when Strain reaches Stage 5 or you fail a Breakflow Check.\n- Your Flow Points (FP) drop to 0. You can't channel, recover FP, or sustain effects; channeling automatically fails.\n- Ends only through Breakflow Restoration or Rough Restoration. A Short or Long Rest alone can't end it. See The Flow."
+    text: "When Strain reaches Stage 5, your connection to the Flow has snapped.\n\n- Occurs automatically when Strain reaches Stage 5.\n- Your Flow Points (FP) drop to 0. You can't channel, recover FP, or sustain effects; channeling automatically fails.\n- Ends only through Breakflow Restoration or Rough Restoration. A Short or Long Rest alone can't end it. See The Flow."
   },
   {
     name: "Bricked",
@@ -240,7 +240,7 @@ EN.conditions = [
   {
     name: "Strain",
     summary: "Penalties and Breakflow risk",
-    text: "The cost of Overdraw, counted in Stages.\n\n- Each time Overdraw causes any Vitality loss, you accumulate Strain points equal to the Flow Points (FP) spent beyond your Reservoir. Gain 1 Stage of Strain for every 3 Strain points accumulated. Removing a Stage also clears any partial points; gaining a Stage another way leaves them where they are.\n- The five Stages and their effects are on the Strain Track in The Flow; each Stage keeps the effects of the Stages below it.\n- A Long Rest reduces Strain by 1 Stage. Ritual Recovery can remove additional Stages based on successes.\n- Downtime clears all Strain (unless you're in Breakflow), as described in the Recovery section. Breakflow Restoration ends the Breakflow condition and lowers Strain to Stage 2, not to zero. While you're in Breakflow, only Breakflow Restoration or Rough Restoration lowers your Strain; Long Rests and Ritual Recovery work again once it ends."
+    text: "The cost of Overdraw, counted in Stages.\n\n- Each Overdraw calls for a Breakflow Check. Fail it and gain 1 Stage of Strain.\n- The five Stages and their effects are on the Strain Track in The Flow; each Stage keeps the effects of the Stages below it.\n- A Long Rest reduces Strain by 1 Stage. Ritual Recovery can remove additional Stages based on successes.\n- Downtime clears all Strain (unless you're in Breakflow), as described in the Recovery section. Breakflow Restoration ends the Breakflow condition and lowers Strain to Stage 2, not to zero. While you're in Breakflow, only Breakflow Restoration or Rough Restoration lowers your Strain; Long Rests and Ritual Recovery work again once it ends."
   },
   {
     name: "Stunned",

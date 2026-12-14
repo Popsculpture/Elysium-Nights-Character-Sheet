@@ -1252,12 +1252,12 @@ EN.combatView = (function () {
       // refresh class resource pool
       if (d.resource) c.resources.current[d.resource.name] = d.resource.max;
       if (c.resources) delete c.resources.maxOdWound;                     // Maximum Overdrive's once-per-round Wound trigger
-      // Shaper: regain FP equal to Flow modifier (min 1), plus 1 from a Resonance Crown; none in Breakflow
+      // Shaper: regain half their maximum FP (rounded down, minimum 1), plus 1 from a Resonance Crown; none in Breakflow
       if (d.flow && inBreakflow(c)) fpBlocked = true;
       else if (d.flow) {
         var cur = (c.flow.current != null) ? c.flow.current : d.flow.max;
         var crownFp = hasCyber(c, "resonanceCrown") ? 1 : 0;
-        c.flow.current = Math.min(d.flow.max, cur + Math.max(1, d.flow.attack) + crownFp);
+        c.flow.current = Math.min(d.flow.max, cur + Math.max(1, Math.floor(d.flow.max / 2)) + crownFp);
       }
       // limited-use features keyed to Short Rest / Encounter / Scene refresh now
       if (c.featureUses) Object.keys(c.featureUses).forEach(function (k) {
@@ -1347,10 +1347,10 @@ EN.combatView = (function () {
       // "Breakflow ends only through Breakflow Restoration": the flag and the condition both count
       breakflowOn = inBreakflow(c);
       if (d.flow && !breakflowOn) c.flow.current = d.flow.max;              // full Reservoir, unless the current is severed
-      // all Strain (the stage and the Overdraw points toward the next one), unless you're in Breakflow,
+      // all Strain, unless you're in Breakflow,
       // where only Breakflow Restoration or Rough Restoration lowers it. The Breakflow flag is left alone.
       if (breakflowOn) strainKept = c.flow.strain || 0;
-      else { c.flow.strain = 0; c.flow.strainPoints = 0; }
+      else { c.flow.strain = 0; }
       hadFatigue = c.conditions.indexOf("Fatigue") !== -1;
       c.conditions = c.conditions.filter(function (n) {
         if (!isTemporaryCondition(n)) { kept.push(n); return true; }
@@ -1409,13 +1409,11 @@ EN.combatView = (function () {
       else if (d.flow) c.flow.current = d.flow.max;                         // full Reservoir
       /* Strain −1, except in Breakflow: "While you're in Breakflow, only Breakflow Restoration or
          Rough Restoration lowers your Strain; Long Rests and Ritual Recovery work again once it
-         ends." Removing a Stage also clears the partial Strain points ("gaining a Stage another way
-         leaves them where they are"), so the points are only zeroed when a Stage actually comes off. */
+         ends." */
       if (inBreakflow(c)) { strainBlocked = (c.flow.strain || 0) > 0; strainStage = c.flow.strain || 0; }
       else {
         var strainWas = c.flow.strain || 0;
         c.flow.strain = Math.max(0, strainWas - 1);                         // Strain −1
-        if (c.flow.strain < strainWas) c.flow.strainPoints = 0;
       }
       // Fatigue −1, but only up to level 3. Severe Fatigue (4 to 6) "requires
       // medical, mystical, or technological treatment to reduce", so a night's
@@ -1691,7 +1689,7 @@ EN.combatView = (function () {
       if (!R) return el("p", { dataset: { restBook: "short" }, style: P,
         html: "A <b>Short Rest</b> is about 1 hour of downtime. Taking one refreshes "
               + (d.resource ? d.resource.name : "your class resource pool")
-              + (d.flow ? " and regains Flow Points (Flow Modifier, min 1)" : "")
+              + (d.flow ? " and regains Flow Points (half your maximum, rounded down, minimum 1)" : "")
               + ". You may also spend Resilience Dice to heal Vitality." });
       return el("div", { dataset: { restBook: "short" }, style: { display: "flex", flexDirection: "column", gap: "6px" } }, [
         el("p", { style: P }, [el("b", null, [cxLink("rc-rests/short-rest", R.name)]), " · " + R.duration]),
