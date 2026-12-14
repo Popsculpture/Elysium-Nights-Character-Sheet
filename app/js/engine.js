@@ -4546,11 +4546,10 @@ EN.engine = (function () {
     // the Upgrade counts only while the Talent itself is held (as Parallel Processing checks): a
     // slot turned to +2 ATTRIBUTES leaves an orphaned Upgrade record behind
     if (talentUpgradeHeld(ch, "asphalt-rider")) speedFeatures.push({ label: "Asphalt Rider (Upgrade)", val: 2 });
-    /* Blitz Logic and Speed Freak (and Speed Freak's Upgrade): Freelancer's Companion Talents
-       that raise Speed by a flat amount (see their text in the pack); the book
-       prints no armor, Load or other condition on either, so they are flat rows (author's ruling,
-       28 October 2026). */
-    if (talentHeld(ch, "blitz-logic")) speedFeatures.push({ label: "Blitz Logic", val: 2 });
+    /* Speed Freak (and its Upgrade): a Freelancer's Companion Talent that raises Speed by a flat
+       amount (see its text in the pack); the book prints no armor, Load or other condition on it, so
+       it is a flat row (author's ruling, 28 October 2026). Blitz Logic was one too until the 13 Dec 2026
+       books made it "take a Swift Action and keep your full Move Action"; it no longer adds Speed. */
     if (talentHeld(ch, "speed-freak")) speedFeatures.push({ label: "Speed Freak", val: 2 });
     if (talentUpgradeHeld(ch, "speed-freak")) speedFeatures.push({ label: "Speed Freak (Upgrade)", val: 2 });
     classMech.speed.forEach(function (r) { speedFeatures.push({ label: r.label, val: r.val }); });

@@ -296,13 +296,13 @@ EN.classes.shaper = {
       {
         name: "Flow Subclass",
         text: "You choose a Shaper subclass, representing your specialization. You gain all subclass features for which you meet the required Shaper level, both now and as you advance. You may only select one subclass."
-      }
-    ],
-    "2": [
+      },
       {
         name: "Controlled Overdraw",
         text: "Once per Short Rest, when your FP is at 0 and you declare an Overdraw of **2 FP or less**, it costs no Vitality and needs no Breakflow Check. A larger Overdraw loses Vitality for the FP past the first 2 and makes the Breakflow Check as normal."
-      },
+      }
+    ],
+    "2": [
       {
         name: "Universal Upgrade",
         text: "Your Freelancer grows in a way that defines them. Choose one: increase one Attribute by 2, increase two Attributes by 1 each (to a maximum of 20), or select one Talent for which you meet the requirements."
@@ -375,8 +375,8 @@ EN.classes.shaper = {
   },
 
   progressionTable: [
-    { level: 1, caliber: 1, features: ["Reservoir", "Core Channeling", "Flow Subclass"], resource: "0" },
-    { level: 2, caliber: 1, features: ["Controlled Overdraw", "Universal Upgrade"], resource: "0" },
+    { level: 1, caliber: 1, features: ["Reservoir", "Core Channeling", "Flow Subclass", "Controlled Overdraw"], resource: "0" },
+    { level: 2, caliber: 1, features: ["Universal Upgrade"], resource: "0" },
     { level: 3, caliber: 2, features: ["Subclass Feature", "Resonance Synthesis"], resource: "+5 Points" },
     { level: 4, caliber: 2, features: ["Universal Upgrade"], resource: "0" },
     { level: 5, caliber: 3, features: ["Expanded Frequency", "Layered Force"], resource: "0" },
@@ -466,7 +466,7 @@ EN.classes.shaper = {
       advancedTechniques: ["Flow Linking (Level 3, Resonance Synthesis)", "Resonance Amplification (Level 3, Resonance Synthesis)", "Layered Force (Level 5)", "Cooperative Channeling (Level 7, Master Forging)", "Sustained Fields (Level 7, Master Forging)"]
     },
     invocations: "When you channel the Flow, you spend FP to build an Invocation using your known Resonances combined with the Intent and Force, Delivery, and Duration rules. Layered Force (Level 5) adds the Empowered Pair, layers a second Resonance into one Invocation, and opens a second sustain slot.",
-    overdraw: "If your FP drops to 0, you may continue to shape by entering Overdraw, losing 1d4 Vitality per FP spent and calling for a Breakflow Check. Controlled Overdraw (Level 2): once per Short Rest, when FP is at 0 and you declare an Overdraw of 2 FP or less, it costs no Vitality and needs no Breakflow Check; a larger Overdraw loses Vitality for the FP past the first 2 and makes the Breakflow Check as normal.",
+    overdraw: "If your FP drops to 0, you may continue to shape by entering Overdraw, losing 1d4 Vitality per FP spent and calling for a Breakflow Check. Controlled Overdraw (Level 1): once per Short Rest, when FP is at 0 and you declare an Overdraw of 2 FP or less, it costs no Vitality and needs no Breakflow Check; a larger Overdraw loses Vitality for the FP past the first 2 and makes the Breakflow Check as normal.",
     strain: "Strain builds in Stages: a failed Breakflow Check adds one, and certain effects add more. Strain stages referenced: Stage 1 Strain (Ripple), Stage 2 Strain (Wave), Stage 3 (Surge). Absolute Conduit (Level 9) completely ignores the mechanical penalties of Stage 1 (Ripple) and Stage 2 (Wave) at any Stage; penalties only begin at Stage 3 (Surge). Note: Strain transferred through the Harmonist's Burden of the Earth is treated as if caused by Overdraw and can't be ignored by Absolute Conduit's Strain Resistance.",
     breakflow: "Referenced under the Harmonist's Primal Resonance: Shaping takes your voice and a free hand. A Ritual Implement is needed only for Ritual Recovery and Breakflow Restoration. (Full Breakflow rules are not detailed within this source range.)",
     /* The Scrap Companion (Level 7), replacing the Scrap Familiar (25 October handoff, batch 78).
