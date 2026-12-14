@@ -2036,16 +2036,16 @@ EN.codexView = (function () {
     /* Rewards, Reward Types and the GM Reward Tables moved to the Game Master's Toolkit
        (2026-10-16 handoff, section 8). The GM side mirrors the Toolkit, so they keep their
        text here on the Admin desktop. */
-    { id: "ref-rewards", title: "Reward Types & Tables", tag: "REWARD TYPES · 1d8 GM TABLES", audience: "gm", order: 30,
+    { id: "ref-rewards", title: "Reward Types & Tables", tag: "REWARD TYPES · GM TABLES", audience: "gm", order: 30,
       when: function () { return !!(EN.economy && EN.economy.rewardTypes); },
       build: function (ctx, K) {
         var E = EN.economy, ruleBlock = K.ruleBlock;
         return [
           ruleBlock("Reward Types", E.rewardTypes.map(function (r) {
             return r.type + " | " + r.meaning; }).join("\n")),
-          (E.glimmerRewards || []).length ? ruleBlock("GM Reward Tables", "Glimmer Rewards (1d8)\n"
+          (E.glimmerRewards || []).length ? ruleBlock("GM Reward Tables", "Pick the line that fits the job; don't roll for them.\n\nGlimmer Rewards\n"
             + E.glimmerRewards.map(function (r) { return r.roll + ". " + r.reward + " | 𝒢" + r.value; }).join("\n")
-            + "\n\nNexus Token Rewards (1d8)\n"
+            + "\n\nNexus Token Rewards\n"
             + (E.nexusRewards || []).map(function (r) { return r.roll + ". " + r.reward; }).join("\n")) : null,
           K.seeAlso("Dividing it up:", [["ref-economy/splitting-a-payout", "Splitting a Payout"]])
         ];

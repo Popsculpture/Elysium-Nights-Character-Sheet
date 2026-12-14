@@ -71,7 +71,7 @@ EN.gmBook.payroll = {
      book's own grid. Caliber 4 skips the "about 7,500" step. */
   // GMH p109
   contract: {
-    lead: "Anchor a contract's total value to the crew's Caliber and the job's difficulty, then let negotiation, reputation, and fine print move it. The bands below track the Glimmer Rewards table (Reward Tables), assigned to the work, with the top stretched for institutional clients.",
+    lead: "Anchor a contract's total value to the crew's Caliber and the job's difficulty, then let negotiation, reputation, and fine print move it. A job at the crew's Caliber is a Hard Contract, one below is a Fair Fight, and two or more below is a Milk Run. Above their Caliber is Red Work, and no legal posting sends them there. The bands below track the Glimmer Rewards table (Reward Tables), assigned to the work, with the top stretched for institutional clients.",
     columns: [
       { key: "milk", name: "Milk Run" },
       { key: "fair", name: "Fair Fight" },
@@ -108,11 +108,11 @@ EN.gmBook.payroll = {
       { caliber: 5, cells: [
         { col: "milk", text: "𝒢10,000 to 20,000", low: 10000, high: 20000, about: false, nexus: null },
         { col: "fair", text: "𝒢30,000 to 50,000", low: 30000, high: 50000, about: false, nexus: null },
-        { col: "hard", text: "𝒢50,000 or ◎ terms", low: 50000, high: 50000, about: false, nexus: "or" },
-        { col: "red",  text: "◎ terms, and everything that watches ◎", low: null, high: null, about: false, nexus: "only" }
+        { col: "hard", text: "𝒢50,000 to 80,000, or ◎5 to ◎8", low: 50000, high: 80000, about: false, nexus: "or" },
+        { col: "red",  text: "◎8 to ◎12, and everything that watches ◎", low: null, high: null, about: false, nexus: "only" }
       ] }
     ],
-    after: "Incursions use these bands too (see Incursion Briefings). Those are totals, before the fixer's 10 to 20 percent and the crew's own split rules (Economy and Rewards). Institutional clients at Caliber 4 and up start offering Nexus, which is a payment and a surveillance program in the same envelope.",
+    after: "Incursions use these bands too (see Incursion Briefings). Those are totals, before the fixer's 10 to 20 percent and the crew's own split rules (Economy and Rewards). Institutional clients at Caliber 4 and up start offering Nexus, which is a payment and a surveillance program in the same envelope. Past Red Work, each further shift adds half the Red Work pay.",
     fixerPctLow: 10, fixerPctHigh: 20,
     nexusFromCaliber: 4,
 
@@ -177,7 +177,7 @@ EN.gmBook.payroll = {
         text: "#GRID kills leave code: bricked hostile scripts and burned IC fragment into cipher crafting materials, typically worth the source's XP in Glimmer to the right buyer.",
         glimmerPerXp: 1 },
       { key: "flow", name: "Flow-side and cryptid kills",
-        text: "Flow-side and cryptid kills leave parts: use the bands below. Anything marked Flow-touched takes the 2x to 10x multipliers from Economy and Rewards, is Restricted or worse in corporate districts, and sells to shrines, labs, cults, and brokers who each remember the seller.",
+        text: "Flow-side and cryptid kills leave parts: use the bands below, reading an Elite or Solo one Grade up. Anything marked Flow-touched takes the 2x to 10x multipliers from Economy and Rewards, is Restricted or worse in corporate districts, and sells to shrines, labs, cults, and brokers who each remember the seller.",
         flowTouchedMultLow: 2, flowTouchedMultHigh: 10 }
     ],
     bands: [

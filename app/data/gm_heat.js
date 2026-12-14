@@ -60,7 +60,7 @@ EN.gmBook.heat = {
     "The PHB says high Heat brings active opposition: assets, agents, hired help showing up at inconvenient times. Here is when they show up, who they are, and how much of a fight they bring."
   ],
 
-  /* THE HEAT CHECK. A d10 per source at the start of each Downtime, against
+  /* THE HEAT CHECK. A d10 per source each time the crew goes into Downtime, against
      the highest Heat anyone in the crew holds with that source; the source
      acts on a roll equal to or lower than that Heat, and always at Heat 10.
      One event per source per Downtime. `max` is the top of the ladder (the
@@ -69,7 +69,7 @@ EN.gmBook.heat = {
   check: {
     name: "The Heat Check",
     paragraphs: [
-      "At the start of each Downtime, roll a d10 for every source the crew has Heat with. If the roll is equal to or lower than that source's Heat, the source acts: pick or roll an event from its band in the Heat Events tables, and play it during Downtime or open the next job with it.",
+      "Each time the crew goes into Downtime between jobs, roll a d10 for every source the crew has Heat with. If the roll is equal to or lower than that source's Heat, the source acts: pick or roll an event from its band in the Heat Events tables, and play it during Downtime or open the next job with it.",
       "Heat is tracked per Freelancer, but roll once per source, using the highest Heat anyone in the crew has with it. The event lands on whoever earned it, and splashes on whoever is standing next to them."
     ],
     guidelinesLead: "A few guidelines:",
@@ -83,7 +83,7 @@ EN.gmBook.heat = {
       { key: "territory", name: "Territory still matters.",
         text: "The encounters on entering a source's territory (Mechanical Effects, Cred and Heat) happen as well, on top of the check." }
     ],
-    when: "At the start of each Downtime",
+    when: "Each time the crew goes into Downtime between jobs",
     die: "d10", sides: 10,
     triggersAtOrBelow: true,    // "equal to or lower than that source's Heat"
     perSource: "highest",       // "the highest Heat anyone in the crew has with it"
@@ -123,10 +123,10 @@ EN.gmBook.heat = {
     ],
     after: [
       "A source sends what it has. Build the team from the source's own people first (By Source), and its Grade from the crew's Caliber.",
-      "The ladder is a ceiling, not a schedule. A source at Heat 7 can still send a tail or file a complaint. The exception is the top band: at Heat 9 to 10, every check that triggers brings a Red Work team on top of the rolled event."
+      "The ladder is a ceiling, not a schedule. A source at Heat 7 can still send a tail or file a complaint. The exception is the top band: at Heat 9 to 10, every check that triggers brings a Red Work team on top of the rolled event, unless the event already sends a team (2 or 6)."
     ],
     topBand: { min: 9, difficulty: "red",
-      text: "at Heat 9 to 10, every check that triggers brings a Red Work team on top of the rolled event" }
+      text: "at Heat 9 to 10, every check that triggers brings a Red Work team on top of the rolled event, unless the event already sends a team (2 or 6)" }
   },
 
   /* HEAT EVENTS. A d6 on the source's band, or pick. `n` is the d6 face.
@@ -365,7 +365,7 @@ EN.gmBook.heat = {
     rows: [
       { key: "lieLow", name: "Lie low",
         costs: "A month of Downtime with no jobs, no noise, and lifestyle paid",
-        does: "1 Heat with every source, if the Heat check that month came up empty",
+        does: "1 Heat with every source whose Heat check that Downtime came up empty",
         drop: { low: 1, high: 1 }, allSources: true, ifQuiet: true },
       { key: "dataScrub", name: "Data scrub",
         costs: "A quiet data scrub, 𝒢750 to 𝒢3,000 (Economy and Rewards)",

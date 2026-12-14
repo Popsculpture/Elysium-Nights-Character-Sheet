@@ -241,7 +241,7 @@ EN.quickstart.job = {
           ["Second Critical Failure", "Undertow just nods. \"Go on, then. Find another way.\" On the gangway back, one of the card players is already on a phone, and doesn't bother to turn away. That card player is working alone, and has sold the crew's description to the plant's night officer: the Spotter Drone is waiting at the tunnel mouth, and the response clock starts the moment it sees them."]
         ], strong: [0] },
       { kind: "section", name: "If It Goes Sideways", text:
-        "If the crew pulls weapons, half the room stands up: six Sump Rat Pump Crew (four, against a crew of two) on their own turf, where the water doesn't slow them. It's a Milk Run and a bad start. Undertow doesn't get up. Their block is in the Bestiary too (Undertow of the Quiet Sump), for a crew that goes for the valve housing anyway. The crew can still win it, but the tunnel stays shut, and they're going in through the staff door. Let them." },
+        "If the crew pulls weapons, half the room stands up: six Sump Rat Pump Crew (four, against a crew of two) on their own turf, where the water doesn't slow them. It's a bad start. Undertow doesn't get up. Their block is in the Bestiary too (Undertow of the Quiet Sump), for a crew that goes for the valve housing anyway. The crew can still win it, but the tunnel stays shut, and they're going in through the staff door. Let them." },
       { kind: "threats", names: ["Sump Rat Pump Crew (Quick-Start)", "Undertow of the Quiet Sump"] },
       { kind: "section", name: "Silt, the Runner", text:
         "Human, Resolve 3 (Pushover). The youngest Sump Rat at the drum: quick, wiry, and very proud of knowing the tunnel in the dark. Silt walks the crew down only if Undertow breaks at Resolve 0. On anything else, they're on their own.\n" +
@@ -317,7 +317,7 @@ EN.quickstart.job = {
       { kind: "rule", name: "D, Loading dock", text:
         "Three roll-up doors onto the yard, motorized from the booth, each with a manual chain hoist inside, and a personnel door. The dock camera on the inner wall covers the dock floor. It shows through the personnel door's wired window, so anyone who looks first sees it. The Dock trooper stands inside the personnel door, except from 2:00 to 2:10. The middle roll-up door stops a third of a meter short of the floor since a tanker backed into it. Nobody fits under it. Tinsel does." },
       { kind: "rule", name: "H, Hygiene room, and K, Lockers", text:
-        "White smocks on hooks, boxes of hairnets and paper face masks, a boot bath, and a sanitizer turnstile that only turns after both palms rest on its pads for three seconds. It isn't a lock. It's a rule with a motor. Vaulting it is Acrobatics, Easy, and leaves wet boot prints for twenty meters unless someone steps on the mat. The masks are free face cover for the no-Heat clause. The lockers have cheap padlocks (Easy): the troopers' hold a spare radio on the contractor's channel and a spare jacket, and Marisol's holds a photo of two kids and a dog." },
+        "White smocks on hooks, boxes of hairnets and paper face masks, a boot bath, and a sanitizer turnstile that only turns after both palms rest on its pads for three seconds. Three seconds is a long time to stand still in a plant you broke into. It isn't a lock. It's a rule with a motor. Vaulting it is Acrobatics, Easy, and leaves wet boot prints for twenty meters unless someone steps on the mat. The masks are free face cover for the no-Heat clause. The lockers have cheap padlocks (Easy): the troopers' hold a spare radio on the contractor's channel and a spare jacket, and Marisol's holds a photo of two kids and a dog." },
       { kind: "rule", name: "V, Break room", text:
         "Off the floor by the east stair. A table, a microwave, a corkboard of safety notices, and two Lonely Mouth vending machines. The left one is machine twelve. Its purchase log names everyone on shift. The corkboard is the building's cheat sheet (Handout). A screen loops a two-minute food safety video hosted by the QA manager, Dr. Annika Sorel, who says \"reference retain\" four times. That's two minutes of her voice. The Standby trooper eats or sleeps here until 2:10." },
       { kind: "rule", name: "S, Staff door and east stair", text:
@@ -391,7 +391,7 @@ EN.quickstart.job = {
         ], strong: [0],
         after:
         "**Alerts.** Only a Node with IC can raise one. A failed hack on the vending machine or the fire suppression just fails. Every Alert starts the response clock, or skips a line of it, and then the Node's own Alert result happens too.\n" +
-        "**Tickets.** The plant's machines answer to maintenance, not security. A failed hack on the washdown bot, the palletizer, the Underlings, or the lift raises no Alert: the machine logs a fault and pages the on-call tech, and the booth never hears about it. Not every mistake is a threat. Some just wake somebody up.\n" +
+        "**Tickets.** The plant's machines answer to maintenance, not security. A failed hack on the washdown bot, the palletizer, the Underlings, or the lift raises no Alert: the machine logs a fault and pages the on-call tech, and the booth never hears about it.\n" +
         "The bench terminal in the lab isn't a Node of its own. It's a window onto the server, so hacking it is hacking the server." },
       { kind: "section", name: "Getting the File", text:
         "The server sits in the QA lab on floor 2. Data Extraction only works at touch range, so somebody has to be in the room. Ledger opens a Link with Access Spike (Security Rating 16), then runs Data Extraction through it: the server makes a Cipher Save, d20 + 5, against her DC of 13.\n" +
@@ -603,7 +603,7 @@ EN.quickstart.job = {
       { kind: "rule", name: "The Riot Troopers", text:
         "Four, paid by the hour. They talk to each other more than to the crew: \"Shields together. Together! Why is it always me on the end?\" Offered a way out, the first one to put down a baton says, \"I didn't see anything and I'm going to the break room.\" The others follow within a round unless Quill is up and watching them." },
       { kind: "section", name: "Running the Fight", text:
-        "- **Threats are simpler than Freelancers.** Vitality only, no Wounds: at 0 they're out of the fight. Minions get no defensive Impulse. Quill gets one per round. Each stat block's number is the whole bonus.\n" +
+        "- **Threats are simpler than Freelancers.** Vitality only, no Wounds: at 0 they're out of the fight. Minions get no defensive Impulse, and can't land a critical hit: a Minion crit is a Strong Hit. Quill gets one per round. Each stat block's number is the whole bonus.\n" +
         "- **The drone first.** Six Vitality and a Rudimentary Node. A crew that takes it out quietly, before it sees them, keeps the clock from starting. A crew that shoots it starts the clock anyway: Squawk fires when it takes damage.\n" +
         "- **Talking works.** Quill is two years from a pension and has Resolve 5. The troopers are paid by the hour, Resolve 3. Offer them a way out mid-fight and they'll usually take it. The XP is the same.\n" +
         "- **Morale (optional).** When the night shift loses Quill, or half its number, the survivors make a Presence Save, DC 12. On a failure they break: they retreat, surrender, or develop a sudden interest in guarding a different hallway.\n" +
@@ -626,7 +626,7 @@ EN.quickstart.job = {
       { kind: "rule", name: "Fullwell Security Sedan", tag: "ARMORED SEDAN", text:
         "Armored Sedan. Ground vehicle, Enclosed.\n" +
         "Speed Standard · Handling +0 · Structure 14 · Integrity 45 · Node Improved [1], Security Rating 14, System Integrity 20\n" +
-        "The driver is a Grade 2 threat: piloting checks at +6, and the moving sedan's Defense is 12. Hits below Structure 14 do nothing to it." },
+        "The driver is a Grade 2 threat: piloting checks at +6, and the moving sedan's Defense is 12. Hits below Structure 14 do nothing to it, except at the tires (System Hits)." },
       { kind: "table", name: "The Lead Track",
         lead: "Lead measures the gap, from 0 (Contact) to 5 (gone). The chase starts at Lead 2 (Close). If the crew fought the response patrol before leaving, start at 1.",
         columns: ["Lead", "Band", "Gap"],
@@ -638,12 +638,12 @@ EN.quickstart.job = {
         ], strong: [0],
         after: "A weapon, cipher, or ability reaches the sedan if its Range covers the gap. A Quick Hack's 12 spaces works through all of Close and dies at Distant." },
       { kind: "section", name: "The Chase Check", text:
-        "Each round, both sides make a contested roll. The crew picks one runner to set the pace: d20 + Agility Modifier + Athletics or Acrobatics Proficiency. The driver rolls d20 + 6.\n" +
+        "Each round, both sides make a contested roll. The crew picks one runner to set the pace with an Athletics or Acrobatics check. The driver rolls d20 + 6.\n" +
         "- **Runner wins:** Lead +1, or +2 if they win by 5 or more.\n" +
         "- **Driver wins:** Lead -1, or -2 if they win by 5 or more.\n" +
         "- **Tie:** a Stalemate. Lead stays put, and you roll on the Sumpside table.\n" +
         "**Tilting.** Each round, one of the other runners can tilt the chase with a plausible action. The route below gives every stretch its own. A success gives the pace-setter Edge, or the driver Snag. One tilt per round counts; a second helper adds nothing.\n" +
-        "**System Hits.** Some results move Lead 1 in the crew's favor on the spot, on top of the contest, but no more than once a round: the sedan dropping below half Integrity (a tire goes, and the driver takes Snag on the next check), a critical hit on the sedan taken as a System Hit instead of its normal critical effect (the attacker chooses), a Quick Hack that beats the sedan's Security Rating by 10 or more, or a Hotwire that makes the car do the wrong thing at the wrong moment." },
+        "**System Hits.** Some results move Lead 1 in the crew's favor on the spot, on top of the contest, but no more than once a round: the sedan dropping below half Integrity, or a blown tire (an attack aimed at the tires takes Snag but ignores Structure, and a hit of 10 or more damage blows one; the driver takes Snag on the next check), a critical hit on the sedan taken as a System Hit instead of its normal critical effect (the attacker chooses), a Quick Hack that beats the sedan's Security Rating by 10 or more, or a Hotwire that makes the car do the wrong thing at the wrong moment." },
       { kind: "table", name: "The Route",
         lead: "Move the crew down this list as the Lead climbs. If the Lead drops, they hold the stretch they're on while the sedan closes. Nobody runs backward. The Edge column says who rolls the Chase Check with Edge on that stretch.",
         columns: ["Stretch", "Lead", "Edge", "Tilts"],
@@ -665,7 +665,7 @@ EN.quickstart.job = {
         "- **Escape at Lead 5 into the stilt lanes.** If Undertow is friendly, Silt is on a pump-house gate at the end of Pell Street, hand on the wheel. \"Go, go, go.\" The gate drops behind the crew, and the chase ends. If Doan is on foot, she stands at the bars and looks at them for a long moment. She'll remember the faces whether a camera did or not. She doesn't file it. She's going to want something from them someday. Copper's Ghost Routes can get everyone home without a camera seeing which way they went.\n" +
         "- **Capture at Lead 0.** It happens on the stretch the crew is standing on. Before the ramp, the sedan cuts across the lane and both officers get out: a short fight against two Corpsec Officers (300 XP). Past the ramp it's Doan alone, on foot (150 XP), while Pryce guards the car. If she drove the planks, it's both officers (300 XP). Win, and the crew walks away with the file and its masks on. Anyone taken away in zip-ties is unmasked by morning, and that breaks the clause (The No-Heat Clause, Scene 3)." },
       { kind: "section", name: "The Traffic Drone",
-        text: "It arrives at round 5 and logs faces. A covered face doesn't count. That's what breaks the no-Heat clause, so make it visible.",
+        text: "It arrives at round 3 and logs every uncovered face. A logged face breaks the no-Heat clause, so make the drone visible.",
         aloud: "A Safekeep drone drops out of the dark above the service road, humming the same three notes all of them hum, and swings its camera toward you.",
         after: "For a first-night crew: if anyone blinds, bricks, or flips it in the round it arrives (it carries a Rudimentary [-1] Node, Security Rating 10, like the Spotter Drone), or the crew is under cover when it scans, the log never uploads. Tell the players it's possible the moment it appears. A first job that dies to a camera they never had a chance at teaches the wrong lesson." },
       { kind: "table", name: "Stalemates: Sumpside",
@@ -801,12 +801,14 @@ EN.quickstart.job = {
       { kind: "table", name: "The Round",
         lead:
         "Initiative: d20 + Caliber + Agility or Wits, whichever is higher. Turn: Action, Move (or a Swift, or a second Impulse), Free stuff. One Impulse per round off-turn. Complex uses Action and Move.\n" +
-        "Attack: melee d20 + Body + Weapon Prof; ranged d20 + Agility + Weapon Prof; vs Defense. Ranged with an enemy adjacent: Snag. Natural 20: at least a Strong Hit.",
+        "Attack: melee d20 + Body + Weapon Prof; ranged d20 + Agility + Weapon Prof; vs Defense. Ranged with an enemy adjacent: Snag. +10 crits. Natural 20: always hits, one row up.",
         columns: ["Margin", "Result"],
         rows: [
-          ["+10", "Dominant Hit: +1d6 or a strong effect"],
-          ["+5 to +9", "Strong Hit: a condition if earned"],
-          ["0 to +4", "Standard Hit"]
+          ["+10", "Critical Hit: + max weapon dice"],
+          ["+5 to +9", "Strong Hit: +1d4, and a condition if earned"],
+          ["0 to +4", "Standard Hit"],
+          ["-1 to -2", "Graze: Attribute Modifier as damage"],
+          ["-3 or less", "Miss"]
         ], strong: [0],
         after: "Damage: 1. Hit (dice + the attack's Attribute). 2. One Active Defense. 3. Armor DR (physical only), then Resistance or Vulnerability. 4. Vigor, then Vitality, then Wounds." },
       { kind: "table", name: "The Room",
@@ -832,9 +834,9 @@ EN.quickstart.job = {
         ], strong: [0],
         after: "Standard Firewall: +2 Security, Damage Threshold 2. A resisted cipher (a failed attack or a made save) fires one IC response, your pick: Basic IC Alert; Advanced IC Alert or Analyze (+2 Cipher Saves against that hacker, stacking). No IC, no response. Every Alert starts the response clock, then the Node's own Alert result happens too." },
       { kind: "rule", name: "Chases", text:
-        "Lead 0 Contact, 1 / 2 Close (6 / 12 spaces), 3 / 4 Distant (24 / 48), 5 Escape; start at 2. Quick Hacks reach through Close only. Contested Chase Check each round: winner moves Lead 1, or 2 by winning by 5+. Tie: Stalemate, roll a hazard. One tilt per round (Edge or Snag). System Hits move Lead 1, once per round; a crit on the vehicle can be one. On foot: d20 + Agility + Athletics or Acrobatics; the route (Scene 4) says who rolls with Edge on each stretch." },
+        "Lead 0 Contact, 1 / 2 Close (6 / 12 spaces), 3 / 4 Distant (24 / 48), 5 Escape; start at 2. Quick Hacks reach through Close only. Contested Chase Check each round: winner moves Lead 1, or 2 by winning by 5+. Tie: Stalemate, roll a hazard. One tilt per round (Edge or Snag). System Hits move Lead 1, once per round; a crit on the vehicle can be one. On foot: an Athletics or Acrobatics check; the route (Scene 4) says who rolls with Edge on each stretch." },
       { kind: "rule", name: "The Sit-Down", text:
-        "Resolve: Pushover 3, Standard 5, Hardened 8, Iron 12, Apex 16+. Each Round, everyone makes one Play: Press, Read, Support, Disrupt, or Hold. Helpers add up to 3 Edge Dice. Press: Flawless 3 Pressure, Costly 2, Mixed 1 and Social Fallout, Failure 0, Critical Failure 0 and the target gains 1 Resolve.\n" +
+        "Resolve: Pushover 3, Standard 5, Hardened 8, Iron 12, Apex 16+. Each Round, everyone makes one play: Press, Read, Support, Disrupt, or Hold. Helpers add up to 3 Edge Dice. Press: Flawless 3 Pressure, Costly 2, Mixed 1 and Social Fallout, Failure 0, Critical Failure 0 and the target gains 1 Resolve.\n" +
         "Postures, one a Round: Deflect or Compose takes 1 off. Stonewall takes 2 off, then Cornered. Counter is a contested roll. Weak spot: take the Posture off first, then double what's left." },
       { kind: "table", name: "Who's at the Table",
         columns: ["Freelancer", "Def", "DR", "Vit", "Wnd", "PP", "Also"],

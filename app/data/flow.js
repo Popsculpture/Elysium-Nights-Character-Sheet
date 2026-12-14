@@ -588,9 +588,9 @@ EN.flow.disturbances = {
       "Destroying a Focal Anchor only opens a temporary window; it doesn't repair the Scar. Permanent repair requires the Reconstruction Ritual below."
     ],
     anchors: {
-      text: "The team must first place a minimum of four Anchor Nodes around the perimeter of the Scar.",
-      mechanics: "Setting each node requires **1 FP** and an immediate **d20 Flow Attribute Check (DC 15)**.",
-      failure: "The node fails to hold the charge, wasting the FP and requiring a new attempt."
+      text: "The team must first place a minimum of four Anchors around the perimeter of the Scar.",
+      mechanics: "Setting each Anchor requires **1 FP** and an immediate **d20 Flow Attribute Check (DC 15)**.",
+      failure: "The Anchor fails to hold the charge, wasting the FP and requiring a new attempt."
     },
     ritual: {
       text: "Once the perimeter is secure, the Lead Shaper begins drawing Flow from the anchors toward the dead center.",

@@ -284,7 +284,7 @@ EN.social = {
     rounds: "A Sit-Down runs in **Rounds**. Each Round lasts roughly the in-fiction time of one meaningful exchange: a few minutes for a fast negotiation, an hour for a long interrogation, a full courtroom session for a trial.",
     playsLead: "Each Round, every Character at the table makes a **Play**:",
     plays: [
-      { key: "press", name: "Press", text: "Make a social attack roll. Choose an Approach. Roll the Pool. Margin becomes Pressure." },
+      { key: "press", name: "Press", text: "Make a social attack roll. Choose an Approach. Roll the Pool. Your result sets the Pressure (see Pressure). A Flawless Press also applies one condition, set by its approach: Intimidation leaves the Target Rattled, Persuasion leaves them Swayed toward the presser, and Deception or Performance leaves them Exposed." },
       { key: "support", name: "Support", text: "Spend the Round backing a teammate. Grant +1 Edge Die to one ally's next Press roll this scene. Multiple supporters stack, capped at the normal +3 Edge Die ceiling." },
       { key: "read", name: "Read", text: "Make an Insight roll. On a Costly or Flawless Success, the GM reveals one of the target's vulnerabilities, resistances, or current emotional weight. On a Mixed Result, the GM reveals one detail of your choice (Profile, Debt, faction tie)." },
       { key: "disrupt", name: "Disrupt", text: "Spend the Round acting on the environment to shift the math. Requires a relevant non-social Skill check. On a success, shave 1 off the target's next Posture (a Counter rolls with +1 Snag Die instead), or remove +1 Snag Die from one ally's next Press roll." },
@@ -340,7 +340,7 @@ EN.social = {
         { key: "rattled", name: "Rattled", text: "Each of the target's Postures takes 1 less off, and a Counter rolls with Snag.", less: 1 },
         { key: "cornered", name: "Cornered", text: "The target can't Counter or Stonewall for the rest of the scene." },
         { key: "swayed", name: "Swayed", text: "The target treats one specific Character as a trusted source for the next Round." },
-        { key: "exposed", name: "Exposed", text: "Sway has put the target on the defensive. The target loses 1 additional Resolve at the start of each subsequent Round until they regain composure." }
+        { key: "exposed", name: "Exposed", text: "Sway has put the target on the defensive. The target loses 1 additional Resolve at the start of each subsequent Round until they use Compose." }
       ],
       crew: "A Character who suffers Social Fallout mid-Sit-Down may take a parallel condition: **Doubted**, **Caught**, or **Discredited**, depending on the fallout. These impose Snag on that Character's Press rolls for the rest of the scene.",
       crewNames: ["Doubted", "Caught", "Discredited"]

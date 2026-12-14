@@ -80,7 +80,7 @@ EN.gmBook.hazards = {
      unless the GM enters XP. */
   // GMH p101
   pricing: {
-    text: "A hazard the crew can shove Hostiles into is free flavor: charge nothing. A hazard that hunts the crew on a schedule is opposition: price it into the encounter budget like a threat of its Grade (a Severe recurring hazard is worth about a Standard threat; a Lethal one, an Elite).",
+    text: "A hazard the crew can shove Hostiles into is free flavor: charge nothing. A hazard that hunts the crew on a schedule is opposition: price it into the encounter budget like a threat of its Grade (a Severe recurring hazard is worth about a Standard threat; a Lethal one, an Elite). Price an Anomaly that works against the crew the same way: a Standard threat of the scene's Grade at Severity 1 to 2, an Elite at 3 and up.",
     cases: [
       { key: "flavor", name: "Free flavor", xp: 0,
         when: "A hazard the crew can shove Hostiles into",

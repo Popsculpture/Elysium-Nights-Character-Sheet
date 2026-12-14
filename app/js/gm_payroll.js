@@ -264,6 +264,9 @@ EN.gmPayroll = (function () {
     var raw = base + shift, idx = Math.max(0, Math.min(cs.length - 1, raw));
     var cell = cellOf(rowAt(cal), idx);
     var mid = (cell && typeof cell.low === "number" && typeof cell.high === "number") ? midOf(cell.low, cell.high) : null;
+    // Past Red Work, each further shift adds half the Red Work pay (13 Dec 2026 books)
+    var past = Math.max(0, raw - (cs.length - 1));
+    if (past && mid != null) mid += past * Math.round(mid / 2);
     return { caliber: cal, base: cs[base].key, baseName: cs[base].name, shift: shift, raw: raw, over: raw - idx,
              index: idx, key: cs[idx].key, name: cs[idx].name, clamped: raw !== idx, cell: cell,
              band: cell ? cell.text : "", mid: mid, nexus: cell ? cell.nexus : null };
@@ -904,7 +907,9 @@ EN.gmPayroll = (function () {
     if (q.clamped) {
       var o = Math.abs(q.over);
       kids.push(el("p.help", { dataset: { pay: "clamp-note" }, style: { margin: "4px 0 0", color: "var(--warn)" },
-        text: "The clauses run " + o + " " + plural(o, "column") + " past the " + q.name + " edge of the grid, so the quote holds at " + q.name + "." }));
+        text: q.over > 0
+          ? "The clauses run " + o + " " + plural(o, "column") + " past Red Work. Each further shift adds half the Red Work pay" + (q.mid != null ? ", so the midpoint is raised." : ".")
+          : "The clauses run " + o + " " + plural(o, "column") + " past the " + q.name + " edge of the grid, so the quote holds at " + q.name + "." }));
     }
     kids.push(gridTable(q));
     kids.push(rhelp(C.after, { margin: "0 0 10px" }));

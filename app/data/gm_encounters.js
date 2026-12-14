@@ -290,13 +290,13 @@ EN.gmBook.encounters = {
     { key: "filtration", name: "Something in the Filtration Stack",
       header: "Something in the Filtration Stack (Caliber 3, four Freelancers, Hard Contract, 1,500 XP).",
       caliber: 3, freelancers: 4, difficulty: "hard", budget: 1500,
-      text: "A Fullwell contract: crews keep not coming back from Stack 9. One Sublevel Angler (G3 Solo, 1,000) hunting in the dark, three Vatspill Husks (G1 Minions, 75) it keeps as ambient noise, and a Static Zone (Severity 2) across the kill floor, priced as the remaining 425 because it strips the crew's Shaper exactly when the lure starts singing. The weakness is findable in advance: the Angler's lure light runs on a frequency the maintenance manifests call a fault.",
+      text: "A Fullwell contract: crews keep not coming back from Stack 9. One Sublevel Angler (G3 Solo, 1,000) hunting in the dark, three Vatspill Husks (G1 Minions, 75) it keeps as ambient noise, and a Static Zone (Severity 2) across the kill floor, priced as a G3 Standard (250) because it strips the crew's Shaper exactly when the lure starts singing. That brings the fight in at 1,325, under budget. The weakness is findable in advance: the Angler's lure light runs on a frequency the maintenance manifests call a fault.",
       lines: [
         { kind: "threat", count: 1, name: "Sublevel Angler", grade: 3, designation: "solo",   xpEach: 1000, xp: 1000 },
         { kind: "threat", count: 3, name: "Vatspill Husk",   grade: 1, designation: "minion", xpEach: 25,   xp: 75 },
-        { kind: "hazard", count: 1, name: "Static Zone (Severity 2)", grade: null, designation: null, xpEach: 425, xp: 425,
+        { kind: "hazard", count: 1, name: "Static Zone (Severity 2)", grade: null, designation: null, xpEach: 250, xp: 250,
           setPiece: "bleed",
-          note: "across the kill floor, priced as the remaining 425 because it strips the crew's Shaper exactly when the lure starts singing" }
+          note: "across the kill floor, priced as a G3 Standard (250) because it strips the crew's Shaper exactly when the lure starts singing" }
       ],
       objectives: [],
       weakness: "the Angler's lure light runs on a frequency the maintenance manifests call a fault" }

@@ -557,7 +557,7 @@ EN.gmEngine = (function () {
          and breaks ties on. 0 only when EN.threats.initiative is missing. */
       init: init,
       initMod: init,
-      passivePerception: 10 + base.weak,
+      passivePerception: 11 + g,   // the book's default: Passive Perception 11 + Grade
       saves: { strong: base.strong, weak: base.weak, attrs: strongAttrs, text: savesText },
       saveDC: dc,
       attackBonus: base.attack,

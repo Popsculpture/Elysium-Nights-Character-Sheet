@@ -239,7 +239,7 @@ EN.bestiary = {
         { name: "Machine Pistol", cost: "Action", text: "+6 vs Defense, Range 6 / 18, 1d6+2 Ballistic (5)." },
         { name: "Optic Static", cost: "Action", text: "One Target with cyberware or networked gear makes a Tech Save DC 14 or is Blinded until the end of its next turn." },
         { name: "Brick the Toy", cost: "Action", text: "Quick Hack (+7) against a device or Node the crew is using, per the #GRID rules. Drones, smart weapons, and door locks are all fair game." },
-        { name: "Deck Node", cost: null, text: "Improved [1] Node (Security Rating 14, System Integrity 30). Brick it and the hacker is just a person in a folding chair." }
+        { name: "Deck Node", cost: null, text: "Improved [1] Node (Security Rating 14, System Integrity 20). Brick it and the hacker is just a person in a folding chair." }
       ],
       gear: "Improved Smartdeck, Machine Pistol, energy drinks in violation of several treaties."
     },
@@ -247,7 +247,7 @@ EN.bestiary = {
       name: "Cult Cantor", category: "people", subgroup: null, page: 75,
       grade: 3, designation: "Standard", role: "Controller",
       identity: "Grade 3 Standard, Controller. Medium, any species, voice like a dial tone you want to trust.",
-      stats: { "Defense": "14", "DR": "1 (vestments)", "Vitality": "37", "Speed": "6", "Initiative": "+5", "Saves": "+6 Mystique and Presence, +2 others", "Passive Perception": "13", "XP": "250", "Resolve": "8 (Hardened; double Pressure from Insight-driven approaches, none from Intimidation. They have already imagined worse than the crew.)" },
+      stats: { "Defense": "14", "DR": "1 (vestments)", "Vitality": "37", "Speed": "6", "Initiative": "+5", "Saves": "+6 Mystique and Presence, +2 others", "Passive Perception": "13", "XP": "250", "Resolve": "8 (Hardened; double Pressure from Performance, none from Intimidation. They have already imagined worse than the crew.)" },
       abilities: [
         { name: "Chorus Peal", cost: "Action", text: "+7 vs Defense, Range 8, 2d6 Psychic (7)." },
         { name: "The Verse", cost: "Action", text: "One Target that can hear the Cantor makes a Presence Save DC 15 or is Frightened of the Cantor, or Charmed by them (Cantor's choice), until the end of the Target's next turn." },
@@ -448,7 +448,7 @@ EN.bestiary = {
         { name: "Mindless", cost: null, text: "Psychic damage deals 0. Immune to Toxic and to everything a paycheck usually buys." },
         { name: "Mounted Machinegun", cost: "Action", text: "+7 vs Defense, Range 20 / 60, 2d8+4 Ballistic (13)." },
         { name: "Covering Burst", cost: "Action", text: "Pick a space in arc. The turret attacks the first Target that enters within 2 spaces of it before its next turn." },
-        { name: "Onboard Node", cost: null, text: "Improved [1] (Security Rating 17, System Integrity 20, Firewall Damage Threshold 3). A crew's Codebreaker turning a turret is a proud tradition." }
+        { name: "Onboard Node", cost: null, text: "Improved [1] with an Improved Firewall (Security Rating 17, System Integrity 20, Firewall Damage Threshold 3). A crew's Codebreaker turning a turret is a proud tradition." }
       ],
       salvage: "The machinegun survives with an Engineering check and a crowbar."
     },
@@ -475,12 +475,12 @@ EN.bestiary = {
         { name: "Scald Sprint", cost: "Swift", text: "Move up to 20 spaces in a straight or gently curving line without provoking Opportunity Attacks. Footage of this exists. It is mostly arguments about frame rate. Until the end of its next turn the dog is scalding: it sheds visible shimmer, whistles loud enough to hear through walls (no Stealth), and any Target that grapples it or hits it with a melee attack takes 1d4 Fire (2). The first two sprints in a scene are within tolerance. From the third on it is burning itself: it takes 2d6 Fire (7) at the end of each of its turns until it spends a full round motionless in water, coolant, or its dock. It will pay that anyway, for a friend." },
         { name: "Slip Away", cost: "Impulse", text: "When missed by a melee attack, move 2 spaces without provoking Opportunity Attacks." },
         { name: "Built for the Straightaway", cost: null, text: "In a chase (Vehicles and Chases), it counts as Fast for the straightaway trigger, or Very Fast while its sprints are still within tolerance." },
-        { name: "The Leash Is Not the Dog", cost: null, text: "The subscription runs through an onboard Node, Improved [1] (Security Rating 17, System Integrity 20, Firewall Damage Threshold 3). Bricking it doesn't stop the dog. It deletes the subscriber table: the recall command, the handler override, the customer at all. What is left runs on memory." },
+        { name: "The Leash Is Not the Dog", cost: null, text: "The subscription runs through an onboard Node, Improved [1] with an Improved Firewall (Security Rating 17, System Integrity 20, Firewall Damage Threshold 3). Bricking it doesn't stop the dog. It deletes the subscriber table: the recall command, the handler override, the customer at all. What is left runs on memory." },
         { name: "Remembers", cost: null, text: "Anyone who has fed it, freed it, or sheltered it is friend-tagged, permanently, above every entry on the subscriber table. It won't attack a friend, it can pick a friend's voice out of a riot, and if a friend screams somewhere in the district, the GM should start counting sprints." }
       ],
       salvage: "The chassis parts out at 𝒢800. The core is worth 𝒢2,000 to a licensed lab and more to the other kind, and its dock telemetry, in a file labeled calibration loop, renders a low-resolution field and a thrown ball that never lands. It is still running when you pull the core. What kind of story that makes this is the crew's call.",
       variant: { label: "Variant, Estate Unit (Grade 4 Elite, 700 XP)", text: "Vitality 105, Defense 17, attacks +9, bites 2d8+7 (16). Premium addresses field two, and the pair covers each other's cooling." },
-      hooks: { title: "This product can generate three job hooks:", items: [
+      hooks: { title: "Three ways a Kettle Dog turns into a job:", items: [
         { name: "The Recall", text: "A family's subscription lapses, and the company sends a team to repossess its unit. The problem is that the dog friend-tagged the family years ago and intends to stay. The crew might be the recall team or the people standing in its way, depending on who hired them and how they feel once they get there." },
         { name: "The Old Friend", text: "Years before the campaign, a Freelancer fed a stray unit or cut one free from a wreck. **Remembers** is permanent. That same unit has changed owners twice since, and tonight it is guarding the site the crew came to break into. It won't attack its friend, and its current owner is going to want to know why." },
         { name: "The Whistling Watch", text: "Every night, an estate's unit sits at the property line, running hot and staring toward the Warrens at something the cameras can't see. The estate hires the crew to find out what has its attention. Maybe the dog's old family is out there in trouble. Maybe something only it can sense is circling the grounds. Either answer is a job." }
@@ -504,7 +504,7 @@ EN.bestiary = {
       name: "Feral Script", category: "grid", subgroup: null, page: 84,
       grade: 2, designation: "Standard", role: null,
       identity: "Grade 2 Standard. A program that outlived its purpose and kept eating. Scripts and worse are Elements; this one has opinions.",
-      stats: { "Security Rating": "17", "Cipher Save": "+5", "System Integrity": "25", "Firewall Damage Threshold": "3", "XP": "150" },
+      stats: { "Security Rating": "17", "Cipher Save": "+5", "System Integrity": "20", "Firewall Damage Threshold": "3", "XP": "150" },
       abilities: [
         { name: "Corrupt", cost: "Action", text: "Cipher Attack +6 against a Linked device or a Node it shares with a Target's Persona: 2d6 Tech damage." },
         { name: "Screech", cost: "Action", text: "Every Persona in its Node makes a Tech Save DC 13 or is Dazed until the end of its next turn (the feed goes wrong in a way eyes aren't for)." },
@@ -518,7 +518,7 @@ EN.bestiary = {
       identity: "Grade 4 Elite. The reason corporate Nodes don't stay breached: an elite corporate counter-hacker with admin authority over a whole Node cluster. The Guardian is a person, somewhere, in a chair the crew will probably never see. What the crew meets is the cluster turning against them.",
       stats: { "Cipher Attack": "+9", "Cipher Save DC": "17", "XP": "700" },
       abilities: [
-        { name: "Persona Node", cost: null, text: "Security Rating 23, System Integrity 45, Firewall Damage Threshold 5" },
+        { name: "Persona Node", cost: null, text: "Premium [3] with a Premium Firewall, Security Rating 23, System Integrity 45 (raised for an Elite), Firewall Damage Threshold 5" },
         { name: "Admin Authority", cost: null, text: "Within their cluster, the Guardian adds +2 to contested digital checks, and every Node they stand in counts as running Aggressive IC (Alert, Analyze, Counterattack, Lockdown), with the Guardian choosing the response." },
         { name: "Purge", cost: "Action", text: "4d6 Tech damage against an intruding deck or device, resolved as an IC Counterattack." },
         { name: "Backtrace", cost: "Action", text: "Contested Systems check against one intruder. On a win, the intruder's physical location is burned: the site's response clock jumps to the Black row, and it doesn't stop when the crew leaves the building." },

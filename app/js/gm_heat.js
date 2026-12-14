@@ -30,8 +30,8 @@
        already has one (one event per source per Downtime).
      - A fight takes the event row's own difficulty where the row names one,
        else its band's once the GM says it comes to a fight. At Heat 9 to 10
-       every triggered check brings a Red Work team anyway, held event or not.
-     - Lie low cools only after a Downtime whose check came up empty.
+       every triggered check brings a Red Work team anyway, held event or not, unless the event itself sends a team (2 or 6).
+     - Lie low cools 1 Heat with every source whose check that Downtime came up empty.
 
    GM ONLY. The Watchfire's hidden hashtag Heat lives in this tab's own state
    record and nowhere else: it is rolled with the rest, but no write, #POST or
@@ -772,7 +772,7 @@ EN.gmHeat = (function () {
     var top = H().ladder.topBand, isTop = !!top && c.effective >= top.min;
     var live = c.event && (!c.held || c.spentIn);
     var diff = (live && c.event.difficulty) || null, why = diff ? "event" : null;
-    if (!diff && isTop) { diff = top.difficulty; why = "top"; }
+    if (!diff && isTop && !(live && c.event.n === 2)) { diff = top.difficulty; why = "top"; }   // event 2 already sends the best team
     if (!diff && c.fight && band.difficulty) { diff = band.difficulty; why = "band"; }
     if (!diff) return null;
     return { difficulty: diff, why: why, top: isTop, band: band };
@@ -1079,7 +1079,7 @@ EN.gmHeat = (function () {
       cur ? btn("COPY THIS DOWNTIME", "copy-downtime", function () { copyText(downtimeText(cur), "Downtime " + cur.n); }) : null
     ]));
     if (!cur) {
-      kids.push(muted("No Downtime rolled yet. At the start of each Downtime, RUN THE HEAT CHECK rolls a d10 for every source the crew has Heat with."));
+      kids.push(muted("No Downtime rolled yet. Each time the crew goes into Downtime, RUN THE HEAT CHECK rolls a d10 for every source the crew has Heat with."));
     } else {
       var acted = (cur.checks || []).filter(function (c) { return c && c.triggered; });
       kids.push(EN.ui.sectionTitle("Downtime " + cur.n + DOT + fmtDay(cur.at)));
@@ -1472,13 +1472,15 @@ EN.gmHeat = (function () {
     var plan = { method: m.key, methodName: m.name, key: null, source: "", amount: 0, lines: [], why: "", label: "", text: "" };
     if (m.key === "lieLow") {
       var cur = b.current;
-      if (!cur) { plan.why = "Run the Heat check first: lying low cools only after a month whose check came up empty."; return plan; }
-      if (!cur.quiet) {
-        var acted = (cur.checks || []).filter(function (c) { return c && c.triggered && !c.gmOnly; }).map(function (c) { return c.source; });
-        plan.why = "The Heat check in Downtime " + cur.n + " did not come up empty" + (acted.length ? " (" + acted.join(", ") + " acted)" : "") +
-          ", so lying low cools nothing this month.";
-        return plan;
-      }
+      if (!cur) { plan.why = "Run the Heat check first: lying low cools only the sources whose check came up empty."; return plan; }
+      /* 13 Dec 2026 books: lying low cools every source whose own Heat check came up empty
+         that Downtime. A source that acted keeps its Heat. */
+      var actedKeys = Object.create(null);
+      (cur.checks || []).forEach(function (c) {
+        if (!c || !c.triggered) return;
+        actedKeys[heatKey(c.source)] = true;
+        (c.names || []).forEach(function (nm) { actedKeys[heatKey(nm)] = true; });
+      });
       plan.amount = m.drop.low;
       var done = lieLowDone(cur), doneNames = [];
       b.crew.members.forEach(function (mem) {
@@ -1490,7 +1492,7 @@ EN.gmHeat = (function () {
         rows.forEach(function (r) {
           if (!isObj(r)) return;
           var raw = typeof r.source === "string" ? r.source.trim() : "", k = heatKey(raw), v = heatVal(r.value);
-          if (!raw || v <= 0) return;
+          if (!raw || v <= 0 || own(actedKeys, k)) return;
           if (!own(best, k)) order.push(k);
           if (!own(best, k) || v > best[k].value) best[k] = { source: raw, value: v };
         });
@@ -1505,8 +1507,8 @@ EN.gmHeat = (function () {
       }).join("\n");
       if (doneNames.length) {
         plan.why = "Already cooled for Downtime " + cur.n + ": " + doneNames.join(", ") + (doneNames.length === 1 ? " has" : " have") +
-          " lain low this month. Lying low takes 1 Heat with every source, once a month.";
-      } else if (!plan.lines.length) plan.why = "Nobody picked holds any Heat.";
+          " lain low this Downtime. Lying low takes 1 Heat with every source whose check came up empty, once a Downtime.";
+      } else if (!plan.lines.length) plan.why = Object.keys(actedKeys).length ? "Nobody picked holds Heat with a source whose check came up empty." : "Nobody picked holds any Heat.";
       return plan;
     }
     var list = coolable(b);
@@ -1598,7 +1600,7 @@ EN.gmHeat = (function () {
       who = s.holders.filter(function (h) { return h.value > 0; }).map(function (h) { return { charId: h.charId, name: h.name + " " + h.value }; });
     }
     // lying low picks nobody until the month's check has come up empty
-    if (who.length && (m.key !== "lieLow" || (b.current && b.current.quiet))) {
+    if (who.length && (m.key !== "lieLow" || b.current)) {
       kids.push(fieldHead("WHO IT COOLS"));
       kids.push(el("div.row.wrap", { style: { gap: "6px" } }, who.map(function (w) {
         var on = picked(st.pick, w.charId, true);

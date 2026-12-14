@@ -51,7 +51,8 @@ EN.threats = {
   arrayIntro: "Pick a Grade. Pick a Designation. Pick a Role. Read the row, write five lines, done.",
   arrayNotes: [
     "**Damage a round** is the threat's whole output on a good turn, before the crew's DR. Split it across the attacks the concept wants: one heavy swing, or a pair of bursts, or an attack plus a rider.",
-    "**Save DC** covers everything the threat forces. One DC per stat block."
+    "**Save DC** covers everything the threat forces. One DC per stat block.",
+    "**Speed and Passive Perception.** Unless the concept says otherwise, a threat has Speed 6 and Passive Perception 11 + Grade."
   ],
 
   /* DESIGNATIONS, GMH p54 (the blurbs) and p57 (Designation Modifiers). Solo
@@ -396,7 +397,7 @@ EN.threats.rivals = {
   name: "Enemy Freelancers and Named Rivals",
   paragraphs: [
     "For a one-scene rival crew, build them as threats: an Elite of the matching Grade for the counterpart of each Freelancer, flavored by class. That's Red Work on the budget; build them as Standards for a Fair Fight. Give the rival Codebreaker the Gutter Hacker's Node tricks, the rival Fury a Bruiser chassis with Haymaker, the rival Stitcher a Support chassis with Patch In and Stims.",
-    "For a recurring rival, consider building them once as a real Freelancer with class levels. The middle path: build them as an Elite, give them Wounds equal to half their Vitality (the one threat exception that earns its bookkeeping), and let them spend the fiction's version of resources: two or three signature moves per scene, then they are out of tricks."
+    "For a recurring rival, consider building them once as a real Freelancer with class levels. The middle path: build them as an Elite, give them Wounds equal to half their Vitality (the one threat exception that earns its bookkeeping), and let them spend the fiction's version of resources: two or three signature moves per scene, then they are out of tricks. Damage past 0 Vitality goes into Wounds, as it does for a Freelancer. At half Wounds or less they're in Critical Condition and start looking for the exit. At 0 they're down, and you decide if they're dead."
   ],
   crewToys: {
     name: "Threats and the crew's toys.",
@@ -462,7 +463,7 @@ EN.threats.optionalDamageEffects = {
     { name: "Disrupt", type: "Electric", group: "elemental",
       text: "Deals double damage to unshielded Drones and active electronics." },
     { name: "Neural Shock", type: "Electric", group: "elemental",
-      text: "Organic Target makes a Body Save or suffers **Stunned** or **Dazed** until end of next turn." },
+      text: "Organic Target makes a Body Save. On a failure, it is **Dazed** until the end of its next turn, or **Stunned** if it failed by 5 or more." },
     { name: "Resonance Crack", type: "Sonic", group: "elemental",
       text: "Reduces the Defense bonuses provided by Half Cover and Three-Quarter Cover by half against this attack." },
     { name: "Deafen", type: "Sonic", group: "elemental",

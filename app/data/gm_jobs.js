@@ -32,7 +32,7 @@ EN.gmBook.jobs = {
   schemaVersion: 1,
 
   // GMH p103
-  intro: "Work finds Freelancers the way water finds basements. This chapter builds jobs at the speed of a session: roll or pick one from each table, connect the seams, and let the crew's own history supply the rest. A job is a client, a task, a site, opposition, a complication, and a payday. Payday math lives in Paying the Crew.",
+  intro: "Work finds Freelancers the way water finds basements. This chapter builds jobs at the speed of a session: roll or pick one from each table, connect the seams, and let the crew's own history supply the rest. A job is a client, a task, a site, opposition, a complication, and a payday. Payday math lives in Paying the Crew. The job's Grade is the crew's Caliber. Roll a d6 for difficulty: 1 Milk Run, 2 to 4 Fair Fight, 5 Hard Contract, 6 Red Work. Read the pay off Contract Pay at that row and column.",
 
   /* The tables in the order the book prints them, which is also the order of
      its own list (client, task, site, opposition, complication). "Roll or pick"
@@ -45,10 +45,10 @@ EN.gmBook.jobs = {
       { n: 1,  text: "A fixer with a margin and a reputation, both thin." },
       { n: 2,  text: "A mid-rank corporate manager spending a budget line labeled something else." },
       { n: 3,  text: "A gang shotcaller trying to look legitimate, or a legitimate operator trying to look gang." },
-      { n: 4,  text: "A shrine, paying in Glimmer, blessings, and one favor with teeth." },
+      { n: 4,  text: "A shrine, paying in Glimmer, blessings, and one favor they'll call in later." },
       { n: 5,  text: "A neighborhood collective, pooling rent money because nobody official answers their district's calls." },
       { n: 6,  text: "A Guild posting, clean terms, real insurance, and a non-compete the crew should actually read." },
-      { n: 7,  text: "A Clanker labor circle that needs deniable hands and pays in flawless fabrication work." },
+      { n: 7,  text: "A Clanker labor circle that needs deniable hands and pays in flawless fabrication work, worth the Contract Pay in kind." },
       { n: 8,  text: "An anonymous drop: half up front, coordinates, and a proof-of-work clause. It is exactly as bad an idea as it sounds." },
       { n: 9,  text: "A rival crew, subcontracting the half of their job they can't do. Pride is a line item." },
       { n: 10, text: "Somebody the crew owes. This one doesn't pay. This one deducts." }

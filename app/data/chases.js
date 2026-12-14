@@ -216,7 +216,7 @@ EN.chases = {
       { lead: 4, band: "Distant", gap: "48" },
       { lead: 5, band: "Escape",  gap: "Out of sight. The fleeing Target vanishes into the city." }
     ],
-    ranges: "Close is short range for weapons and Quick Hacks. Distant is long range. The gap column makes that exact: a weapon, cipher, or ability reaches the rival vehicle if its listed Range in spaces is equal to or greater than the current gap. Weapons with short and long bands use the short band if it covers the gap, otherwise the long band with its normal long-range Snag, otherwise no shot. A Quick Hack's 12 spaces works through all of Close and dies at Distant. If the chase drops onto the map, place the vehicles at the current gap distance; in practice only Contact and Close ever land on a map.",
+    ranges: "Close is short range for weapons and Quick Hacks. Distant is long range. Lead 1 is 6 spaces, Lead 2 is 12, Lead 3 is 24, and Lead 4 is 48. A weapon, cipher, or ability reaches the rival vehicle if its listed Range in spaces is equal to or greater than the current gap. Weapons with short and long bands use the short band if it covers the gap, otherwise the long band with its normal long-range Snag, otherwise no shot. A Quick Hack's 12 spaces works through all of Close and dies at Distant. If the chase drops onto the map, place the vehicles at the current gap distance; in practice only Contact and Close ever land on a map.",
     startAndEnd: "A chase begins at Lead 2 (Close) unless the fiction sets otherwise, and Lead never drops below 0. The fleeing side escapes at Lead 5. The pursuer wins at Lead 0 (Contact) by resolving a capture on their turn: a ram, a board, or a force-stop against the target.",
     // ### Resolving the Chase
     resolving: "Each round of the chase, the pursuing and fleeing pilots engage in a Contested Action: the **Chase Check**, made with the standard piloting formula. If the chase involves active combat and gunfire, use the d20 Method. If it is an extended out-of-combat pursuit through the districts, use the Dice Pool Method.",
@@ -227,7 +227,7 @@ EN.chases = {
     ],
     // ### Edge and Snag Interactions
     edgeSnag: [
-      { name: "Edge", text: "Granted by taking risky shortcuts, deploying countermeasures, or holding the strictly higher Speed rating on a straightaway. Handling never enters this comparison." },
+      { name: "Edge", text: "Granted by taking risky shortcuts, deploying countermeasures, or holding the strictly higher Speed rating on a straightaway. Handling never enters this comparison. In a tangle it flips: the pilot of the vehicle with the higher Handling gains Edge on the Chase Check, and Speed never enters it." },
       { name: "Snag", text: "Imposed by crowded streets, severe vehicle damage, or weather." }
     ],
     // ### The Crew
